@@ -30,7 +30,8 @@ class DwoAIDatasetWizard(models.TransientModel):
     def _onchange_dataset_id(self):
         if self.dataset_id:
             self.kind = self.dataset_id.kind
-            self.model_ids = self.dataset_id.model_id if self.dataset_id.kind == "orm" else self.env["ir.model"]
+            d = self.dataset_id
+            self.model_ids = d.model_id if d.kind == "orm" else d.table_ids.model_id if d.kind == "blend" else self.env["ir.model"]
 
     def _current_text(self):
         d = self.dataset_id
@@ -44,7 +45,8 @@ class DwoAIDatasetWizard(models.TransientModel):
     def action_ask(self):
         self.ensure_one()
         if self.kind != "sql":
-            refs = ["orm:" + m for m in self.model_ids.mapped("model")]
+            models = self.model_ids or (self.dataset_id.table_ids.model_id if self.dataset_id.kind == "blend" else self.env["ir.model"])
+            refs = ["orm:" + m for m in models.mapped("model")]
         else:
             refs = [t for t in re.split(r"[,\s]+", self.tables or "") if t]
         result = self.env["dwo.dashboard.ai"].propose_dataset(self.kind, self.request, refs, self._current_text())

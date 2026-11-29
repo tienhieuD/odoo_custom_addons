@@ -20,7 +20,7 @@
                     <field name="send_current" invisible="not dataset_id or kind == 'orm'"/>
                 </group>
                 <field name="request" placeholder="For example: revenue of the confirmed sales and the amount of the purchases, by month"/>
-                <div class="alert alert-danger" invisible="not message"><field name="message" nolabel="1"/></div>
+                <div role="alert" class="alert alert-danger" invisible="not message"><field name="message" nolabel="1"/></div>
                 <group invisible="not result_text">
                     <field name="result_text" widget="text" nolabel="1" colspan="2"/>
                 </group>
@@ -74,13 +74,13 @@
                         <field name="label"/>
                         <field name="model_name" invisible="1"/>
                     </group>
-                    <div invisible="kind != 'blend'" class="alert alert-info">
+                    <div invisible="kind != 'blend'" role="status" class="alert alert-info">
                         <p class="mb-0"><b>A model of several tables</b> puts measures from two or three Odoo models side by side on the
                         dimensions they share (a date, a person, a customer): revenue from the sales and spending from the purchases on the same
                         axis. Each table is read with the rights of the person who looks at the dashboard. It joins grouped results, not
                         records one by one. To use only one model, add metrics to its <i>Odoo model</i> dataset instead.</p>
                     </div>
-                    <div invisible="kind != 'sql'" class="alert alert-warning">
+                    <div invisible="kind != 'sql'" role="status" class="alert alert-warning">
                         <p class="mb-1"><b>A SQL dataset ignores the record rules of Odoo.</b> Everybody who can open a page that uses it sees what the
                         query returns, whoever they are in Odoo (limited to the groups in <b>Who can use it</b>, by default every dashboard user).
                         Write it with that in mind: no data that a person should not see.</p>
@@ -90,7 +90,7 @@ FROM sale_order WHERE state IN ('sale', 'done')</pre>
                         columns are written from what the query returns and you only choose which are dimensions and which are measures.</p>
                     </div>
                     <div invisible="kind != 'blend'">
-                        <div class="alert alert-warning" invisible="not draft">This model is still a draft: dashboards cannot use it until it has
+                        <div role="status" class="alert alert-warning" invisible="not draft">This model is still a draft: dashboards cannot use it until it has
                         two tables, a dimension and a measure. Save after adding the tables, then add the dimensions and measures.</div>
                         <field name="draft" invisible="1"/>
                         <separator string="1. Tables"/>

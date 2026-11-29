@@ -61,7 +61,7 @@ class DwoDatasetTable(models.Model):
     dataset_id = fields.Many2one("dwo.dataset", required=True, ondelete="cascade", index=True)
     sequence = fields.Integer(default=10)
     model_id = fields.Many2one("ir.model", string="Model", required=True, ondelete="cascade", domain=[("transient", "=", False), ("abstract", "=", False)])
-    model_name = fields.Char(related="model_id.model")
+    model_name = fields.Char(related="model_id.model", string="Model name")
     name = fields.Char(readonly=True, copy=False, help="The name the document gives this table.")
     label = fields.Char(help="What the dimensions and measures call it; the model's name if empty.")
     where = fields.Char(string="Only records", help="A domain: this table reads only the records that match it.")

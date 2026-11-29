@@ -197,3 +197,51 @@ class TestWizard(AIDatasetCase):
     def test_a_plain_user_cannot_open_the_wizard(self):
         with self.assertRaises(AccessError):
             self.env["dwo.ai.dataset.wizard"].with_user(self.plain).create({"request": "x"})
+
+
+class TestWizardOnLines(AIDatasetCase):
+    """The assistant writes the JSON; the dataset keeps it as lines too (1-1)."""
+
+    def models(self):
+        return [(6, 0, self.env["ir.model"]._get("ir.attachment").ids + self.env["ir.model"]._get("res.currency.rate").ids)]
+
+    def wizard(self, **vals):
+        return self.env["dwo.ai.dataset.wizard"].with_user(self.manager).create(dict({"request": "files and rates"}, **vals))
+
+    def test_use_it_creates_a_blend_with_its_lines(self):
+        self.answer(definition())
+        w = self.wizard(kind="blend", model_ids=self.models())
+        w.action_ask()
+        w.action_apply()
+        dataset = self.env["dwo.dataset"].search([("ref", "=", "blend:files_rates_2")])
+        self.assertTrue(dataset.table_ids and dataset.dimension_ids and dataset.metric_ids)
+        self.assertFalse(dataset.draft)
+        self.assertEqual(dataset._blend_document(), dataset._definition())
+
+    def test_use_it_on_an_existing_blend_replaces_its_lines(self):
+        dataset = self.env["dwo.dataset"].search([("ref", "=", "blend:files_rates")])
+        before = len(dataset.table_ids)
+        other = definition()
+        other["dimensions"] = other["dimensions"][:1]
+        other["dimensions"][0]["label"] = "Changed"
+        self.answer(other)
+        w = self.wizard(kind="blend", dataset_id=dataset.id, send_current=True)
+        w.action_ask()
+        self.assertTrue(w.result_json, w.message)
+        w.action_apply()
+        self.assertEqual(len(dataset.table_ids), before)
+        self.assertEqual(dataset.dimension_ids.mapped("label"), ["Changed"])
+        self.assertEqual(dataset._blend_document(), dataset._definition())
+
+    def test_the_form_of_the_wizard_works(self):
+        from odoo.tests import Form
+        self.answer(definition())
+        with Form(self.env["dwo.ai.dataset.wizard"].with_user(self.manager)) as f:
+            f.request = "files and rates"
+            f.kind = "blend"
+            for m in ("ir.attachment", "res.currency.rate"):
+                f.model_ids.add(self.env["ir.model"]._get(m))
+        w = f.save()
+        w.action_ask()
+        self.assertTrue(w.result_json, w.message)
+        w.action_apply()

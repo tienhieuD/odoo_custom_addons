@@ -98,7 +98,7 @@ class DwoDashboardAI(models.AbstractModel):
         """The datasets in play as short lines, from what the caller can read (``describe_dataset`` is as the caller)."""
         explore = self.env["dwo.dashboard.explore"]
         lines = []
-        for ref in refs:
+        for ref in dict.fromkeys(refs):
             if not ref.startswith("orm:"):
                 continue  # a blend or a SQL dataset is never described to the service (a SQL one has a query nobody should send out)
             try:

@@ -75,7 +75,7 @@ class DwoDataset(models.Model):
                             default="orm", index=True)
     model_id = fields.Many2one("ir.model", string="Model", ondelete="cascade", index=True,
                                domain=[("transient", "=", False)])
-    model_name = fields.Char(related="model_id.model", store=True, index=True)
+    model_name = fields.Char(related="model_id.model", store=True, index=True, string="Model name")
     code = fields.Char(help="The name of a blend or SQL dataset in dashboards: lower case letters, digits and _ (blend:code, sql:code).")
     label = fields.Char(required=True, translate=True)
     ref = fields.Char(compute="_compute_ref", store=True, index=True)
@@ -382,7 +382,7 @@ class DwoDatasetMetric(models.Model):
     table_id = fields.Many2one("dwo.dataset.table", string="Table", ondelete="cascade", domain="[('dataset_id', '=', dataset_id)]",
                                help="The table of a model of several tables that this measure reads.")
     model_id = fields.Many2one("ir.model", compute="_compute_model_id", string="Model")
-    model_name = fields.Char(compute="_compute_model_id")
+    model_name = fields.Char(compute="_compute_model_id", string="Model name")
     sequence = fields.Integer(default=10)
     name = fields.Char(required=False, help="Technical name, used in dashboards: lower case letters, digits and _ (e.g. won_revenue).")
     label = fields.Char(translate=True, help="What the widgets show; the name if empty.")
