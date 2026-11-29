@@ -106,7 +106,7 @@ export class DashboardAction extends Component {
         );
         useEffect(
             () => {
-                if (!this.state.editing) {
+                if (!this.state.editing || this.phoneEdit) {
                     return;
                 }
                 let cancelled = false;
@@ -120,7 +120,7 @@ export class DashboardAction extends Component {
                     this.destroyGrid();
                 };
             },
-            () => [this.state.editing, this.state.pageId, this.state.spec.widgets.map((w) => w.id).join(",")]
+            () => [this.state.editing, this.phoneEdit, this.state.pageId, this.state.spec.widgets.map((w) => w.id).join(",")]
         );
     }
 
@@ -140,9 +140,13 @@ export class DashboardAction extends Component {
         return this.state.level !== "view";
     }
 
-    /** Laying out a grid needs a real screen: on a phone the dashboard is for reading (decision to confirm with the owner). */
+    /** Editing works everywhere: on a phone the widgets are one column (move up/down, shorter/taller) instead of a free grid. */
     get canEditHere() {
-        return this.canEdit && !this.env.isSmall;
+        return this.canEdit;
+    }
+
+    get phoneEdit() {
+        return !!this.env.isSmall;
     }
 
     get isOwner() {
@@ -662,6 +666,35 @@ export class DashboardAction extends Component {
         }
         this.state.explore = null;
         this.runWidget(widget.id ? this.widgets.find((w) => w.id === widget.id) : widget);
+    }
+
+    /** Phone editor: the widget swaps its place (x, y, width, height) with the one before or after it in reading order, so
+     * nothing overlaps and the desktop layout stays a valid grid. */
+    moveWidget(widget, step) {
+        const list = this.orderedWidgets;
+        const i = list.findIndex((w) => w.id === widget.id);
+        const other = list[i + step];
+        if (!other) {
+            return;
+        }
+        const keys = ["x", "y", "w", "h"];
+        const mine = Object.fromEntries(keys.map((k) => [k, widget[k]]));
+        Object.assign(widget, Object.fromEntries(keys.map((k) => [k, other[k]])));
+        Object.assign(other, mine);
+    }
+
+    /** Phone editor: taller or shorter by one row (2 to 10); the widgets below are pushed down so nothing overlaps. */
+    resizeWidget(widget, step) {
+        const h = Math.max(2, Math.min(10, widget.h + step));
+        const grow = h - widget.h;
+        if (!grow) {
+            return;
+        }
+        const below = this.widgets.filter((w) => w.id !== widget.id && w.y >= widget.y + widget.h);
+        widget.h = h;
+        for (const w of below) {
+            w.y += grow;
+        }
     }
 
     removeWidget(widget) {

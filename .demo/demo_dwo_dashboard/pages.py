@@ -71,6 +71,39 @@ def sales_page():
     }
 
 
+def sales_purchases_page():
+    """What was sold and what was bought of the same product, in the same month: one model of two tables (hooks._sales_purchases)."""
+    ds = "blend:sales_purchases"
+    both = lambda a, b: [{"metric": a}, {"metric": b}]  # noqa: E731
+    return {
+        "schema": "dwo-dashboard/1", "title": "Sales vs purchases", "grid": {"cols": 12},
+        "filters": [
+            {"id": "period", "type": "date", "label": "Date", "default": "this_year", "bind": [{"dataset": ds, "field": "month"}]},
+            {"id": "product", "type": "relation", "model": "product.product", "label": "Product",
+             "bind": [{"dataset": ds, "field": "product"}]}],
+        "widgets": [
+            {"id": "sold", "type": "kpi", "title": "Sold", "x": 0, "y": 0, "w": 3, "h": 3, "dataset": ds, "wells": {"value": {"metric": "sold"}},
+             "options": {"decimals": 0}},
+            {"id": "bought", "type": "kpi", "title": "Bought", "x": 3, "y": 0, "w": 3, "h": 3, "dataset": ds,
+             "wells": {"value": {"metric": "bought"}}, "options": {"decimals": 0}},
+            {"id": "units_sold", "type": "kpi", "title": "Units sold", "x": 6, "y": 0, "w": 3, "h": 3, "dataset": ds,
+             "wells": {"value": {"metric": "sold_qty"}}},
+            {"id": "units_bought", "type": "kpi", "title": "Units bought", "x": 9, "y": 0, "w": 3, "h": 3, "dataset": ds,
+             "wells": {"value": {"metric": "bought_qty"}}},
+            {"id": "by_month", "type": "bar", "title": "Sold and bought per month (pick a product above)", "x": 0, "y": 3, "w": 8, "h": 5,
+             "dataset": ds, "icon": "fa-random",
+             "wells": {"axis": {"field": "month", "interval": "month"}, "values": both("sold", "bought")},
+             "order": [{"field": "month", "dir": "asc"}], "limit": 12, "options": {"legend": "bottom"}},
+            {"id": "units", "type": "line", "title": "Units per month", "x": 8, "y": 3, "w": 4, "h": 5, "dataset": ds,
+             "wells": {"axis": {"field": "month", "interval": "month"}, "values": both("sold_qty", "bought_qty")},
+             "order": [{"field": "month", "dir": "asc"}], "limit": 12, "options": {"legend": "bottom"}},
+            {"id": "by_product", "type": "bar", "title": "Sold and bought, by product", "x": 0, "y": 8, "w": 12, "h": 5, "dataset": ds,
+             "wells": {"axis": {"field": "product"}, "values": both("sold", "bought")},
+             "order": [{"measure": "sold", "dir": "desc"}], "limit": 10, "options": {"legend": "bottom"}},
+        ],
+    }
+
+
 def contacts_page():
     return {
         "schema": "dwo-dashboard/1", "title": "Contacts", "grid": {"cols": 12},

@@ -224,6 +224,13 @@
             height: calc(var(--dwo-h, 3) * var(--dwo-row, 80px) + (var(--dwo-h, 3) - 1) * var(--dwo-gap));
             min-height: 160px;
         }
+        // editing on a phone: one column, each card with its own buttons (up, down, shorter, taller)
+        .dwo-phone-card {
+            height: calc(var(--dwo-h, 3) * var(--dwo-row, 80px) + (var(--dwo-h, 3) - 1) * var(--dwo-gap, 16px)); min-height: 160px;
+            .dwo-card { outline: 1px dashed color-mix(in srgb, var(--primary) 45%, transparent); outline-offset: -1px; }
+        }
+        .dwo-phone-tools .btn { min-height: 38px; }
+        .dwo-actions .btn { min-height: 38px; }
         .dwo-explore-drawer { position: fixed; inset: 0; width: 100%; flex: none; z-index: 1050; }
         .dwo-explore-preview { height: 200px !important; flex-basis: 200px !important; }
     }

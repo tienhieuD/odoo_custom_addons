@@ -150,7 +150,23 @@
                             <p t-if="canEditHere and !state.editing" class="mb-0">Press <b>Edit</b>, then <b>Add widget</b> to start.</p>
                             <p t-elif="state.editing" class="mb-0">Press <b>Add widget</b> to start.</p>
                         </div>
-                        <t t-if="state.editing">
+                        <t t-if="state.editing and phoneEdit">
+                            <div class="dwo-phone-edit d-flex flex-column gap-3 p-2">
+                                <div t-foreach="orderedWidgets" t-as="w" t-key="w.id" class="dwo-phone-item">
+                                    <div class="dwo-phone-card" t-attf-style="--dwo-h: #{w.h}">
+                                        <WidgetCard widget="w" entry="state.data[w.id]" editing="true"
+                                                    onEdit.bind="openExplore" onRemove.bind="removeWidget"/>
+                                    </div>
+                                    <div class="dwo-phone-tools d-flex gap-1 justify-content-end mt-1">
+                                        <button class="btn btn-sm btn-secondary dwo-up" t-att-disabled="w_index === 0" t-on-click="() => this.moveWidget(w, -1)" title="Move up"><i class="fa fa-arrow-up"/></button>
+                                        <button class="btn btn-sm btn-secondary dwo-down" t-att-disabled="w_index === widgets.length - 1" t-on-click="() => this.moveWidget(w, 1)" title="Move down"><i class="fa fa-arrow-down"/></button>
+                                        <button class="btn btn-sm btn-secondary dwo-shorter" t-on-click="() => this.resizeWidget(w, -1)" title="Shorter"><i class="fa fa-compress"/> Shorter</button>
+                                        <button class="btn btn-sm btn-secondary dwo-taller" t-on-click="() => this.resizeWidget(w, 1)" title="Taller"><i class="fa fa-expand"/> Taller</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-elif="state.editing">
                             <div class="grid-stack dwo-grid-edit" t-ref="grid">
                                 <div t-foreach="widgets" t-as="w" t-key="w.id" class="grid-stack-item"
                                      t-att-gs-id="w.id" t-att-gs-x="w.x" t-att-gs-y="w.y" t-att-gs-w="w.w" t-att-gs-h="w.h">

@@ -1,6 +1,8 @@
 # Changelog
 
 ## Joins (not released)
+- **Editing on a phone**: the Edit button is there on small screens. The widgets are one column; each card has edit and remove, and
+  buttons to move it up or down and make it shorter or taller (the desktop grid stays valid). Pages are added, renamed and deleted from the tabs.
 - A blend is now called a **model of several tables**, edited with Odoo's own lists (Tables, Dimensions with the field of each table,
   Measures) instead of JSON, and a "Suggest dimensions" button. Every line maps 1-1 to a key of the definition document (`type: blend`,
   `blend:code`), which is still what is stored and what the engine reads: the lines write it, and a document written by the assistant
