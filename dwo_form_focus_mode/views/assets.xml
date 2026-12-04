@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="Form Focus Mode assets" inherit_id="web.assets_backend">
+        <xpath expr="//link[last()]" position="after">
+            <link rel="stylesheet" type="text/scss" href="/dwo_form_focus_mode/static/src/scss/form_focus.scss"/>
+        </xpath>
+        <xpath expr="//script[last()]" position="after">
+            <script type="text/javascript" src="/dwo_form_focus_mode/static/src/js/form_focus.js"/>
+        </xpath>
+    </template>
+
+    <template id="assets_tests" name="Form Focus Mode tours" inherit_id="web.assets_tests">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/dwo_form_focus_mode/static/tests/tours/form_focus_tour.js"/>
+            <script type="text/javascript" src="/dwo_form_focus_mode/static/tests/tours/form_focus_nochatter_tour.js"/>
+        </xpath>
+    </template>
+</odoo>
