@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 DuoTEK. Licensed under the Odoo Proprietary License v1.0 (OPL-1). -->
+<odoo>
+    <template id="assets_frontend" name="Login Page Themes (login page)" inherit_id="web.assets_frontend">
+        <xpath expr="//link[last()]" position="after">
+            <link rel="stylesheet" type="text/scss" href="/dwo_login_themes/static/src/scss/login_theme.scss"/>
+        </xpath>
+        <xpath expr="//script[last()]" position="after">
+            <script type="text/javascript" src="/dwo_login_themes/static/src/js/login_theme.js"/>
+        </xpath>
+    </template>
+
+    <template id="assets_backend" name="Login Page Themes (settings)" inherit_id="web.assets_backend">
+        <xpath expr="//link[last()]" position="after">
+            <link rel="stylesheet" type="text/scss" href="/dwo_login_themes/static/src/scss/settings.scss"/>
+        </xpath>
+    </template>
+
+    <template id="assets_tests" name="Login Page Themes tours" inherit_id="web.assets_tests">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/dwo_login_themes/static/tests/tours/login_tour.js"/>
+        </xpath>
+    </template>
+</odoo>
