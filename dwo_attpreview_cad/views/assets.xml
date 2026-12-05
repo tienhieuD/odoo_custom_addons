@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="dwo_attpreview_cad assets" inherit_id="web.assets_backend">
+        <xpath expr="//script[last()]" position="after">
+            <script type="text/javascript" src="/dwo_attpreview_cad/static/src/js/cad_viewer.js"/>
+        </xpath>
+    </template>
+
+    <template id="assets_tests" name="dwo_attpreview_cad tours" inherit_id="web.assets_tests">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/dwo_attpreview_cad/static/tests/tours/cad_tour.js"/>
+        </xpath>
+    </template>
+</odoo>
