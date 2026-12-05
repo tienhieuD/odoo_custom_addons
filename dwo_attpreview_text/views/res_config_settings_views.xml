@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 DuoTEK. Licensed under the Odoo Proprietary License v1.0 (OPL-1). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.dwo.attpreview.text</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="dwo_attpreview_core.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@data-key='dwo_attpreview_core']" position="inside">
+                <h2>Text and code pictures</h2><div class="row mt16 o_settings_container" name="dwo_attpreview_text_remote_block">
+                    <div class="col-12 col-lg-6 o_setting_box" id="dwo_attpreview_text_remote_images"><div class="o_setting_left_pane"><field name="dwo_attpreview_text_remote_images"/></div><div class="o_setting_right_pane"><span class="o_form_label">Load web pictures through the server</span><div class="text-muted">Pictures that a Markdown, HTML or notebook file links from the internet are downloaded by your Odoo server and shown from there; only real pictures are shown (programs and scripts are refused). The browser of the user never contacts the picture's website. When off, they are blocked and can be loaded per file with a button.</div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="dwo_attpreview_text_remote_https_only"><div class="o_setting_left_pane"><field name="dwo_attpreview_text_remote_https_only"/></div><div class="o_setting_right_pane"><span class="o_form_label">Only secure (HTTPS) pictures</span><div class="text-muted">Load only pictures served over HTTPS. Pictures over plain HTTP stay blocked.</div></div></div>
+                </div>
+                <h2>Text and code size limits</h2><div class="row mt16 o_settings_container" name="dwo_attpreview_text_size_block">
+                    <div class="col-12 col-lg-6 o_setting_box" id="dwo_attpreview_max_mb_text"><div class="o_setting_left_pane"/><div class="o_setting_right_pane"><span class="o_form_label">Text and code files</span><div class="text-muted">Larger files are not previewed. Applies to the file you open; a file inside another file is checked by its own type.</div><div class="content-group"><div class="mt8"><field name="dwo_attpreview_max_mb_text"/> MB</div></div></div></div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
