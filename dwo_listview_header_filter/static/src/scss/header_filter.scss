@@ -26,13 +26,30 @@
         display: block;
     }
 
+    transition: transform .12s ease, box-shadow .12s ease;
+
+    // a click area larger than the small box, so that a click beside it does not sort the column
+    &::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+    }
+
+    // under the pointer: bigger and lit, to show what a click will do
+    &:hover, &:focus-visible {
+        transform: scale(1.25);
+        color: var(--primary, #714b67);
+        border-color: var(--primary, #714b67);
+        box-shadow: 0 0 0 3px rgba(113, 75, 103, .25);
+    }
+
     &:active {
-        transform: scale(.8);
+        transform: scale(1);
     }
 
     &.o_dwo_hf_active {
         display: block;
-        color: #fff;
+        color: #fff !important;
         background: var(--primary, #714b67);
         border-color: var(--primary, #714b67);
     }
@@ -147,5 +164,44 @@
         justify-content: flex-end;
         gap: 8px;
         margin-top: 10px;
+    }
+}
+
+// A filtered column: the lit icon is part of the title, right after the text (column_fit.js widens the column if needed)
+.o_list_renderer thead th .o_dwo_hf_btn.o_dwo_hf_active,
+.o_list_renderer thead th:has(> .js_pin_this_column) .o_dwo_hf_btn.o_dwo_hf_active {
+    // in the flow like text; relative (not static) for its larger click area
+    position: relative;
+    right: auto;
+    bottom: auto;
+    flex: 0 0 auto;
+    align-self: center;
+    width: 18px;
+    height: 18px;
+    line-height: 16px;
+    margin: 0 4px !important;
+}
+
+.o_list_renderer thead th.o_dwo_hf_filtered > div > span {
+    flex-grow: 0 !important;
+}
+
+// the icon follows the title; the place kept for the sort arrow comes after it
+.o_list_renderer thead th.o_dwo_hf_filtered > div > i {
+    order: 1;
+}
+
+// in a right aligned column (reversed row) the title and its icon stay on the right
+.o_list_renderer thead th.o_dwo_hf_filtered > div.flex-row-reverse {
+    justify-content: flex-start;
+}
+
+// next to listview_sticky_header_and_column: its pin button (shown on hover) gets its own room at the end of the cell,
+// left of the handle that resizes the column
+.o_list_renderer thead th.o_dwo_hf_filtered:has(> .js_pin_this_column) {
+    padding-right: 32px !important;
+
+    > .js_pin_this_column {
+        right: 8px !important;
     }
 }

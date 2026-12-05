@@ -1,6 +1,6 @@
 /** @odoo-module **/
 // Copyright 2026 DuoTEK. Licensed under the Odoo Proprietary License v1.0 (OPL-1).
-import { Component, useState } from "@odoo/owl";
+import { Component, useEffect, useExternalListener, useRef, useState } from "@odoo/owl";
 import { Domain } from "@web/core/domain";
 import { useBus, useService } from "@web/core/utils/hooks";
 import { usePopover } from "@web/core/popover/popover_hook";
@@ -9,6 +9,7 @@ import { ListRenderer } from "@web/views/list/list_renderer";
 import { patch } from "@web/core/utils/patch";
 import { DwoHeaderFilterPopover } from "./filter_popover";
 import { buildFilter, filterKind } from "./filter_logic";
+import { rememberColumnWidth, scheduleColumnFit } from "./column_fit";
 
 // columns that show something else than the value of their field: no filter icon
 const NO_FILTER_WIDGETS = ["handle", "list_activity", "kanban_activity", "activity_exception", "badge_ribbon"];
@@ -28,6 +29,11 @@ export class DwoHeaderFilter extends Component {
         // Odoo 16: the popover hook only gives ``add``, which returns the function that closes the popover
         this.closePopover = null;
         useBus(this.searchModel, "update", () => this.render());
+        // after each draw of the icon or of the list, and when the window is resized: make room for the lit icons
+        this.buttonRef = useRef("button");
+        const fitColumns = () => scheduleColumnFit(this.buttonRef.el?.closest("table"));
+        useEffect(fitColumns);
+        useExternalListener(window, "resize", fitColumns);
     }
 
     get field() {
@@ -62,6 +68,9 @@ export class DwoHeaderFilter extends Component {
         }
         const item = this.activeItems[0];
         this.openedBy = ev.currentTarget;
+        if (!item) {
+            rememberColumnWidth(this.openedBy.closest("th"));
+        }
         this.openedBy.dataset.dwoHfOpen = "1";
         this.closePopover = this.popover.add(ev.currentTarget, DwoHeaderFilterPopover, {
             field: { ...this.field, name: this.props.column.name, string: this.props.column.label || this.field.string },
@@ -129,6 +138,12 @@ export class DwoHeaderFilter extends Component {
 }
 
 patch(ListRenderer.prototype, "dwo_listview_header_filter", {
+    setup() {
+        this._super(...arguments);
+        // the list sets its column widths again when it is drawn again
+        useEffect(() => scheduleColumnFit(this.tableRef.el));
+    },
+
     // (a method, not a getter: OWL copies every enumerable key of the renderer into slot contexts, a getter breaks that)
     // given to the template through ``t-component``: some renderers of Odoo copy ``ListRenderer.components`` before this
     // file is loaded, so a component added to that object would be missing in them

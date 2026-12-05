@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="dwo_listview_header_filter.Button" owl="1">
-        <button type="button" class="o_dwo_hf_btn btn btn-link p-0 ms-1" t-att-class="{ o_dwo_hf_active: active }"
+        <button type="button" t-ref="button" class="o_dwo_hf_btn btn btn-link p-0 ms-1" t-att-class="{ o_dwo_hf_active: active }"
                 t-att-data-dwo-hf="props.column.name" t-att-title="title" t-att-aria-pressed="active ? 'true' : 'false'"
                 t-on-click.stop="onClick" t-on-pointerup.stop="swallow" t-on-pointerdown.stop="swallow" t-on-dblclick.stop="swallow">
             <i class="fa fa-filter" role="img"/>

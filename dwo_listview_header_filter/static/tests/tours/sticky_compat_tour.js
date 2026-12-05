@@ -44,6 +44,7 @@ tour.register("dwo_listview_header_filter_sticky_tour", { test: true }, [
             }
         } },
         { trigger: th("type"), run() {
+            document.body.dataset.dwoHfWidth = this.$anchor[0].getBoundingClientRect().width;
             this.$anchor[0].querySelector(".o_dwo_hf_btn").click();
         } },
         { trigger: ".o_dwo_hf[data-kind=choice] .o_dwo_hf_row:contains('URL')", run: "click" },
@@ -52,6 +53,23 @@ tour.register("dwo_listview_header_filter_sticky_tour", { test: true }, [
         { content: "The pinned column is still frozen after the filter", trigger: `${th("name")}`, run() {
             if (getComputedStyle(this.$anchor[0]).position !== "sticky") {
                 throw new Error("the frozen column was lost");
+            }
+        } },
+        { content: "Drag another column while a column is filtered", trigger: th("create_uid"), run() {
+            const handle = this.$anchor[0].querySelector(".o_resize");
+            const box = handle.getBoundingClientRect();
+            const mouse = (target, name, x) => target.dispatchEvent(new MouseEvent(name, { bubbles: true, button: 0, clientX: x, clientY: box.top + 5 }));
+            mouse(handle, "mousedown", box.left);
+            mouse(window, "mousemove", box.left + 20);
+            mouse(window, "mouseup", box.left + 20);
+        } },
+        { content: "Remove the filter", trigger: ".o_searchview_facet:contains('Type: URL') .o_facet_remove", run: "click" },
+        { content: "The column that was filtered is not kept wide", trigger: `${th("type")}:not(.o_dwo_hf_filtered)`, run() {
+            const before = Number(document.body.dataset.dwoHfWidth);
+            const now = this.$anchor[0].getBoundingClientRect().width;
+            const saved = Object.entries(localStorage).filter(([key]) => key.endsWith("__widths")).map(([, value]) => JSON.parse(value).type);
+            if (now > before + 8 || saved.some((width) => width > before + 8)) {
+                throw new Error(`width kept: ${before} -> ${now}, remembered ${saved}`);
             }
         } },
         { content: "Unpin, to leave the browser storage clean", trigger: th("name"), run() {
