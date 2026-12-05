@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="dwo_attpreview_mail assets" inherit_id="web.assets_backend">
+        <xpath expr="//script[last()]" position="after">
+            <link rel="stylesheet" type="text/scss" href="/dwo_attpreview_mail/static/src/scss/mail_viewer.scss"/>
+            <script type="text/javascript" src="/dwo_attpreview_mail/static/src/js/mail_viewer.js"/>
+        </xpath>
+    </template>
+
+    <template id="assets_tests" name="dwo_attpreview_mail tours" inherit_id="web.assets_tests">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/dwo_attpreview_mail/static/tests/tours/mail_tour.js"/>
+        </xpath>
+    </template>
+</odoo>
