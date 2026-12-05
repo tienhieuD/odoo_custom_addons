@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="List Header Filter assets" inherit_id="web.assets_backend">
+        <xpath expr="//link[last()]" position="after">
+            <link rel="stylesheet" type="text/scss" href="/dwo_listview_header_filter/static/src/scss/header_filter.scss"/>
+        </xpath>
+        <xpath expr="//script[last()]" position="after">
+            <script type="text/javascript" src="/dwo_listview_header_filter/static/src/js/filter_logic.js"/>
+            <script type="text/javascript" src="/dwo_listview_header_filter/static/src/js/filter_popover.js"/>
+            <script type="text/javascript" src="/dwo_listview_header_filter/static/src/js/adapter.js"/>
+            <script type="text/javascript" src="/dwo_listview_header_filter/static/src/js/header_filter.js"/>
+            <!-- Odoo 12 has no web.assets_tests bundle: the tours are registered with the backend assets -->
+            <script type="text/javascript" src="/dwo_listview_header_filter/static/tests/tours/header_filter_tour.js"/>
+        </xpath>
+    </template>
+</odoo>
