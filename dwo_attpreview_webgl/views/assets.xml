@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="dwo_attpreview_webgl assets" inherit_id="web.assets_backend">
+        <xpath expr="//script[last()]" position="after">
+            <script type="text/javascript" src="/dwo_attpreview_webgl/static/src/js/webgl_viewer.js"/>
+        </xpath>
+    </template>
+</odoo>
