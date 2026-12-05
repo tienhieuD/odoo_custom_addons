@@ -45,6 +45,7 @@ registry.category("web_tour.tours").add("dwo_listview_header_filter_sticky_tour"
             }
         } },
         { trigger: th("type"), run() {
+            document.body.dataset.dwoHfWidth = (this.anchor || this.$anchor[0]).getBoundingClientRect().width;
             (this.anchor || this.$anchor[0]).querySelector(".o_dwo_hf_btn").click();
         } },
         { trigger: ".o_dwo_hf[data-kind=choice] .o_dwo_hf_row:contains('URL')", run: "click" },
@@ -53,6 +54,27 @@ registry.category("web_tour.tours").add("dwo_listview_header_filter_sticky_tour"
         { content: "The pinned column is still frozen after the filter", trigger: `${th("name")}`, run() {
             if (getComputedStyle(this.anchor).position !== "sticky") {
                 throw new Error("the frozen column was lost");
+            }
+        } },
+        { content: "Drag another column while a column is filtered", trigger: th("create_uid"), run() {
+            const handle = (this.anchor || this.$anchor[0]).querySelector(".o_resize");
+            const box = handle.getBoundingClientRect();
+            const fire = (target, name, x) => {
+                const options = { bubbles: true, button: 0, clientX: x, clientY: box.top + 5 };
+                target.dispatchEvent(new PointerEvent(`pointer${name}`, options));
+                target.dispatchEvent(new MouseEvent(`mouse${name}`, options));
+            };
+            fire(handle, "down", box.left);
+            fire(window, "move", box.left + 20);
+            fire(window, "up", box.left + 20);
+        } },
+        { content: "Remove the filter", trigger: ".o_searchview_facet:contains('Type: URL') .o_facet_remove", run: "click" },
+        { content: "The column that was filtered is not kept wide", trigger: `${th("type")}:not(.o_dwo_hf_filtered)`, run() {
+            const before = Number(document.body.dataset.dwoHfWidth);
+            const now = (this.anchor || this.$anchor[0]).getBoundingClientRect().width;
+            const saved = Object.entries(localStorage).filter(([key]) => key.endsWith("__widths")).map(([, value]) => JSON.parse(value).type);
+            if (now > before + 8 || saved.some((width) => width > before + 8)) {
+                throw new Error(`width kept: ${before} -> ${now}, remembered ${saved}`);
             }
         } },
         { content: "Unpin, to leave the browser storage clean", trigger: th("name"), run() {
