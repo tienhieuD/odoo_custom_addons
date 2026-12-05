@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 DuoTEK. Licensed under the Odoo Proprietary License v1.0 (OPL-1). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.dwo.attpreview.3d</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="dwo_attpreview_core.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@data-key='dwo_attpreview_core']" position="inside">
+                <h2>3D model size limits</h2><div class="row mt16 o_settings_container" name="dwo_attpreview_3d_size_block">
+                    <div class="col-12 col-lg-6 o_setting_box" id="dwo_attpreview_max_mb_model3d_mesh"><div class="o_setting_left_pane"/><div class="o_setting_right_pane"><span class="o_form_label">Meshes: STL, OBJ, PLY</span><div class="text-muted">Larger files are not previewed. Applies to the file you open; a file inside another file is checked by its own type.</div><div class="content-group"><div class="mt8"><field name="dwo_attpreview_max_mb_model3d_mesh"/> MB</div></div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="dwo_attpreview_max_mb_model3d_scene"><div class="o_setting_left_pane"/><div class="o_setting_right_pane"><span class="o_form_label">Scenes: GLB, GLTF, 3MF, FBX, DAE</span><div class="text-muted">Larger files are not previewed. Applies to the file you open; a file inside another file is checked by its own type.</div><div class="content-group"><div class="mt8"><field name="dwo_attpreview_max_mb_model3d_scene"/> MB</div></div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="dwo_attpreview_max_mb_model3d_step"><div class="o_setting_left_pane"/><div class="o_setting_right_pane"><span class="o_form_label">CAD solids: STEP, IGES</span><div class="text-muted">Larger files are not previewed. Applies to the file you open; a file inside another file is checked by its own type.</div><div class="content-group"><div class="mt8"><field name="dwo_attpreview_max_mb_model3d_step"/> MB</div></div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="dwo_attpreview_max_mb_model3d_rhino"><div class="o_setting_left_pane"/><div class="o_setting_right_pane"><span class="o_form_label">Rhino: 3DM</span><div class="text-muted">Larger files are not previewed. Applies to the file you open; a file inside another file is checked by its own type.</div><div class="content-group"><div class="mt8"><field name="dwo_attpreview_max_mb_model3d_rhino"/> MB</div></div></div></div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
