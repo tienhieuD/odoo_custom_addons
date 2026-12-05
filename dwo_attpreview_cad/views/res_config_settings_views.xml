@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 DuoTEK. Licensed under the Odoo Proprietary License v1.0 (OPL-1). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.dwo.attpreview.cad</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="dwo_attpreview_core.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@data-key='dwo_attpreview_core']" position="inside">
+                <h2>CAD size limits</h2><div class="row mt16 o_settings_container" name="dwo_attpreview_cad_size_block">
+                    <div class="col-12 col-lg-6 o_setting_box" id="dwo_attpreview_max_mb_cad_dxf"><div class="o_setting_left_pane"/><div class="o_setting_right_pane"><span class="o_form_label">DXF drawings</span><div class="text-muted">Larger files are not previewed. Applies to the file you open; a file inside another file is checked by its own type.</div><div class="content-group"><div class="mt8"><field name="dwo_attpreview_max_mb_cad_dxf"/> MB</div></div></div></div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
