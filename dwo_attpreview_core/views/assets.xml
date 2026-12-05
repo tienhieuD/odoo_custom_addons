@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="dwo_attpreview_core assets" inherit_id="web.assets_backend">
+        <xpath expr="//script[last()]" position="after">
+            <link rel="stylesheet" type="text/scss" href="/dwo_attpreview_core/static/src/scss/attachment_preview.scss"/>
+            <link rel="stylesheet" type="text/scss" href="/dwo_attpreview_core/static/src/scss/field_preview.scss"/>
+            <link rel="stylesheet" type="text/scss" href="/dwo_attpreview_core/static/src/scss/tree_view.scss"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/lib/tree_libs/tree_libs.min.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/compat_web.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/owl_compat.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/attachment_list_patch.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/attachment_preview.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/engine_boolean.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/field_preview.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/file_kind.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/safe_frame.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/tree_view.js"/>
+        </xpath>
+    </template>
+
+    <template id="assets_tests" name="dwo_attpreview_core tours" inherit_id="web.assets_tests">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/dwo_attpreview_core/static/tests/tours/field_tour.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/tests/tours/preview_tour.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/tests/tours/tour_compat.js"/>
+        </xpath>
+    </template>
+</odoo>

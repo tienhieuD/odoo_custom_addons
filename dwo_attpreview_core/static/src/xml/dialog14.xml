@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Duotek. Licensed under the GNU Lesser General Public License v3.0 (LGPL-3). -->
+<!-- Odoo 14: the Dialog of this family (a copy of web.Dialog of Odoo 15, built on a Bootstrap modal) -->
+<templates xml:space="preserve">
+    <t t-name="dwo_attpreview_core.Dialog14" owl="1">
+        <div class="o_dialog">
+            <div role="dialog" class="modal o_technical_modal" tabindex="-1"
+                 t-att-class="{ o_technical_modal: technical, o_modal_full: fullscreen }" t-ref="modal">
+                <div class="modal-dialog" t-att-class="size">
+                    <div class="modal-content" t-att-class="contentClass">
+                        <header t-if="renderHeader" class="modal-header">
+                            <h4 class="modal-title"><t t-esc="title"/></h4>
+                            <button type="button" class="close" aria-label="Close" tabindex="-1" t-on-click="close">×</button>
+                        </header>
+                        <main class="modal-body">
+                            <t t-call="{{ constructor.bodyTemplate }}"/>
+                        </main>
+                        <footer t-if="renderFooter" class="modal-footer">
+                            <t t-call="{{ constructor.footerTemplate }}"/>
+                        </footer>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="dwo_attpreview_core.DialogFooterDefault14" owl="1">
+        <button class="btn btn-primary" t-on-click="close">Ok</button>
+    </t>
+    <t t-name="dwo_attpreview_core.ConfirmationBody14" owl="1">
+        <p style="white-space: pre-wrap;"><t t-esc="props.body"/></p>
+    </t>
+    <t t-name="dwo_attpreview_core.ConfirmationFooter14" owl="1">
+        <button class="btn btn-primary o_dwo_confirm" t-on-click="_confirm">Ok</button>
+        <button class="btn btn-secondary o_dwo_cancel" t-on-click="_cancel">Cancel</button>
+    </t>
+</templates>
