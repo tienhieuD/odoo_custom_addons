@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo 12: the minifier of the asset bundles changes the code that has a template literal (it strips the spaces inside
+         and reads "//" as a comment): the scripts of this module are loaded as they are, after the backend bundle
+         (the tours too: Odoo 12 has no web.assets_tests bundle) -->
+    <template id="webclient_scripts" inherit_id="web.webclient_bootstrap">
+        <xpath expr="//t[@t-call-assets='web.assets_backend'][@t-css='false']" position="after">
+            <script type="text/javascript" src="/dwo_attpreview_office/static/src/js/office_viewer.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_office/static/tests/tours/office_tour.js"/>
+        </xpath>
+    </template>
+</odoo>
