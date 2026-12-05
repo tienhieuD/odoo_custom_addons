@@ -6,6 +6,8 @@ from odoo.tests import HttpCase, tagged
 class TestHeaderFilterTour(HttpCase):
     """The filter icons of the attachments list: checkboxes, quick dates, operators, and the facet in the search bar."""
 
+    browser_size = "1366,768"
+
     def setUp(self):
         super().setUp()
         self.env["ir.attachment"].create([
@@ -17,10 +19,17 @@ class TestHeaderFilterTour(HttpCase):
     def test_01_filters_and_search_bar(self):
         self.start_tour("/web#action=base.action_attachment", "dwo_listview_header_filter_tour", login="admin")
 
+    def test_02_contacts_list(self):
+        self.env["res.partner"].create({"name": "dwo-hf-partner"})
+        self.start_tour("/web#action=base.action_partner_form&view_type=list", "dwo_listview_header_filter_partner_tour",
+                        login="admin")
+
 
 @tagged("post_install", "-at_install")
 class TestStickyCompatibility(HttpCase):
     """Installed together with the list sticky header and column freeze module of DuoTEK (skipped when it is not)."""
+
+    browser_size = "1366,768"
 
     def test_01_with_sticky_header_and_column(self):
         sticky = self.env["ir.module.module"].search([

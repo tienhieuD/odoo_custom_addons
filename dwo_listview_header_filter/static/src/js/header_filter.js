@@ -1,6 +1,6 @@
 /** @odoo-module **/
 // Copyright 2026 DuoTEK. Licensed under the Odoo Proprietary License v1.0 (OPL-1).
-import { Component, useState } from "@odoo/owl";
+import { Component, onMounted, onPatched, useExternalListener, useRef, useState } from "@odoo/owl";
 import { Domain } from "@web/core/domain";
 import { useBus, useService } from "@web/core/utils/hooks";
 import { usePopover } from "@web/core/popover/popover_hook";
@@ -9,6 +9,7 @@ import { ListRenderer } from "@web/views/list/list_renderer";
 import { patch } from "@web/core/utils/patch";
 import { DwoHeaderFilterPopover } from "./filter_popover";
 import { buildFilter, filterKind } from "./filter_logic";
+import { rememberColumnWidth, scheduleColumnFit } from "./column_fit";
 
 // columns that show something else than the value of their field: no filter icon
 const NO_FILTER_WIDGETS = ["handle", "list_activity", "kanban_activity", "activity_exception", "badge_ribbon"];
@@ -35,6 +36,12 @@ export class DwoHeaderFilter extends Component {
             },
         });
         useBus(this.searchModel, "update", () => this.render());
+        // after each draw of the icon or of the list, and when the window is resized: make room for the lit icons
+        this.buttonRef = useRef("button");
+        const fitColumns = () => scheduleColumnFit(this.buttonRef.el?.closest("table"));
+        onMounted(fitColumns);
+        onPatched(fitColumns);
+        useExternalListener(window, "resize", fitColumns);
     }
 
     get field() {
@@ -69,6 +76,9 @@ export class DwoHeaderFilter extends Component {
         }
         const item = this.activeItems[0];
         this.openedBy = ev.currentTarget;
+        if (!item) {
+            rememberColumnWidth(this.openedBy.closest("th"));
+        }
         this.openedBy.dataset.dwoHfOpen = "1";
         this.popover.open(ev.currentTarget, {
             field: { ...this.field, name: this.props.column.name, string: this.props.column.label || this.field.string },
@@ -130,6 +140,14 @@ patch(ListRenderer, {
 });
 
 patch(ListRenderer.prototype, {
+    setup() {
+        super.setup(...arguments);
+        // the list sets its column widths again when it is drawn again
+        const fitColumns = () => scheduleColumnFit(this.tableRef.el);
+        onMounted(fitColumns);
+        onPatched(fitColumns);
+    },
+
     /** The icon is shown on the lists that have a search bar (not on a list inside a form) and on fields that can be filtered. */
     dwoHfEnabled(column) {
         const searchModel = this.env.searchModel;
