@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="dwo_listview_header_filter.Button">
-        <button type="button" class="o_dwo_hf_btn btn btn-link p-0 ms-1" t-att-class="{ o_dwo_hf_active: this.active }"
+        <button type="button" t-ref="this.buttonRef" class="o_dwo_hf_btn btn btn-link p-0 ms-1" t-att-class="{ o_dwo_hf_active: this.active }"
                 t-att-data-dwo-hf="this.props.column.name" t-att-title="this.title" t-att-aria-pressed="this.active ? 'true' : 'false'"
                 t-on-click.stop="(ev) => this.onClick(ev)" t-on-pointerup.stop="(ev) => this.swallow(ev)" t-on-pointerdown.stop="(ev) => this.swallow(ev)" t-on-dblclick.stop="(ev) => this.swallow(ev)">
-            <i class="fa fa-filter" role="img"/>
+            <i class="oi oi-filled" data-icon="filter_alt" role="img"/>
         </button>
     </t>
 
