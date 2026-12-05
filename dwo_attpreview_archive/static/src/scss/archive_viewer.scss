@@ -1,0 +1,49 @@
+// Copyright 2026 DuoTEK. Licensed under the Odoo Proprietary License v1.0 (OPL-1).
+.o_dwo_arc {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    background: var(--bs-body-bg, #fff);
+
+    .o_dwo_arc_bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.75rem;
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid var(--bs-border-color, #e5e7eb);
+        font-size: 0.875rem;
+    }
+    .o_dwo_arc_tools {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        margin-left: auto;
+    }
+    .o_dwo_arc_search {
+        position: relative;
+        > .fa {
+            position: absolute;
+            left: 0.55rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--bs-secondary-color, #6b7280);
+            font-size: 0.8rem;
+        }
+        input {
+            width: 14rem;
+            padding-left: 1.7rem;
+        }
+    }
+    .o_dwo_arc_note {
+        border-radius: 0;
+        padding: 0.35rem 1rem;
+        font-size: 0.8125rem;
+    }
+    .o_dwo_arc_empty {
+        padding: 1rem;
+        text-align: center;
+    }
+}
