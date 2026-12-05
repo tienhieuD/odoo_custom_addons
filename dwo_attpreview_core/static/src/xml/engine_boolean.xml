@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Duotek. Licensed under the GNU Lesser General Public License v3.0 (LGPL-3). -->
+<templates xml:space="preserve">
+    <!-- Odoo 15: the Dialog is a base class: its body and its footer are templates -->
+    <t t-name="dwo_attpreview_core.EngineStoreBody" owl="1">
+        <div class="o_dwo_ap_store">
+            <p class="o_dwo_ap_store_facts mb-2">
+                <strong>File types:</strong> <span t-esc="extensions"/>
+            </p>
+            <iframe t-if="state.srcdoc" class="o_dwo_ap_store_desc" t-att-srcdoc="state.srcdoc" sandbox="" title="Description"/>
+            <p class="o_dwo_ap_store_note text-muted mt-3 mb-0">
+                This engine is not in the addons of this database, so Odoo cannot install it yet.
+                After you get the module, copy it to your addons folder, update the apps list,
+                then tick it again here. Odoo Online cannot install third-party apps.
+            </p>
+        </div>
+    </t>
+    <t t-name="dwo_attpreview_core.EngineStoreFooter" owl="1">
+        <a class="btn btn-primary o_dwo_ap_store_link" t-att-href="props.info.store_url" target="_blank" rel="noopener noreferrer">Open on Odoo Apps</a>
+        <button class="btn btn-secondary o_dwo_ap_store_close" t-on-click="close">Close</button>
+    </t>
+</templates>
