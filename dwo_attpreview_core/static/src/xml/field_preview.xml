@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Duotek. Licensed under the GNU Lesser General Public License v3.0 (LGPL-3). -->
+<!-- Odoo 15: the file fields, lists and kanbans are legacy views: their Preview buttons are drawn by field_preview.js
+     (jQuery), no Owl template is needed. -->
+<templates xml:space="preserve">
+</templates>

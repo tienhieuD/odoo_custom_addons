@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="dwo_attpreview_core styles" inherit_id="web.assets_backend">
+        <xpath expr="//link[last()]" position="after">
+            <link rel="stylesheet" type="text/scss" href="/dwo_attpreview_core/static/src/scss/attachment_preview.scss"/>
+            <link rel="stylesheet" type="text/scss" href="/dwo_attpreview_core/static/src/scss/field_preview.scss"/>
+            <link rel="stylesheet" type="text/scss" href="/dwo_attpreview_core/static/src/scss/tree_view.scss"/>
+        </xpath>
+    </template>
+
+    <!-- Odoo 12: the minifier of the asset bundles changes the code that has a template literal (it strips the spaces inside
+         and reads "//" as a comment): the scripts of this module are loaded as they are, after the backend bundle
+         (the tours too: Odoo 12 has no web.assets_tests bundle) -->
+    <template id="webclient_scripts" inherit_id="web.webclient_bootstrap">
+        <xpath expr="//t[@t-call-assets='web.assets_common'][@t-css='false']" position="before">
+            <script type="text/javascript" src="/dwo_attpreview_core/static/lib/tree_libs/tree_libs.min.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/lib/owl/owl.js"/>
+        </xpath>
+        <xpath expr="//t[@t-call-assets='web.assets_backend'][@t-css='false']" position="after">
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/compat_web.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/owl_compat.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/attachment_list_patch.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/attachment_preview.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/engine_boolean.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/field_preview.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/file_kind.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/safe_frame.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/src/js/tree_view.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/tests/tours/field_tour.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/tests/tours/preview_tour.js"/>
+            <script type="text/javascript" src="/dwo_attpreview_core/static/tests/tours/tour_compat.js"/>
+        </xpath>
+    </template>
+</odoo>
