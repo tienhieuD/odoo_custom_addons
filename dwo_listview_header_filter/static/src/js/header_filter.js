@@ -10,6 +10,7 @@ import { patch } from "@web/core/utils/patch";
 import { DwoHeaderFilterPopover } from "./filter_popover";
 import { buildFilter, filterKind } from "./filter_logic";
 import { rememberColumnWidth, scheduleColumnFit } from "./column_fit";
+import { activeFavorite, splitFavorite } from "./favorite_state";
 
 // columns that show something else than the value of their field: no filter icon
 const NO_FILTER_WIDGETS = ["handle", "list_activity", "kanban_activity", "activity_exception", "badge_ribbon"];
@@ -17,7 +18,8 @@ const NO_FILTER_WIDGETS = ["handle", "list_activity", "kanban_activity", "activi
 /**
  * The filter icon of a list column header. A filter is a search item of the search bar (a facet) marked with
  * ``dwoHf = {field, kind, state}``: the icon is lit while such an item is in the query, so removing the facet (or
- * "clear all") in the search bar puts the icon out, and the icon's own Reset removes the facet.
+ * "clear all") in the search bar puts the icon out, and the icon's own Reset removes the facet. The icon is also lit by
+ * a Favorite that was saved with header filters (see favorite_state.js).
  */
 export class DwoHeaderFilter extends Component {
     static template = "dwo_listview_header_filter.Button";
@@ -59,13 +61,24 @@ export class DwoHeaderFilter extends Component {
         return query.map((q) => searchItems[q.searchItemId]).filter((item) => item && item.dwoHf && item.dwoHf.field === name);
     }
 
+    /** This column's filter kept in the active Favorite: ``{favorite, col}`` or ``null``. */
+    get favoriteFilter() {
+        const favorite = activeFavorite(this.searchModel);
+        const col = favorite && favorite.data.cols.find((c) => c.field === this.props.column.name && c.kind === this.kind);
+        return col ? { favorite, col } : null;
+    }
+
     get active() {
-        return this.activeItems.length > 0;
+        return this.activeItems.length > 0 || Boolean(this.favoriteFilter);
     }
 
     get title() {
         const item = this.activeItems[0];
-        return item ? item.description : _t("Filter this column");
+        if (item) {
+            return item.description;
+        }
+        const kept = this.favoriteFilter;
+        return kept ? kept.col.description : _t("Filter this column");
     }
 
     onClick(ev) {
@@ -75,18 +88,31 @@ export class DwoHeaderFilter extends Component {
             return;
         }
         const item = this.activeItems[0];
+        const kept = item ? null : this.favoriteFilter;
         this.openedBy = ev.currentTarget;
-        if (!item) {
+        if (!item && !kept) {
             rememberColumnWidth(this.openedBy.closest("th"));
         }
         this.openedBy.dataset.dwoHfOpen = "1";
         this.popover.open(ev.currentTarget, {
             field: { ...this.field, name: this.props.column.name, string: this.props.column.label || this.field.string },
             kind: this.kind,
-            initial: item ? item.dwoHf.state : null,
+            initial: item ? item.dwoHf.state : kept ? JSON.parse(JSON.stringify(kept.col.state)) : null,
             onApply: (state) => this.apply(state),
             onReset: () => this.reset(),
         });
+    }
+
+    /** Before this column is changed: a Favorite that holds its filter becomes plain facets again. */
+    splitFavorite() {
+        const kept = this.favoriteFilter;
+        if (kept) {
+            try {
+                splitFavorite(this.searchModel, kept.favorite);
+            } catch {
+                // the Favorite stays as it is; the change of the column is added on top of it
+            }
+        }
     }
 
     swallow(ev) {
@@ -104,6 +130,7 @@ export class DwoHeaderFilter extends Component {
         const model = this.searchModel;
         model.blockNotification = true;
         try {
+            this.splitFavorite();
             for (const item of this.activeItems) {
                 model.deactivateGroup(item.groupId);
             }
@@ -125,6 +152,7 @@ export class DwoHeaderFilter extends Component {
         const model = this.searchModel;
         model.blockNotification = true;
         try {
+            this.splitFavorite();
             for (const item of this.activeItems) {
                 model.deactivateGroup(item.groupId);
             }
