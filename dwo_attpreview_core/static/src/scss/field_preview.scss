@@ -42,3 +42,40 @@
     background-color: var(--o-view-background-color, $white);
     padding: 0.15rem 0.4rem;
 }
+
+// Hover, press and keyboard focus: the eye gets a tinted pill and grows a little, so people see it is a button.
+// box-shadow and transform do not move anything around it (the height of the field stays the same).
+.o_dwo_ap_field_preview,
+.o_dwo_ap_m2mb_preview,
+.o_dwo_ap_list_preview,
+.o_dwo_ap_kanban_preview {
+    cursor: pointer;
+    border-radius: $border-radius;
+    transition: color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+    &:hover {
+        color: darken($o-action, 8%);
+        background-color: mix($o-action, $white, 14%);
+        box-shadow: 0 0 0 3px mix($o-action, $white, 14%);
+        filter: none;
+        transform: scale(1.12);
+    }
+    &:active {
+        transform: scale(0.94);
+    }
+    &:focus-visible {
+        outline: 2px solid rgba($o-action, 0.6);
+        outline-offset: 1px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+        &:hover,
+        &:active {
+            transform: none;
+        }
+    }
+}
+
+// the text button ("Preview" next to a file name) only gets the pill: growing a word looks jumpy
+.o_dwo_ap_field_preview_text:hover {
+    transform: none;
+}
