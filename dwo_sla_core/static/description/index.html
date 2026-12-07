@@ -1,509 +1,251 @@
 <section class="oe_container">
 <div class="container">
 
-    <div class="text-center pt-5 pb-3 border-bottom">
-        <h1 class="font-weight-bold mt-0 mb-2" style="font-size: 30px; color: #15133A;">SLA &amp; Escalation for Odoo</h1>
-        <p class="font-weight-bold mb-2" style="font-size: 18px; color: #15133A;">Service Level Agreements, Operational Level Agreements and escalation chains &mdash; on any model, not just support tickets.</p>
-        <p class="mb-4" style="font-size: 15px;">Define commitments once with point-and-click conditions, and let the engine measure, pause, breach and escalate them automatically, in real working hours, with a full audit trail and ten built-in reports to see how you are doing.</p>
+    <div class="text-center pt-5 pb-4">
+        <h1 class="font-weight-bold mt-0 mb-3" style="font-size: 44px; color: #141414;">Promise it once. Measure it for you.</h1>
+        <p class="mx-auto mb-0" style="font-size: 19px; color: #5E5E5E;">An SLA engine for any Odoo model: working hours, pauses, breaches, staged escalation and ten ready reports.</p>
     </div>
 
-    <div class="my-5">
-        <p class="mb-4" style="font-size: 17px;">Most SLA tools only watch one kind of record: a helpdesk ticket. <strong>Enterprise SLA &amp; Escalation Engine</strong> is built differently &mdash; it watches <strong>any model in your Odoo database</strong>. Sales orders stuck in approval, manufacturing orders behind schedule, expense reports awaiting validation, onboarding tasks, vendor commitments: if it is a record in Odoo, you can put a measurable, time-bound commitment on it. Every rule is pure configuration &mdash; domain conditions, a target duration and a working calendar &mdash; so your implementation team defines new SLAs without writing a line of Python. The engine runs in the background, attaches, pauses, resumes, completes and escalates tasks automatically, and keeps a complete, tamper-evident event log explaining every decision it made. Prefer a full walkthrough? Read the <a href="user_guide.html">step-by-step User Guide</a>.</p>
-        <div class="text-center mb-4">
-            <img src="flow.png" alt="How it works: configure conditions on any model, a record qualifies and a task is created, the clock runs against the working calendar with pause and resume, and multi-stage escalation fires before and at breach" class="img-fluid rounded shadow-sm"/>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">One commitment, one definition.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Pick the model, the target, the duration and the calendar. Conditions use Odoo's own domain editor.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshot_12.webp" alt="An SLA Definition form with the Start Condition and the number of matching records" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Status on the record itself.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">A chip next to the pager shows the time left or the overrun, and turns red when breached.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="screenshot_8.webp" alt="A lead form with a red SLA chip next to the pager" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Remind and escalate in stages.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">75%, 100%, 150%: email a person or run a standard Server Action at each step.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshot_15.webp" alt="The Escalation tab with four percentage steps" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Time counts in working hours.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Deadlines follow a working calendar, not the wall clock. Holidays are skipped.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="screenshot_17.webp" alt="A working schedule from Monday to Friday, 40 hours a week" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-4" style="font-size: 30px; color: #15133A;">Why Enterprises Choose This Engine</h2>
+    <h2 class="font-weight-bold text-center mb-5" style="font-size: 32px; color: #141414; margin-top: 72px;">All the features done right.</h2>
     <div class="row">
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2C2A6B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">One Engine, Every Department</h4>
-                    <p class="mb-0" style="font-size: 14px;">Support, sales, procurement, manufacturing, HR &mdash; one SLA engine covers them all instead of a different ad-hoc tool per department.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Any model</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Not only helpdesk: sales, manufacturing, expenses, tasks.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2C2A6B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Accountability You Can Prove</h4>
-                    <p class="mb-0" style="font-size: 14px;">Every attach, pause, resume, breach and escalation is logged with a timestamp and a reason. When a customer or an auditor asks &ldquo;why was this late?&rdquo;, you have the answer.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Six conditions</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Start, Stop, Pause, Resume, Cancel, Reset.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2C2A6B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">No-Code Rule Authoring</h4>
-                    <p class="mb-0" style="font-size: 14px;">Business analysts configure start, stop, pause, resume, cancel and reset conditions with Odoo's own domain builder &mdash; the same point-and-click editor used for filters, no developer needed for a new rule.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Audit trail</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Every attach, pause, breach and escalation is logged.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Apply to existing records</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Turn an SLA on after the fact.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Per-rule timezone</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">It always wins over the calendar's timezone.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Ten reports</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Trend, distribution, backlog, heatmap and more.</p>
             </div>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-4" style="font-size: 30px; color: #15133A;">Key Features &amp; Capabilities</h2>
-    <div class="row">
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Model-Agnostic by Design</h4>
-                    <p class="mb-0" style="font-size: 14px;">Point an SLA Definition at <em>any</em> Odoo model through its six conditions: Start, Stop, Pause, Resume, Cancel and Reset. The engine snapshots the rule when a task attaches, so editing a definition later never changes tasks already running.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Enable When You Are Ready</h4>
-                    <p class="mb-0" style="font-size: 14px;">A new definition starts disabled, so you can finish and review it first. One <strong>Enable</strong> button turns it on, <strong>Disable</strong> stops it attaching to new records while running tasks finish, and a ribbon and a list toggle show which is which.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Apply to Existing Records</h4>
-                    <p class="mb-0" style="font-size: 14px;">Turn an SLA on after the fact: <strong>Apply to Existing Records</strong> attaches it to the records that already match, with an optional extra filter. The first batch runs at once, larger sets continue in the background, and every run is listed on the definition.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Real Working-Hour Calculations</h4>
-                    <p class="mb-0" style="font-size: 14px;">Durations are measured against a working calendar (business hours), not the wall clock &mdash; a 4-hour SLA opened Friday at 16:00 does not breach over the weekend, and holidays defined on the calendar are skipped too. No calendar selected means a straightforward 24/7 clock instead.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">SLA and OLA in One Model</h4>
-                    <p class="mb-0" style="font-size: 14px;">Classify each definition as a customer-facing SLA or an internal Operational Level Agreement, optionally tie it to a Vendor for underpinning contracts, and flag it as an officially published Service Commitment for reporting.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Multi-Stage Escalation, Zero Setup</h4>
-                    <p class="mb-0" style="font-size: 14px;">Chain as many percentage thresholds as you need &mdash; a 75% warning, a 100% breach notice, a 150% director alert. Each stage emails a responsible person out of the box, or runs a standard Odoo Server Action for custom automation.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Retroactive Start &amp; Pause</h4>
-                    <p class="mb-0" style="font-size: 14px;">Backdate the SLA start to a date already on the record (for example its creation time) instead of the moment the rule was configured, and credit any backdated period that was already on hold &mdash; reconstructed from the record's own change history.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Per-Rule Timezone</h4>
-                    <p class="mb-0" style="font-size: 14px;">Every definition has its own timezone, which always wins over the timezone of the working calendar. Reuse one calendar across regions without touching the original: the engine keeps a hidden copy of it in the timezone you chose.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Status On the Record Itself</h4>
-                    <p class="mb-0" style="font-size: 14px;">A status chip in the top bar of every record under an SLA shows the worst running task at a glance: time left, a progress bar and a red state the instant it is breached &mdash; no separate screen to check, no code. An optional smart button adds the count of active and breached tasks.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Ten Built-in Reports</h4>
-                    <p class="mb-0" style="font-size: 14px;">A Reporting menu with ten ready-made screens: compliance trend, response-time distribution, status mix, open backlog and ageing, performance by definition and by source, pause analysis, escalation activity, source heatmap and calendar impact. Read-only, for SLA Users and Managers.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Colours That Mean Something</h4>
-                    <p class="mb-0" style="font-size: 14px;">In the charts, On Time is always green, Late orange, Breached (Open) red, Running blue-grey, Paused light grey and Cancelled grey, whatever the grouping, and the trend chart's rate axis stays between 0 and 100%.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Filters for Every Question</h4>
-                    <p class="mb-0" style="font-size: 14px;">Open, Breached Open, Late, Last 30 Days, This Week, Due This Week, Response or Resolution, SLA or OLA &mdash; one click each. Group by outcome, usage range, week or month of start, end or deadline, then export the pivot to a spreadsheet.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #15133A;">See It in Action</h2>
-    <p class="mb-3" style="font-size: 16px;">From drafting a definition to the reports, all from the demo data of a small company: leads, support tasks and sales orders under 18 definitions. Pick a tab to jump to the part that matters to you: set-up first, then what you see on the records, then ten reporting screens.</p>
-    <ul class="nav nav-tabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link active" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_definition" role="tab" aria-controls="dwo_sla_shot_definition" aria-selected="true">Definition</a>
+    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #141414;">Good to know</h2>
+    <ul class="nav mb-2" role="tablist">
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark active" data-toggle="tab" data-bs-toggle="tab" href="#sla_limits" role="tab" aria-controls="sla_limits" aria-selected="true" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Limitations</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_pause" role="tab" aria-controls="dwo_sla_shot_pause" aria-selected="false">Pause & Resume</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#sla_install" role="tab" aria-controls="sla_install" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Install</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_reset" role="tab" aria-controls="dwo_sla_shot_reset" aria-selected="false">Reset</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_escalation" role="tab" aria-controls="dwo_sla_shot_escalation" aria-selected="false">Escalation</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_apply" role="tab" aria-controls="dwo_sla_shot_apply" aria-selected="false">Existing Records</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_hours" role="tab" aria-controls="dwo_sla_shot_hours" aria-selected="false">Working Hours</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_holidays" role="tab" aria-controls="dwo_sla_shot_holidays" aria-selected="false">Holidays</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_chip" role="tab" aria-controls="dwo_sla_shot_chip" aria-selected="false">Status Chip</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_task" role="tab" aria-controls="dwo_sla_shot_task" aria-selected="false">SLA Task</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_trend" role="tab" aria-controls="dwo_sla_shot_trend" aria-selected="false">Compliance Trend</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_distribution" role="tab" aria-controls="dwo_sla_shot_distribution" aria-selected="false">Response Time</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_status" role="tab" aria-controls="dwo_sla_shot_status" aria-selected="false">Status Mix</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_backlog" role="tab" aria-controls="dwo_sla_shot_backlog" aria-selected="false">Backlog & Ageing</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_performance" role="tab" aria-controls="dwo_sla_shot_performance" aria-selected="false">Performance</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_escalation_report" role="tab" aria-controls="dwo_sla_shot_escalation_report" aria-selected="false">Escalation Activity</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_shot_calendar" role="tab" aria-controls="dwo_sla_shot_calendar" aria-selected="false">Calendar Impact</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#sla_faq" role="tab" aria-controls="sla_faq" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">FAQ</a>
         </li>
     </ul>
-    <div class="tab-content border border-top-0 rounded-bottom p-4 mb-5">
-        <div class="tab-pane fade show active" id="dwo_sla_shot_definition" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">One Commitment, One Definition</h4>
-            <p class="mb-2" style="font-size: 14px;">Each commitment is an SLA Definition: the model it applies to, SLA or OLA, the target, the duration, the working calendar and when to warn that it is due soon. The Start Condition is built with Odoo's own domain editor and the form tells you how many records match right now. <strong>Enable</strong> or <strong>Disable</strong> at the top lets you draft first and switch on when ready, and a <strong>Open Tasks</strong> button opens the tasks of the definition.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_12.png" alt="SLA Definition form with Scope, Classification, Duration and Calendar groups, the Start Condition tab with 22 matching records, Disable and Apply to Existing Records buttons and a Open Tasks button" class="img-fluid rounded shadow"/>
-            </div>
+    <div class="tab-content border p-4 mb-5" style="border-radius: 24px;">
+        <div class="tab-pane fade show active" id="sla_limits" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;"><strong>An empty condition means not configured.</strong> It never matches, even though the domain editor labels the empty domain Match all records. To match every record write a rule that is always true, such as <code>[('id', '!=', 0)]</code>.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>A new definition starts disabled.</strong> Press Enable when you are ready. One created by code or import must set <code>active=True</code>.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Running tasks keep their snapshot.</strong> Editing a rule changes only the tasks created afterwards.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>A failed escalation action</strong> is logged once with its error on the Unresolved Error Events screen. It does not retry automatically.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Calendar copies</strong> made for a timezone share the holidays of the original at the time of the copy and do not follow later changes.</p>
         </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_pause" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Stop the Clock While You Wait</h4>
-            <p class="mb-2" style="font-size: 14px;">The Pause/Resume Condition says when the clock stops and when it runs again. Here the clock stops while the task is in the Waiting state (waiting for the customer) and, with the resume mode <em>When pause no longer matches</em>, runs again as soon as that condition is no longer true. <strong>Retroactive Pause</strong> can also count the time the record spent waiting before the SLA attached, rebuilt from its change history.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_13.png" alt="Pause/Resume Condition tab of an SLA Definition: pause while the state is Waiting, resume mode When pause no longer matches, Retroactive Pause ticked" class="img-fluid rounded shadow"/>
-            </div>
+        <div class="tab-pane fade" id="sla_install" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;">Pure configuration: no external service and no library. The engine runs inside Odoo on the standard <code>base</code>, <code>resource</code>, <code>web</code> and <code>mail</code> modules.</p>
+            <p class="mb-2" style="font-size: 14px;">Copy the module into your add-ons path and install it from the Apps list, or with <code>./odoo-bin -d your_database -i dwo_sla_core --stop-after-init</code>.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Create your first SLA.</strong> Go to SLA, SLA Definitions, New. Pick a model, write a Start Condition, a Stop Condition and a Duration, save and press Enable. The next record that matches gets its own SLA Task. For records that already exist press Apply to Existing Records.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Grant access.</strong> Add users who only read tasks and events to SLA / User, and users who configure rules to SLA / Manager, from Settings, Users.</p>
         </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_reset" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Start Over When the Record Starts Over</h4>
-            <p class="mb-2" style="font-size: 14px;">The Reset Condition restarts the clock when a record goes back to the beginning. Here a quotation in the Quotation Sent status whose Expiration changes has its previous task cancelled and a new one started. Each change of the trigger field resets once, no more.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_14.png" alt="Reset Condition tab of an SLA Definition: quotation in Quotation Sent status, reset action Cancel the previous task, trigger field Expiration" class="img-fluid rounded shadow"/>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_escalation" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Remind and Escalate in Stages</h4>
-            <p class="mb-2" style="font-size: 14px;">The Escalation tab stacks as many percentage thresholds as the process needs. This rule emails the salesperson of the record at 75% and 100%, a fixed address at 100% and a manager's address at 150%. Each step can send an email template or run a standard Odoo Server Action, and fires once per task.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_15.png" alt="Escalation tab of an SLA Definition with four steps: 75% and 100% email the salesperson of the lead, 100% a fixed address and 150% a manager address" class="img-fluid rounded shadow"/>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_apply" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Turn an SLA On After the Fact</h4>
-            <p class="mb-2" style="font-size: 14px;"><strong>Apply to Existing Records</strong> attaches the SLA to the records that already match its Start Condition, with an optional extra filter, and tells you in advance how many records will be checked. The first batch runs at once, larger sets continue in the background, and each run is logged on the definition.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_16.png" alt="Apply to Existing Records wizard with an explanation, an Extra Filter and Records to Check showing 22" class="img-fluid rounded shadow"/>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_hours" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Time Counts in Working Hours</h4>
-            <p class="mb-2" style="font-size: 14px;">Deadlines follow a working calendar, not the wall clock. The Standard Hours calendar here is 40 hours a week, Monday to Friday, 08:00 to 12:00 and 13:30 to 17:30. With no calendar the clock runs 24/7. Each definition has its own timezone, which takes priority over the timezone of the calendar.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_17.png" alt="Standard Hours working schedule, Monday to Friday, 08:00 to 12:00 and 13:30 to 17:30, 40 hours per week" class="img-fluid rounded shadow"/>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_holidays" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Holidays Are Skipped</h4>
-            <p class="mb-2" style="font-size: 14px;">Time off declared on the working calendar (Resource Time Off) does not count towards the deadline. This list shows four breaks of the Standard Hours calendar.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_18.png" alt="Resource Time Off list filtered on the Standard Hours calendar with four demo holidays" class="img-fluid rounded shadow"/>
-            </div>
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Deadlines That Skip Holidays</h4>
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Deadlines That Skip Holidays</h4>
-            <p class="mb-2" style="font-size: 14px;">A 2-hour response started on Friday at 16:30 has one working hour left that day. Monday is a holiday on the calendar, so the deadline lands on Tuesday at 09:00 and the task finishes at 83% of its target.</p>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_chip" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Status on the Record, With No Code</h4>
-            <p class="mb-2" style="font-size: 14px;">Open any record that has an SLA: the form shows a status chip next to the pager with the time left or the overrun and a progress bar, and it turns red when a task is breached. Hover for each task. It shows to SLA users only, and can be switched off in the settings.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_8.png" alt="Lead form header with a red SLA chip reading Late 9d 23h next to the pager" class="img-fluid rounded shadow"/>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_task" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">One Task, Its Progress and Its History</h4>
-            <p class="mb-2" style="font-size: 14px;">The built-in <strong>SLA Progress</strong> widget gives every task a status badge, a progress bar and the three milestones that matter &mdash; Start, Deadline, End. Past the deadline the bar stays full and the overrun is shown next to the percentage (here +158%); far past it, as a multiplier such as 7.0&times; instead of a four-digit number. The History tab lists every attach, escalation and breach with its timestamp.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_9.png" alt="SLA Task form with the SLA Progress widget showing a red breaching status at 258 percent, and the History tab listing escalate, breach and attach events" class="img-fluid rounded shadow"/>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_trend" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Is the Achieved Rate Going Up or Down?</h4>
-            <p class="mb-2" style="font-size: 14px;">Finished tasks that started in the last 30 days, grouped by the week they ended and by definition, with the achieved rate on a 0&ndash;100% axis and one line per group. Here the lines are grouped by target, Response against Resolution, so a weak week for first replies stands out at once.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_1.png" alt="Compliance Trend line chart of the weekly achieved rate, one line for Response and one for Resolution" class="img-fluid rounded shadow"/>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_distribution" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">How Much of the Time Did Tasks Really Use?</h4>
-            <p class="mb-2" style="font-size: 14px;">Every finished task falls into a usage range of its target: 0&ndash;50%, 50&ndash;75%, 75&ndash;100%, 100&ndash;150% or over 150%. The chart opens on Response SLAs and stacks the ranges per definition, so a definition whose bars are mostly red has a target that is too tight, or a team that is too slow.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_2.png" alt="Response Time Distribution stacked bar chart with one bar per definition and five usage ranges from green to red" class="img-fluid rounded shadow"/>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_status" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Where Do All Tasks Stand?</h4>
-            <p class="mb-2" style="font-size: 14px;">One pie of every outcome: On Time, Late (finished after the deadline), Breached (Open) for tasks that are past the deadline and still running or paused, Running, Paused and Cancelled. The colours are fixed, so a screenshot from last month still reads the same.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_3.png" alt="Status Mix pie chart with On Time in green, Late in orange, Breached Open in red, Running, Paused and Cancelled" class="img-fluid rounded shadow"/>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_backlog" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">What Is Open, and How Old Is It?</h4>
-            <p class="mb-2" style="font-size: 14px;">A pivot of the open tasks: one row per definition, one column per week of the deadline, with the number of tasks and how many are breaching right now. Expand a definition to see the models behind it. The list view of the same screen is sorted by deadline and shows the share of the target already used.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_4.png" alt="Open Backlog and Ageing pivot with a row per SLA definition, a column per week of the deadline, and Count and Currently Breaching measures" class="img-fluid rounded shadow"/>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_performance" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Which Definitions, and Which Sources, Miss Their Targets?</h4>
-            <p class="mb-2" style="font-size: 14px;">Stacked bars of On Time, Late and Breached (Open) per definition. A sibling screen, Performance by Source, does the same per model, and the Source Heatmap lays achieved rate out by model, definition and month.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_5.png" alt="Performance by Definition and Source stacked bar chart of On Time, Late and Breached Open tasks per definition" class="img-fluid rounded shadow"/>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_escalation_report" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">How Often Did the Engine Step In?</h4>
-            <p class="mb-2" style="font-size: 14px;">Events per week: breach, escalate and, when an action fails, escalate failed. The Pause Analysis screen next to it totals the hours tasks spent on hold, per definition, in business hours and in clock hours.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_6.png" alt="Escalation Activity stacked bar chart of breach and escalate events per week" class="img-fluid rounded shadow"/>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_shot_calendar" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Clock Time Versus Working Time</h4>
-            <p class="mb-2" style="font-size: 14px;">For finished tasks, the pivot puts the plain Duration next to the Business Duration and the paused hours (clock and business). A definition on a 24/7 clock shows the same figure twice; one on office hours shows how much of the clock time never counted.</p>
-            <div class="text-center mb-3">
-                <img src="screenshot_7.png" alt="Calendar Impact pivot with Duration, Business Duration and Total Paused Hours per SLA definition" class="img-fluid rounded shadow"/>
-            </div>
+        <div class="tab-pane fade" id="sla_faq" role="tabpanel">
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Does this only work with Helpdesk tickets?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. An SLA Definition points at any model in your database: sales orders, manufacturing orders, project tasks, expense reports or a custom model.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">What happens if I edit a rule while tasks are running?</h4>
+            <p class="mb-2" style="font-size: 14px;">Nothing changes for tasks already attached: duration, calendar and conditions are a snapshot. Only new tasks use the new configuration.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Do records that existed before I enabled the SLA get a task?</h4>
+            <p class="mb-2" style="font-size: 14px;">Not by themselves. Press Apply to Existing Records: it attaches the SLA to matching records and skips those that already have a task.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Which timezone is used when the calendar has its own?</h4>
+            <p class="mb-2" style="font-size: 14px;">The one on the definition. It is required and always wins; the engine then uses a hidden copy of the calendar in that timezone.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Can one record have more than one SLA?</h4>
+            <p class="mb-2" style="font-size: 14px;">Yes. Create one definition per commitment, such as a Response SLA and a Resolution SLA, and a record that matches both gets two independent tasks.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">How is breached decided with no working calendar?</h4>
+            <p class="mb-2" style="font-size: 14px;">The engine counts plain 24/7 clock time. With a calendar, only working hours count.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">What does a threshold like 150% mean?</h4>
+            <p class="mb-2" style="font-size: 14px;">100% is the exact deadline. 150% fires once the task has used one and a half times its target, useful for a final escalation.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Is the background job heavy?</h4>
+            <p class="mb-2" style="font-size: 14px;">It only looks at tasks due for a check in the next run, so it scales with the active SLAs, not with your whole database.</p>
         </div>
     </div>
 
-    <div class="rounded p-4 my-5" style="border: 2px solid #2C2A6B;">
-        <h2 class="font-weight-bold text-center mt-0 mb-2" style="font-size: 26px; color: #15133A;">How It Works</h2>
-        <p class="text-center mb-4" style="font-size: 16px;">Six conditions, evaluated by a background job every minute &mdash; no polling to configure, nothing to schedule.</p>
-        <div class="row">
-            <div class="col-md-3 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #2C2A6B;">1. Define</h4>
-                    <p class="mb-0" style="font-size: 13px;">Pick a model and write the Start and Stop Conditions, a target duration and, optionally, a working calendar. A new definition is a draft until you press Enable.</p>
-                </div></div>
+    <div class="mt-5 mb-5" style="background-color: #F3F3F3; border-radius: 24px; padding: 40px 24px 24px 24px;">
+        <h2 class="font-weight-bold text-center mt-0 mb-3" style="font-size: 32px; color: #141414;">See it in action.</h2>
+        <p class="text-center mx-auto mb-4" style="font-size: 17px; color: #5E5E5E;">More of the SLA engine, and its reports.</p>
+    <div id="sla_shots" class="carousel slide" data-interval="false" data-bs-interval="false" data-ride="false" data-bs-ride="false">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="border rounded bg-white p-1"><img src="screenshot_13.webp" alt="The Pause/Resume Condition tab of an SLA Definition" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">1 / 12</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Stop the clock while you wait</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">The clock stops while the task is Waiting and runs again as soon as that is no longer true.</p>
+                </div>
             </div>
-            <div class="col-md-3 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #2C2A6B;">2. Attach</h4>
-                    <p class="mb-0" style="font-size: 13px;">The moment a record matches the Start Condition, a task is created and the clock starts &mdash; immediately, or retroactively from a date on the record. Records that already exist can be attached with Apply to Existing Records.</p>
-                </div></div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_14.webp" alt="The Reset Condition tab of an SLA Definition" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">2 / 12</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Start over when the record starts over</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">The Reset Condition cancels the previous task and starts a new one.</p>
+                </div>
             </div>
-            <div class="col-md-3 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #2C2A6B;">3. Track</h4>
-                    <p class="mb-0" style="font-size: 13px;">A background job checks every running task once a minute: pause when the Pause Condition matches, resume when it stops matching, and recompute the deadline against the working calendar.</p>
-                </div></div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_16.webp" alt="The Apply to Existing Records wizard" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">3 / 12</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Turn an SLA on after the fact</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Apply to Existing Records tells you in advance how many records will be checked.</p>
+                </div>
             </div>
-            <div class="col-md-3 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #2C2A6B;">4. Escalate</h4>
-                    <p class="mb-0" style="font-size: 13px;">Each configured percentage threshold emails the right person once, or runs a custom Server Action &mdash; your choice per rule.</p>
-                </div></div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_18.webp" alt="A list of four holidays on the Standard Hours calendar" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">4 / 12</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Holidays are skipped</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Time off declared on the working calendar does not count towards the deadline.</p>
+                </div>
             </div>
-            <div class="col-md-3 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #2C2A6B;">5. Close</h4>
-                    <p class="mb-0" style="font-size: 13px;">When the Stop Condition matches, the task closes as Achieved or Breached; the Cancel and Reset conditions handle records that leave scope or change shape mid-flight.</p>
-                </div></div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_9.webp" alt="An SLA Task form with the SLA Progress widget and its history" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">5 / 12</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">One task, its progress and its history</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">The SLA Progress widget shows a status badge, a progress bar and the Start, Deadline and End milestones.</p>
+                </div>
             </div>
-        </div>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #15133A;">Built for Governed Environments</h2>
-    <p class="mb-4" style="font-size: 16px;">Two access groups and a complete read-only audit model, so SLA reporting can be opened up without any risk to the underlying rules.</p>
-    <div class="row">
-        <div class="col-md-6 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">SLA User vs. SLA Manager</h4>
-                    <p class="mb-0" style="font-size: 14px;">Users can read tasks and events to answer &ldquo;why is this late?&rdquo;. Only Managers can edit SLA Definitions, trigger a manual re-evaluation or mark an error event resolved.</p>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_1.webp" alt="A line chart of the weekly achieved rate for Response and Resolution" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">6 / 12</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Compliance trend</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">The weekly achieved rate, one line per group, on a 0 to 100% axis.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_2.webp" alt="A stacked bar chart of usage ranges per definition" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">7 / 12</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Response time distribution</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">How much of the target each finished task used, per definition.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_3.webp" alt="A pie chart of all SLA task outcomes" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">8 / 12</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Status mix</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">On Time, Late, Breached (Open), Running, Paused and Cancelled in fixed colours.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_4.webp" alt="A pivot of open tasks per definition and deadline week" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">9 / 12</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Open backlog and ageing</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">One row per definition, one column per week of the deadline, and how many are breaching now.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_5.webp" alt="A stacked bar chart of On Time, Late and Breached per definition" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">10 / 12</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Performance by definition</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Which definitions miss their targets. A sibling screen does the same per source.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_6.webp" alt="A bar chart of breach and escalate events per week" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">11 / 12</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Escalation activity</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Breach and escalate events per week, and failed escalations.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_7.webp" alt="A pivot of duration, business duration and paused hours" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">12 / 12</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Clock time versus working time</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Duration next to Business Duration and the paused hours, per definition.</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #3E7CB1;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #15133A;">Every Action Server-Side</h4>
-                    <p class="mb-0" style="font-size: 14px;">Escalation Server Actions always run with the permissions of the background job's own user, never with the permissions of whoever last edited the source record.</p>
-                </div>
-            </div>
-        </div>
+        <a class="carousel-control-prev" href="#sla_shots" role="button" data-slide="prev" data-bs-target="#sla_shots" data-bs-slide="prev">
+            <img src="img/arrow_prev.png" alt="Previous" width="42" height="42"/>
+        </a>
+        <a class="carousel-control-next" href="#sla_shots" role="button" data-slide="next" data-bs-target="#sla_shots" data-bs-slide="next">
+            <img src="img/arrow_next.png" alt="Next" width="42" height="42"/>
+        </a>
     </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #15133A;">Requirements &amp; Installation</h2>
-    <p class="mb-3" style="font-size: 16px;">Pure configuration, no external services and no library to install &mdash; the engine runs entirely inside Odoo on the standard <code>base</code>, <code>resource</code>, <code>web</code> and <code>mail</code> modules.</p>
-    <p class="mb-3 p-3 border rounded" style="font-size: 15px; border-left: 4px solid #2C2A6B;">Retroactive Pause reads the target model's own change-tracking history (<code>mail.thread</code>), so it only has an effect on models and fields that already log changes in Odoo &mdash; the configuration screen tells you clearly when that is not the case for a given rule.</p>
-    <p class="mb-3 p-3 border rounded" style="font-size: 15px; border-left: 4px solid #2C2A6B;">The background job runs once a minute as a standard Odoo scheduled action (<code>ir.cron</code>); no cron, queue or worker needs to be set up outside Odoo.</p>
-    <ul class="nav nav-tabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link active" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_install" role="tab" aria-controls="dwo_sla_install" aria-selected="true">Install</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_first_rule" role="tab" aria-controls="dwo_sla_first_rule" aria-selected="false">First Rule</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_security" role="tab" aria-controls="dwo_sla_security" aria-selected="false">Access Rights</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_guide" role="tab" aria-controls="dwo_sla_guide" aria-selected="false">Full User Guide</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_sla_upgrade" role="tab" aria-controls="dwo_sla_upgrade" aria-selected="false">Upgrading</a>
-        </li>
-    </ul>
-    <div class="tab-content border border-top-0 rounded-bottom p-4 mb-5">
-        <div class="tab-pane fade show active" id="dwo_sla_install" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Install</h4>
-            <p class="mb-2" style="font-size: 14px;">Copy the module into your addons path and install it like any other Odoo app &mdash; from the Apps list, or from the command line.</p>
-            <pre class="bg-dark text-white p-3 rounded mb-2" style="font-size: 13px;">./odoo-bin -d your_database -i dwo_sla_core --stop-after-init</pre>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_first_rule" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Create your first SLA</h4>
-            <p class="mb-2" style="font-size: 14px;">Go to <strong>SLA &rarr; SLA Definitions &rarr; New</strong>, pick a model, write a Start Condition, a Stop Condition and a Duration, then save and press <strong>Enable</strong>. The next record that matches gets its own SLA Task automatically &mdash; no restart needed. For records that already exist, press <strong>Apply to Existing Records</strong>.</p>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_security" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Grant access</h4>
-            <p class="mb-2" style="font-size: 14px;">Add the users who should only read tasks and events to the <strong>SLA / User</strong> group, and the users who configure rules to <strong>SLA / Manager</strong>, from <strong>Settings &rarr; Users</strong>.</p>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_guide" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Full User Guide</h4>
-            <p class="mb-2" style="font-size: 14px;">Every concept, field and screen in this module, explained in one place: conditions, escalation, retroactive start/pause, the SLA Progress widget, reporting and troubleshooting.</p>
-            <p class="mb-2" style="font-size: 14px;"><a href="user_guide.html"><strong>Open the User Guide &rarr;</strong></a></p>
-        </div>
-        <div class="tab-pane fade" id="dwo_sla_upgrade" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #2C2A6B;">Upgrading from the first release</h4>
-            <p class="mb-2" style="font-size: 14px;">An empty condition, including the empty domain, now means &ldquo;not configured&rdquo; and never matches (the domain editor still labels it &ldquo;Match all records&rdquo;). On upgrade, an empty Start Condition is rewritten to <code>[('id', '!=', 0)]</code>, so tasks that were running are not cancelled.</p>
-            <p class="mb-2" style="font-size: 14px;">A definition created from the form now starts disabled; one created by code or import must set <code>active=True</code>. The timezone of a definition is required and always wins over the timezone of the calendar: the upgrade fills it from the fixed calendar, or UTC.</p>
-            <p class="text-muted mb-0" style="font-size: 14px;">Calendar copies made for a timezone share the public holidays of the original at the time of the copy and do not follow later changes to it.</p>
-        </div>
     </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #15133A;">Changelog</h2>
-    <p class="mb-3" style="font-size: 16px;">Module releases, newest first.</p>
-    <div class="card mb-3"><div class="card-body">
-        <div class="row">
-            <div class="col-md-3 mb-2">
-                <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 18px; color: #2C2A6B;">1.2</h4>
-                <p class="text-muted mb-0" style="font-size: 13px;">2026-11-13</p>
-            </div>
-            <div class="col-md-9"><p class="mb-0" style="font-size: 14px;">Ten Reporting screens with fixed outcome colours and a 0&ndash;100% rate axis, new Outcome and Usage Range groupings, new period filters. Fixes: a reset condition fires once, line charts are not stacked.</p></div>
-        </div>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <div class="row">
-            <div class="col-md-3 mb-2">
-                <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 18px; color: #2C2A6B;">1.1</h4>
-                <p class="text-muted mb-0" style="font-size: 13px;">2026-11-12</p>
-            </div>
-            <div class="col-md-9"><p class="mb-0" style="font-size: 14px;">Enable and Disable, Apply to Existing Records, SLA status chip on the record, Open Tasks button, Due Soon hours per definition, required timezone, empty condition means not configured.</p></div>
-        </div>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <div class="row">
-            <div class="col-md-3 mb-2">
-                <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 18px; color: #2C2A6B;">1.0</h4>
-                <p class="text-muted mb-0" style="font-size: 13px;">2026-11-07</p>
-            </div>
-            <div class="col-md-9"><p class="mb-0" style="font-size: 14px;">First release.</p></div>
-        </div>
-    </div></div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #15133A;">Frequently Asked Questions</h2>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #15133A;">Does this only work with Helpdesk tickets?</h4>
-        <p class="mb-0" style="font-size: 14px;">No. An SLA Definition points at any model in your database through its Model field &mdash; sales orders, manufacturing orders, project tasks, expense reports, or a fully custom model. Helpdesk needs no special integration.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #15133A;">What happens if I edit a rule while tasks are already running?</h4>
-        <p class="mb-0" style="font-size: 14px;">Nothing changes for tasks already attached: the duration, calendar and conditions are captured as a snapshot the moment a task attaches. Only new tasks created after the edit use the new configuration.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #15133A;">Why does a new definition start disabled?</h4>
-        <p class="mb-0" style="font-size: 14px;">So you can finish the conditions and review them before any record is touched. Press Enable when you are ready. Definitions created by code or import must set <code>active=True</code>.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #15133A;">Do records that existed before I enabled the SLA get a task?</h4>
-        <p class="mb-0" style="font-size: 14px;">Not by themselves. Press <strong>Apply to Existing Records</strong> on the definition: it attaches the SLA to the records that match the Start Condition and skips the ones that already have a task.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #15133A;">What does an empty condition mean?</h4>
-        <p class="mb-0" style="font-size: 14px;">&ldquo;Not configured&rdquo;: it never matches, even though the domain editor labels the empty domain &ldquo;Match all records&rdquo;. To mean every record, write a rule that is always true, for example <code>[('id', '!=', 0)]</code>.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #15133A;">Which timezone is used when the calendar has its own?</h4>
-        <p class="mb-0" style="font-size: 14px;">The one on the definition. It is required and always wins over the timezone of the calendar; when they differ, the engine uses a hidden copy of the calendar in the timezone you chose.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #15133A;">Can one record have more than one SLA at the same time?</h4>
-        <p class="mb-0" style="font-size: 14px;">Yes. Create one SLA Definition per commitment &mdash; for example a Response SLA and a separate Resolution SLA on the same model &mdash; and a record that matches both gets two independent tasks.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #15133A;">How is &ldquo;breached&rdquo; decided when there is no working calendar?</h4>
-        <p class="mb-0" style="font-size: 14px;">With no calendar selected, the engine counts plain 24/7 clock time. With a calendar selected, only working hours count towards the target, so time outside business hours never counts against the deadline.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #15133A;">What does a percentage threshold like 150% actually mean?</h4>
-        <p class="mb-0" style="font-size: 14px;">100% is the exact deadline. A 150% threshold fires once the task has consumed one and a half times its target duration &mdash; useful for a final escalation well after the SLA itself has already breached.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #15133A;">What happens if an escalation action fails?</h4>
-        <p class="mb-0" style="font-size: 14px;">It is logged once as a failed event with the error message, visible on the Unresolved Error Events screen, so an administrator can fix the configuration. It does not retry automatically.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #15133A;">Is the background processing heavy on the database?</h4>
-        <p class="mb-0" style="font-size: 14px;">The scheduled job only looks at tasks that are due for a check in the next run and locks each row briefly while it updates it, so it scales with the number of currently active SLAs, not with your whole database.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #15133A;">Can I report on SLA performance without building a dashboard?</h4>
-        <p class="mb-0" style="font-size: 14px;">Yes. The SLA &rarr; Reporting menu has ten ready-made screens (trend, distribution, status mix, backlog, performance, pause, escalation, heatmap and calendar impact), and SLA Tasks ship with List, Pivot and Graph views including an Achieved Rate and a Currently Breaching measure, so you can filter, group and export straight away.</p>
-    </div></div>
 
     <div class="mt-5">
         <p class="text-muted mb-0" style="font-size: 13px;"><strong>Keywords:</strong> sla, sla management, service level agreement, escalation, helpdesk sla, ticket sla, response time, resolution time, deadline alert, sla report</p>
     </div>
-    <div class="text-center rounded p-4 mt-5 mb-3" style="border: 2px solid #2C2A6B;">
-        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #2C2A6B;">Give every commitment in Odoo a deadline &mdash; and proof of what happened.</p>
-        <p class="mb-2" style="font-size: 15px;">Configure your first SLA in minutes, on any model, with no code. Works with Odoo Community and Enterprise.</p>
+    <div class="text-center mt-5 mb-3" style="background-color: #F3F3F3; border-radius: 24px; padding: 32px 24px;">
+        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #141414;">Keep every promise visible.</p>
+        <p class="mb-2" style="font-size: 15px;">Install it and create your first SLA definition.</p>
         <p class="text-muted mb-0" style="font-size: 13px;">Developed by DuoTEK</p>
         <p class="text-muted mt-1 mb-0" style="font-size: 13px;">Questions or support: <a href="mailto:hello@duotek.io.vn">hello@duotek.io.vn</a></p>
     </div>
