@@ -116,7 +116,7 @@ function y(e) {
 }
 //#endregion
 //#region ../../src/companion-version.ts
-var b = "0.91.1";
+var b = "0.91.2";
 //#endregion
 //#region src/source-module-config.ts
 function x(e, t) {
