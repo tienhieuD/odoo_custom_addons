@@ -1,376 +1,177 @@
 <section class="oe_container">
 <div class="container">
 
-    <div class="text-center pt-5 pb-3 border-bottom">
-        <h1 class="font-weight-bold mt-0 mb-2" style="font-size: 30px; color: #4A2F45;">List View Sticky Header &amp; Freeze Column</h1>
-        <p class="font-weight-bold mb-2" style="font-size: 18px; color: #4A2F45;">Wide lists, long lists &mdash; you never lose the column that matters.</p>
-        <p class="mb-4" style="font-size: 15px;">Hover a column header, click the pin, and that column (with every column to its left) stays in place while you scroll sideways. No settings, no setup.</p>
+    <div class="text-center pt-5 pb-4">
+        <h1 class="font-weight-bold mt-0 mb-3" style="font-size: 44px; color: #141414;">Never lose the row you are reading.</h1>
+        <p class="mx-auto mb-0" style="font-size: 19px; color: #5E5E5E;">Click the pin on a column header and it stays in place while you scroll sideways. No setup.</p>
     </div>
 
-    <div class="my-5">
-        <p class="mb-4" style="font-size: 17px;">Large tables are hard to read once you scroll: the first columns disappear and you no longer know which row you are looking at. This module adds a small <strong>pin button</strong> to the column headers of Odoo list views. Pin a column and it stays visible while the rest of the table scrolls, together with the header row.</p>
-        <div class="text-center mb-4">
-            <img src="flow.png" alt="Pin a column in four steps" class="img-fluid rounded shadow-sm"/>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Pin a column in any list.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Hover a header, click the pin. That column and every column to its left stay, and the header row stays visible.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshot_1.webp" alt="A list with the Code and Customer columns pinned while other columns scroll" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Before and after.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Without a pin the order number scrolls out of sight. With it pinned you always know the row.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="compat_before_after.webp" alt="The same list scrolled sideways, without and with the Number column pinned" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Inline editing keeps working.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Edit a quantity while the Description column is pinned: the header and frozen cells stay put.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="compat_editable_bottom.webp" alt="Order lines being edited inline with the Description column pinned" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Also inside forms.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">The order lines of a form can be pinned too. Each list remembers its own pin.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="screenshot_2.webp" alt="The order lines inside a form with a pinned column" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-4" style="font-size: 30px; color: #4A2F45;">What you get</h2>
+    <h2 class="font-weight-bold text-center mb-5" style="font-size: 32px; color: #141414; margin-top: 72px;">Works with your list views.</h2>
     <div class="row">
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Freeze columns</h4>
-                    <p class="mb-0" style="font-size: 14px;">Click the pin on a column header to freeze it together with every column to its left. Click the pin again to release them.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Remembers your choice</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Per list view, in your browser.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Header stays in view</h4>
-                    <p class="mb-0" style="font-size: 14px;">The header row stays visible when you scroll down a long list, with or without a pinned column. In a list embedded in a form the header scrolls with the form (see Limitations).</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Lists in forms and dialogs</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">One2many, many2many and Search More.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Remembers your choice</h4>
-                    <p class="mb-0" style="font-size: 14px;">The pinned column is remembered per list view in your browser and restored the next time you open it.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Optional columns</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Pin them like any other column.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Works inside forms</h4>
-                    <p class="mb-0" style="font-size: 14px;">Lists embedded in a form (order lines, invoice lines and other x2many fields) can be pinned too. Each list keeps its own pin.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Grouped lists</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Frozen columns and header keep working.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Respects Odoo</h4>
-                    <p class="mb-0" style="font-size: 14px;">Column widths and drag-to-resize keep working, and the pinned columns follow when you resize them. Colours come from your Odoo theme.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Respects Odoo</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Widths, drag-to-resize and theme colours.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Zero configuration</h4>
-                    <p class="mb-0" style="font-size: 14px;">No settings screen, no new menus, no data. Install it and the pin appears on the list headers.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Zero configuration</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">No settings, no menus, no data.</p>
             </div>
         </div>
     </div>
 
-    <div class="rounded p-4 my-5" style="border: 2px solid #875A7B;">
-        <h2 class="font-weight-bold text-center mt-0 mb-2" style="font-size: 26px; color: #4A2F45;">How to use it</h2>
-        <p class="text-center mb-4" style="font-size: 16px;">Three clicks, nothing to configure.</p>
-        <div class="row">
-            <div class="col-md-4 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #875A7B;">1. Hover a header</h4>
-                    <p class="mb-0" style="font-size: 13px;">A small pin button appears on the column header.</p>
-                </div></div>
-            </div>
-            <div class="col-md-4 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #875A7B;">2. Click the pin</h4>
-                    <p class="mb-0" style="font-size: 13px;">The column and all columns to its left are frozen while you scroll sideways.</p>
-                </div></div>
-            </div>
-            <div class="col-md-4 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #875A7B;">3. Click again to unpin</h4>
-                    <p class="mb-0" style="font-size: 13px;">Everything goes back to normal.</p>
-                </div></div>
-            </div>
-        </div>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Pin a column in any list</h2>
-    <p class="mb-4" style="font-size: 16px;">The pin button shows up when you hover a header. Here the Code and Customer columns stay in place while the other columns scroll, and the header row stays visible.</p>
-    <div class="text-center mb-4">
-        <img src="screenshot_1.png" alt="Orders list with the pin button on the Customer column header and the first columns frozen while the table is scrolled" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Also inside forms</h2>
-    <p class="mb-4" style="font-size: 16px;">Lists embedded in a form, such as the order lines of an order, can be pinned as well. Each list remembers its own pinned column.</p>
-    <div class="text-center mb-4">
-        <img src="screenshot_2.png" alt="Order lines list inside a sales order form with the Product column pinned" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Works with your list views</h2>
-    <p class="mb-4" style="font-size: 16px;">The pin button is added to the list views you already use, not only to one screen. Here is what has been checked.</p>
-    <div class="row">
-        <div class="col-md-3 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Standard lists</h4>
-                    <p class="mb-0" style="font-size: 14px;">Plain list views, including lists with many columns that scroll sideways and lists with a record selection checkbox.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Optional columns</h4>
-                    <p class="mb-0" style="font-size: 14px;">Columns you switch on from the optional-columns menu can be pinned like any other column.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Lists inside forms</h4>
-                    <p class="mb-0" style="font-size: 14px;">One2many and many2many lists, such as the order lines of a sales order, each keep their own pin.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Lists in dialogs</h4>
-                    <p class="mb-0" style="font-size: 14px;">Lists opened in a dialog, for example from <em>Search More&hellip;</em> on a field, can be pinned too.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Inline editing: row on top</h4>
-                    <p class="mb-0" style="font-size: 14px;">Lists where a new row is added at the top and edited in place (<code>editable=&quot;top&quot;</code>).</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Inline editing: row at the bottom</h4>
-                    <p class="mb-0" style="font-size: 14px;">Lists where rows are added at the bottom and edited in place (<code>editable=&quot;bottom&quot;</code>), such as order lines.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Grouped lists</h4>
-                    <p class="mb-0" style="font-size: 14px;">Lists grouped by a field, with the totals row under the table. Frozen columns and the header keep working.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Wide lists</h4>
-                    <p class="mb-0" style="font-size: 14px;">Pin the right-most column you want to keep and scroll the rest of the table freely.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">One module, many kinds of list</h2>
-    <p class="mb-4" style="font-size: 16px;">A standard list, a grouped list with totals, inline editing, order lines in a form, a list in a dialog and a list scrolled in both directions. The inline editing example with a new row on top is an illustrative example (sample data, shown with a demo list), not a screen that ships with the module.</p>
-    <div class="text-center mb-4">
-        <img src="compat_overview.png" alt="Six list views with pinned columns: a standard list, a grouped list with totals, inline editing with a new row on top, order lines being edited, a list in a dialog and a list scrolled both ways" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Before and after</h2>
-    <p class="mb-4" style="font-size: 16px;">The same list at the same scroll position. Without a pinned column the order number scrolls out of sight; with the Number column pinned you always know which row you are reading.</p>
-    <div class="text-center mb-4">
-        <img src="compat_before_after.png" alt="The same orders list scrolled to the right, without a pinned column and with the Number column pinned" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Inline editing</h2>
-    <p class="mb-4" style="font-size: 16px;">Editing a row does not break the frozen columns. In the order lines below the Description column is pinned, the table is scrolled sideways and the quantity of one line is being edited in place: the pinned column and the header row stay where they are.</p>
-    <div class="text-center mb-4">
-        <img src="compat_editable_bottom.png" alt="Order lines of a sales order with the Description column pinned while a row is being edited and the table is scrolled sideways" class="img-fluid rounded shadow"/>
-    </div>
-    <div class="row mb-5">
-        <div class="col-md-4 mb-3">
-            <div class="card h-100"><div class="card-body">
-                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Edited row stays on top</h4>
-                <p class="mb-0" style="font-size: 14px;">The frozen cells of the row you are editing are drawn above the frozen cells of the other rows and above the pinned header, so nothing covers the field you are typing in.</p>
-            </div></div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="card h-100"><div class="card-body">
-                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Header and pinned column stay</h4>
-                <p class="mb-0" style="font-size: 14px;">The header row and the frozen columns keep their place while you click into rows, type and save.</p>
-            </div></div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="card h-100"><div class="card-body">
-                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Nothing to switch on</h4>
-                <p class="mb-0" style="font-size: 14px;">It works the same for lists with a new row on top and lists with the new row at the bottom.</p>
-            </div></div>
-        </div>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Dropdowns open on top of frozen columns</h2>
-    <p class="mb-4" style="font-size: 16px;">A many2one field in a frozen column, such as the product on an order line, opens its dropdown above the frozen cells of the other rows instead of behind them.</p>
-    <div class="text-center mb-4">
-        <img src="compat_editable_dropdown.png" alt="A product dropdown opened in the pinned Description cell of the row being edited, drawn above the frozen cells of the rows below" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Inline editing with a new row on top</h2>
-    <p class="mb-4" style="font-size: 16px;">Illustrative example (sample data): a demo list of shipments, not part of the module. A new row is added at the top and typed in place while the table is scrolled sideways and the first column stays pinned.</p>
-    <div class="text-center mb-4">
-        <img src="compat_editable_top.png" alt="A wide list of shipments with the first column pinned, a new row being typed at the top and the table scrolled to the right" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Inline editing in motion</h2>
-    <p class="mb-4" style="font-size: 16px;">Illustrative example (sample data): a demo list of shipments. Scroll sideways, click a cell, type, scroll further and save; the pinned column stays in place the whole time.</p>
-    <div class="text-center mb-4">
-        <img src="editable_flow.gif" alt="Animation: a wide list is scrolled sideways, a cell is edited in place, the list is scrolled down and right while the pinned column stays, and the row is saved" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Limitations</h2>
-    <p class="mb-4" style="font-size: 16px;">What to expect, so there are no surprises.</p>
-    <div class="row">
-        <div class="col-md-6 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #0E7C66;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Pin freezes everything to its left</h4>
-                    <p class="mb-0" style="font-size: 14px;">Pinning a column also freezes every column to its left, up to the first column of the table. You cannot freeze a column in the middle on its own.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #0E7C66;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Grouped lists</h4>
-                    <p class="mb-0" style="font-size: 14px;">In a grouped list the group names and the group totals scroll sideways with the table; only the frozen columns of the records stay in place.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #0E7C66;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Totals row</h4>
-                    <p class="mb-0" style="font-size: 14px;">The totals row under a list scrolls with the rows; it does not stay fixed at the bottom of the screen.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #0E7C66;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Lists embedded in a form</h4>
-                    <p class="mb-0" style="font-size: 14px;">The frozen columns stay in place, but the header row scrolls away with the form when you scroll the form down. A full-page list keeps its header visible, pinned or not.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #0E7C66;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Small screens</h4>
-                    <p class="mb-0" style="font-size: 14px;">Pinning is meant for desktop-size windows; it has not been checked on phone-sized screens.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #0E7C66;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Stored in your browser</h4>
-                    <p class="mb-0" style="font-size: 14px;">Pins are remembered in the browser you used, per list; they are not shared with other users or devices.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Requirements &amp; Installation</h2>
-    <p class="mb-3" style="font-size: 16px;">The module depends only on the standard <code>base</code> and <code>web</code> modules and needs no external Python library.</p>
-    <p class="mb-3 p-3 border rounded" style="font-size: 15px; border-left: 4px solid #875A7B;">The pinned column is stored in the <strong>browser</strong> (local storage), so it is remembered per browser and per user session on that device. It is not shared between users or devices.</p>
-    <ul class="nav nav-tabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link active" data-toggle="tab" data-bs-toggle="tab" href="#lshc_install" role="tab" aria-controls="lshc_install" aria-selected="true">Install</a>
+    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #141414;">Good to know</h2>
+    <ul class="nav mb-2" role="tablist">
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark active" data-toggle="tab" data-bs-toggle="tab" href="#lsh_limits" role="tab" aria-controls="lsh_limits" aria-selected="true" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Limitations</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#lshc_use" role="tab" aria-controls="lshc_use" aria-selected="false">Use</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#lsh_install" role="tab" aria-controls="lsh_install" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Install</a>
+        </li>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#lsh_faq" role="tab" aria-controls="lsh_faq" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">FAQ</a>
         </li>
     </ul>
-    <div class="tab-content border border-top-0 rounded-bottom p-4 mb-5">
-        <div class="tab-pane fade show active" id="lshc_install" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #875A7B;">Install the module</h4>
-            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>listview_sticky_header_and_column</code> folder into an add-ons path of your Odoo server.</p>
-            <p class="mb-2" style="font-size: 14px;">2. Restart Odoo, activate developer mode and click <strong>Update Apps List</strong> in the Apps menu.</p>
-            <p class="mb-2" style="font-size: 14px;">3. Search for <em>List View Sticky Header &amp; Freeze Column</em> and click <strong>Install</strong>.</p>
-            <p class="text-muted mb-0" style="font-size: 14px;">Reload your browser page after installing so the new assets are loaded.</p>
+    <div class="tab-content border p-4 mb-5" style="border-radius: 24px;">
+        <div class="tab-pane fade show active" id="lsh_limits" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;"><strong>Pin freezes everything to its left.</strong> You cannot freeze a column in the middle on its own. Pin the right-most column you want to keep.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Grouped lists and totals.</strong> Group names and totals scroll sideways with the table; only the frozen columns of the records stay. The totals row scrolls with the rows.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Lists inside a form.</strong> The frozen columns stay, but the header row scrolls away with the form. A full-page list keeps its header visible.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Desktop and your browser.</strong> Meant for desktop-size windows; not checked on phones. Pins are stored in the browser you used and are not shared.</p>
         </div>
-        <div class="tab-pane fade" id="lshc_use" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #875A7B;">Pin and unpin a column</h4>
-            <p class="mb-2" style="font-size: 14px;">Open any list view and hover a column header. Click the pin button to freeze that column and the columns to its left.</p>
-            <p class="mb-2" style="font-size: 14px;">Click the pin button on the same column again to unfreeze.</p>
-            <p class="text-muted mb-0" style="font-size: 14px;">Pinning another column moves the frozen area to that column.</p>
+        <div class="tab-pane fade" id="lsh_install" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;">The module depends only on the standard <code>base</code> and <code>web</code> modules and needs no external Python library.</p>
+            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>listview_sticky_header_and_column</code> folder into an add-ons path of your Odoo server. 2. Restart Odoo, activate developer mode and click Update Apps List. 3. Search for <strong>List View Sticky Header &amp; Freeze Column</strong> and click Install. Reload your browser page after installing.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Pin and unpin.</strong> Hover a column header and click the pin. Click it again to unfreeze. Pinning another column moves the frozen area to that column.</p>
+        </div>
+        <div class="tab-pane fade" id="lsh_faq" role="tabpanel">
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Does it change my data or add fields?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. It only changes how list views are displayed in the browser. It adds no models, fields, menus or settings.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Can I freeze several columns?</h4>
+            <p class="mb-2" style="font-size: 14px;">Yes. The pin freezes the chosen column and every column to its left, so pin the right-most column you want to keep in view.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Is my choice shared with other users?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. It is remembered in your own browser only, per list view.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Will it work with my theme?</h4>
+            <p class="mb-2" style="font-size: 14px;">Header and row colours are taken from the Odoo theme variables, so it adapts to most themes. If you notice a conflict, please contact support.</p>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Changelog</h2>
-    <p class="mb-3" style="font-size: 16px;">Module releases, newest first.</p>
-    <div class="card mb-3"><div class="card-body">
-        <div class="row">
-            <div class="col-md-3 mb-2">
-                <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 18px; color: #875A7B;">0.4</h4>
-                <p class="text-muted mb-0" style="font-size: 13px;">2026-11-05</p>
+    <div class="mt-5 mb-5" style="background-color: #F3F3F3; border-radius: 24px; padding: 40px 24px 24px 24px;">
+        <h2 class="font-weight-bold text-center mt-0 mb-3" style="font-size: 32px; color: #141414;">See it in action.</h2>
+        <p class="text-center mx-auto mb-4" style="font-size: 17px; color: #5E5E5E;">More kinds of list.</p>
+    <div id="lsh_shots" class="carousel slide" data-interval="false" data-bs-interval="false" data-ride="false" data-bs-ride="false">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="border rounded bg-white p-1"><img src="compat_overview.webp" alt="An overview of several kinds of list with pinned columns" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">1 / 4</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">One module, many kinds of list</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">A standard list, a grouped list with totals, inline editing, order lines, a dialog and a list scrolled both ways.</p>
+                </div>
             </div>
-            <div class="col-md-9"><p class="mb-0" style="font-size: 14px;">Pinned cells and header cells are now opaque on every version (scrolled text could show through them). The pin icon is visible again on the newest Odoo release, and the pin button appears on lists embedded in forms. Rows being edited keep their frozen columns on older versions.</p></div>
-        </div>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <div class="row">
-            <div class="col-md-3 mb-2">
-                <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 18px; color: #875A7B;">0.3</h4>
-                <p class="text-muted mb-0" style="font-size: 13px;">2026-11-05</p>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="compat_editable_dropdown.webp" alt="A product dropdown opened over frozen cells of an order line" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">2 / 4</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Dropdowns open on top</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">A many2one in a frozen column opens its dropdown above the frozen cells of other rows, not behind them.</p>
+                </div>
             </div>
-            <div class="col-md-9"><p class="mb-0" style="font-size: 14px;">Lists inside a form now keep their own pinned column: pinning one list no longer pins the others, and each list restores its own pin. Fixed an error when a list is closed, and embedded lists keep their horizontal scrollbar.</p></div>
-        </div>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <div class="row">
-            <div class="col-md-3 mb-2">
-                <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 18px; color: #875A7B;">0.2</h4>
-                <p class="text-muted mb-0" style="font-size: 13px;">2026-11-05</p>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="compat_editable_top.webp" alt="A demo list with a new row added at the top and the first column pinned" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">3 / 4</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">A new row on top</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Illustrative example (sample data): a new row is typed in place while the first column stays pinned.</p>
+                </div>
             </div>
-            <div class="col-md-9"><p class="mb-0" style="font-size: 14px;">Pinning no longer widens columns, and drag-to-resize works again. The pinned area follows column resizing and is placed correctly when pinning while scrolled sideways. Header and row colours now follow the Odoo theme, and only the last pinned column shows a divider.</p></div>
-        </div>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <div class="row">
-            <div class="col-md-3 mb-2">
-                <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 18px; color: #875A7B;">0.1</h4>
-                <p class="text-muted mb-0" style="font-size: 13px;">2026-04-12</p>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="editable_flow.webp" alt="An animation of inline editing in a list with a pinned column" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">4 / 4</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Inline editing in motion</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Illustrative example (sample data): scroll sideways, click a cell, type, scroll further and save.</p>
+                </div>
             </div>
-            <div class="col-md-9"><p class="mb-0" style="font-size: 14px;">First release: pin button on list headers, frozen columns, sticky header and a remembered pin per list view.</p></div>
         </div>
-    </div></div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Frequently Asked Questions</h2>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Does it change my data or add fields?</h4>
-        <p class="mb-0" style="font-size: 14px;">No. It only changes how list views are displayed in the browser. It adds no models, fields, menus or settings.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Can I freeze several columns?</h4>
-        <p class="mb-0" style="font-size: 14px;">Yes. The pin freezes the chosen column and every column to its left, so pin the right-most column you want to keep in view.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Is my choice shared with other users?</h4>
-        <p class="mb-0" style="font-size: 14px;">No. It is remembered in your own browser only, per list view.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Will it work with my theme?</h4>
-        <p class="mb-0" style="font-size: 14px;">Header and row colours are taken from the Odoo theme variables, so it adapts to most themes. If you notice a conflict, please contact support.</p>
-    </div></div>
+        <a class="carousel-control-prev" href="#lsh_shots" role="button" data-slide="prev" data-bs-target="#lsh_shots" data-bs-slide="prev">
+            <img src="img/arrow_prev.png" alt="Previous" width="42" height="42"/>
+        </a>
+        <a class="carousel-control-next" href="#lsh_shots" role="button" data-slide="next" data-bs-target="#lsh_shots" data-bs-slide="next">
+            <img src="img/arrow_next.png" alt="Next" width="42" height="42"/>
+        </a>
+    </div>
+    </div>
 
     <div class="mt-5">
         <p class="text-muted mb-0" style="font-size: 13px;"><strong>Keywords:</strong> sticky header, fixed header, freeze header, freeze column, frozen column, sticky column, list view header, tree view header, fixed column, table header</p>
     </div>
-    <div class="text-center rounded p-4 mt-5 mb-3" style="border: 2px solid #875A7B;">
-        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #875A7B;">Never lose the column that matters again.</p>
-        <p class="mb-2" style="font-size: 15px;">Install it, hover a header and click the pin. That is all it takes.</p>
+    <div class="text-center mt-5 mb-3" style="background-color: #F3F3F3; border-radius: 24px; padding: 32px 24px;">
+        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #141414;">Pin it. Keep reading.</p>
+        <p class="mb-2" style="font-size: 15px;">Install it and click the pin on any list.</p>
         <p class="text-muted mb-0" style="font-size: 13px;">Developed by DuoTEK</p>
         <p class="text-muted mt-1 mb-0" style="font-size: 13px;">Questions or support: <a href="mailto:hello@duotek.io.vn">hello@duotek.io.vn</a></p>
     </div>
