@@ -103,7 +103,9 @@
         </div>
         <div class="tab-pane fade" id="apc_install" role="tabpanel">
             <p class="mb-2" style="font-size: 14px;">Odoo Community or Enterprise, on premise or on Odoo.sh. Depends only on the standard <code>base</code>, <code>web</code> and <code>mail</code> modules. No Python library to add. Odoo Online is not supported (it cannot install third-party modules).</p>
-            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>dwo_attpreview_core</code> folder into an add-ons path of your Odoo server. 2. Restart Odoo, update the apps list and install <strong>Secure Attachment Preview</strong>. 3. Click an attachment in the chatter. The maximum size (20 MB by default) and the engines are in Settings, Attachment Preview.</p>
+            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>dwo_attpreview_core</code> folder into an add-ons path of your Odoo server.</p>
+            <p class="mb-2" style="font-size: 14px;">2. Restart Odoo, update the apps list and install <strong>Secure Attachment Preview</strong>.</p>
+            <p class="mb-2" style="font-size: 14px;">3. Click an attachment in the chatter. The maximum size (20 MB by default) and the engines are in Settings, Attachment Preview.</p>
             <p class="mb-2" style="font-size: 14px;"><strong>How files are protected.</strong> Every preview request checks the Odoo read access of the attachment, or of the record and the field that holds the file. Files are served only by your Odoo server. HTML produced by an engine is shown in a sandboxed frame without scripts. A file in a binary field stored outside attachments is checked in memory: no attachment and no cache entry are created.</p>
         </div>
         <div class="tab-pane fade" id="apc_faq" role="tabpanel">
