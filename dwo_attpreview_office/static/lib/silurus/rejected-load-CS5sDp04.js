@@ -1,10 +1,1 @@
-function e(e, t) {
-	if (t) try {
-		t();
-		return;
-	} catch {}
-	try {
-		e.terminate();
-	} catch {}
-}
-export { e as t };
+function e(e,t){if(t)try{t();return}catch{}try{e.terminate()}catch{}}export{e as t};

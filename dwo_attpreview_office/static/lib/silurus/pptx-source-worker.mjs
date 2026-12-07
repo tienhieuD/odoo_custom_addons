@@ -1,70 +1,84 @@
+//#endregion
+//#region packages/core/src/worker/resource-policy.ts
+var e = Object.freeze({
+	maxArchiveEntryBytes: 134217728,
+	maxTotalInflatedBytes: 268435456,
+	maxArchiveEntries: 4096,
+	internalLimitScale: 1
+});
+function t(t) {
+	if (t === void 0) return e.internalLimitScale;
+	if (!Number.isSafeInteger(t) || t < 1 || t > 1024) throw RangeError("resourceLimits.internalLimitScale must be a safe integer between 1 and 1024");
+	return t;
+}
+//#endregion
 //#region packages/core/src/internal/abort.ts
-function e(e) {
+function n(e) {
 	let t = Error(e);
 	return t.name = "AbortError", t;
 }
-function t(t, n) {
-	if (t?.aborted) throw e(n);
+function r(e, t) {
+	if (e?.aborted) throw n(t);
 }
 //#endregion
 //#region packages/core/src/source/model-source.ts
-var n = "model source load was aborted", r = "ooxml-model-source-module/v2", i = new Set([
+var i = "model source load was aborted", a = "ooxml-model-source-module/v2", o = new Set([
 	"docx",
 	"xlsx",
 	"pptx"
-]), a = new Set([
+]), s = new Set([
 	"http:",
 	"https:",
 	"file:",
 	"blob:"
-]), o = [
+]), c = [
 	"protocol",
 	"target",
 	"moduleUrl",
 	"config"
-], s = 8192, c = 32, l = 8192, u = 16, d = /^[A-Za-z][A-Za-z0-9_]{0,63}$/;
-function f(e) {
+], l = 8192, u = 32, d = 8192, f = 16, p = /^[A-Za-z][A-Za-z0-9_]{0,63}$/;
+function m(e) {
 	if (!(e instanceof Uint8Array)) throw TypeError("model source archive must return Uint8Array bytes");
 	let t = new Uint8Array(e.byteLength);
 	return t.set(e), t.buffer;
 }
-function p(e, t) {
+function h(e, t) {
 	if (typeof e != "object" || !e || Array.isArray(e)) throw TypeError("model source module descriptor must be an object");
 	let n = Reflect.ownKeys(e);
-	if (n.length !== o.length || o.some((e) => !n.includes(e))) throw TypeError("model source module descriptor has unknown or missing fields");
-	let c = Object.getOwnPropertyDescriptors(e);
-	if (o.some((e) => !c[e]?.enumerable || !("value" in c[e]))) throw TypeError("model source module descriptor fields must be data properties");
-	let l = c.protocol.value, u = c.target.value, d = c.moduleUrl.value;
-	if (l !== "ooxml-model-source-module/v2") throw TypeError("unsupported model source module protocol");
-	if (typeof u != "string" || !i.has(u)) throw TypeError("unsupported model source target");
+	if (n.length !== c.length || c.some((e) => !n.includes(e))) throw TypeError("model source module descriptor has unknown or missing fields");
+	let r = Object.getOwnPropertyDescriptors(e);
+	if (c.some((e) => !r[e]?.enumerable || !("value" in r[e]))) throw TypeError("model source module descriptor fields must be data properties");
+	let i = r.protocol.value, u = r.target.value, d = r.moduleUrl.value;
+	if (i !== "ooxml-model-source-module/v2") throw TypeError("unsupported model source module protocol");
+	if (typeof u != "string" || !o.has(u)) throw TypeError("unsupported model source target");
 	if (t !== void 0 && u !== t) throw TypeError(`a ${u} model source module cannot load ${t} input`);
-	if (typeof d != "string" || d.length === 0 || d.length > s || d.trim() !== d) throw TypeError("model source moduleUrl must be a nonempty absolute URL");
+	if (typeof d != "string" || d.length === 0 || d.length > l || d.trim() !== d) throw TypeError("model source moduleUrl must be a nonempty absolute URL");
 	let f;
 	try {
 		f = new URL(d);
 	} catch {
 		throw TypeError("model source moduleUrl must be a nonempty absolute URL");
 	}
-	if (!a.has(f.protocol)) throw TypeError("model source moduleUrl protocol is unsupported");
+	if (!s.has(f.protocol)) throw TypeError("model source moduleUrl protocol is unsupported");
 	return Object.freeze({
-		protocol: r,
+		protocol: a,
 		target: u,
 		moduleUrl: d,
-		config: m(c.config.value)
+		config: g(r.config.value)
 	});
 }
-function m(e) {
-	if (!C(e)) throw TypeError("model source config must be a plain object");
+function g(e) {
+	if (!T(e)) throw TypeError("model source config must be a plain object");
 	let t = Reflect.ownKeys(e);
-	if (t.length > c) throw RangeError(`model source config accepts at most ${c} entries`);
+	if (t.length > u) throw RangeError(`model source config accepts at most ${u} entries`);
 	let n = {};
 	for (let r of t) {
-		if (typeof r != "string" || !d.test(r)) throw TypeError("model source config keys must be short identifiers");
+		if (typeof r != "string" || !p.test(r)) throw TypeError("model source config keys must be short identifiers");
 		let t = Object.getOwnPropertyDescriptor(e, r);
 		if (!t?.enumerable || !("value" in t)) throw TypeError("model source config entries must be data properties");
 		let i = t.value;
 		if (typeof i == "string") {
-			if (i.length > l) throw RangeError("model source config string is too long");
+			if (i.length > d) throw RangeError("model source config string is too long");
 		} else if (typeof i == "number") {
 			if (!Number.isFinite(i)) throw TypeError("model source config numbers must be finite");
 		} else if (typeof i != "boolean" && i !== null) throw TypeError("model source config values must be strings, numbers, booleans or null");
@@ -72,27 +86,27 @@ function m(e) {
 	}
 	return Object.freeze(n);
 }
-async function h(e, r, i, a, o = [], s) {
-	let c = p(e);
-	t(a, n);
+async function _(e, t, n, a, o = [], s) {
+	let c = h(e);
+	r(a, i);
 	let l = await import(
 		/* @vite-ignore */
 		c.moduleUrl
 ), u = typeof l == "object" && l ? l.openModelSource : void 0;
 	if (typeof u != "function") throw TypeError("model source module must export openModelSource()");
-	t(a, n);
-	let d = await u(r, c.config, a, o, s === void 0 ? void 0 : v(s));
+	r(a, i);
+	let d = await u(t, c.config, a, o, s === void 0 ? void 0 : b(s));
 	if (typeof d != "object" || !d) throw TypeError("openModelSource() must return an object");
-	let f = d, m = f.close;
-	if (typeof m != "function") throw TypeError("an opened model source must provide close()");
-	let h = !1, g = () => {
-		h || (h = !0, m.call(d));
+	let f = d, p = f.close;
+	if (typeof p != "function") throw TypeError("an opened model source must provide close()");
+	let m = !1, g = () => {
+		m || (m = !0, p.call(d));
 	};
 	try {
-		let e = i(f.archive), r = y(f.viewDefaults);
-		return t(a, n), Object.freeze({
+		let e = n(f.archive), t = x(f.viewDefaults);
+		return r(a, i), Object.freeze({
 			archive: e,
-			viewDefaults: r,
+			viewDefaults: t,
 			close: g
 		});
 	} catch (e) {
@@ -102,66 +116,67 @@ async function h(e, r, i, a, o = [], s) {
 		throw e;
 	}
 }
-function g(e, t) {
+function v(e, t) {
 	if (t && e === null) return null;
 	if (typeof e != "number" || !Number.isSafeInteger(e) || e < 0) throw TypeError("model source context limits must be non-negative safe integers");
 	return e;
 }
-function _(e) {
+function y(e) {
 	let t = typeof e == "object" && e ? e : {};
 	return Object.freeze({
-		maxRows: g(t.maxRows, !1),
-		maxCells: g(t.maxCells, !1),
-		maxOwnedUtf8Bytes: g(t.maxOwnedUtf8Bytes, !1),
-		maxJsonBytes: g(t.maxJsonBytes, !1)
+		maxRows: v(t.maxRows, !1),
+		maxCells: v(t.maxCells, !1),
+		maxOwnedUtf8Bytes: v(t.maxOwnedUtf8Bytes, !1),
+		maxJsonBytes: v(t.maxJsonBytes, !1)
 	});
 }
-function v(e) {
-	let t = e.resourcePolicy, n = Object.freeze({
-		maxArchiveEntryBytes: g(t?.maxArchiveEntryBytes, !0),
-		maxTotalInflatedBytes: g(t?.maxTotalInflatedBytes, !0),
-		maxArchiveEntries: g(t?.maxArchiveEntries, !0)
-	}), r = e.worksheetPolicy;
-	return Object.freeze(r === void 0 ? { resourcePolicy: n } : {
-		resourcePolicy: n,
+function b(e) {
+	let n = e.resourcePolicy, r = Object.freeze({
+		maxArchiveEntryBytes: v(n?.maxArchiveEntryBytes, !0),
+		maxTotalInflatedBytes: v(n?.maxTotalInflatedBytes, !0),
+		maxArchiveEntries: v(n?.maxArchiveEntries, !0),
+		internalLimitScale: t(n?.internalLimitScale)
+	}), i = e.worksheetPolicy;
+	return Object.freeze(i === void 0 ? { resourcePolicy: r } : {
+		resourcePolicy: r,
 		worksheetPolicy: Object.freeze({
-			worksheet: _(r.worksheet),
-			cache: _(r.cache),
-			maxCoordinateIndexEntries: g(r.maxCoordinateIndexEntries, !1)
+			worksheet: y(i.worksheet),
+			cache: y(i.cache),
+			maxCoordinateIndexEntries: v(i.maxCoordinateIndexEntries, !1)
 		})
 	});
 }
-function y(e) {
+function x(e) {
 	if (e === void 0) return Object.freeze({});
-	if (!C(e)) throw TypeError("model source viewDefaults must be a plain object");
+	if (!T(e)) throw TypeError("model source viewDefaults must be a plain object");
 	let t = Reflect.ownKeys(e);
-	if (t.length > u) throw RangeError("model source viewDefaults has too many entries");
+	if (t.length > f) throw RangeError("model source viewDefaults has too many entries");
 	let n = {};
 	for (let r of t) {
 		let t = typeof r == "string" ? Object.getOwnPropertyDescriptor(e, r) : void 0;
-		if (typeof r != "string" || !d.test(r) || !t?.enumerable || !("value" in t) || typeof t.value != "boolean") throw TypeError("model source viewDefaults entries must be boolean data properties");
+		if (typeof r != "string" || !p.test(r) || !t?.enumerable || !("value" in t) || typeof t.value != "boolean") throw TypeError("model source viewDefaults entries must be boolean data properties");
 		n[r] = t.value;
 	}
 	return Object.freeze(n);
 }
-function b(e, t, n) {
+function S(e, t, n) {
 	if (typeof e != "object" && typeof e != "function" || e === null) throw TypeError(`${t} model source archive must be an object`);
 	for (let r of n) if (typeof e[r] != "function") throw TypeError(`${t} model source archive must implement ${r}()`);
 }
-function x(e, t) {
+function C(e, t) {
 	return (typeof e == "object" || typeof e == "function") && e !== null && typeof e[t] == "function";
 }
-function S(e) {
+function w(e) {
 	return /* @__PURE__ */ Error(`${e} is unsupported for this source`);
 }
-function C(e) {
+function T(e) {
 	if (typeof e != "object" || !e || Array.isArray(e)) return !1;
 	let t = Object.getPrototypeOf(e);
 	return t === Object.prototype || t === null;
 }
 //#endregion
 //#region packages/core/src/errors/ooxml-error.ts
-var w = class e extends Error {
+var E = class e extends Error {
 	code = "ooxml-resource-limit";
 	details;
 	constructor(t, n) {
@@ -175,6 +190,7 @@ var w = class e extends Error {
 			limit: r.limit,
 			observed: r.observed,
 			configurable: r.configurable,
+			scalable: r.scalable,
 			usage: Object.freeze({
 				archiveEntryCount: r.usage.archiveEntryCount,
 				declaredInflatedBytes: r.usage.declaredInflatedBytes,
@@ -188,31 +204,31 @@ var w = class e extends Error {
 			violation: i
 		}), Object.setPrototypeOf(this, e.prototype);
 	}
-}, T = "OOXML_RESOURCE_LIMIT:", E = 128, D = 256, O = 4096;
-function k(e) {
+}, D = "OOXML_RESOURCE_LIMIT:", O = 128, k = 256, A = 4096;
+function j(e) {
 	return typeof e == "number" && Number.isSafeInteger(e) && e >= 0;
 }
-function A(e) {
+function M(e) {
 	if (!e || typeof e != "object" || Array.isArray(e)) return !1;
 	let t = e;
-	return k(t.archiveEntryCount) && k(t.declaredInflatedBytes) && (t.largestInflatedEntryBytes === void 0 || k(t.largestInflatedEntryBytes)) && k(t.distinctInflatedBytes) && k(t.operationInflatedBytes);
+	return j(t.archiveEntryCount) && j(t.declaredInflatedBytes) && (t.largestInflatedEntryBytes === void 0 || j(t.largestInflatedEntryBytes)) && j(t.distinctInflatedBytes) && j(t.operationInflatedBytes);
 }
-function j(e) {
+function N(e) {
 	return e === "docx" || e === "xlsx" || e === "pptx";
 }
-function M(e) {
+function P(e) {
 	return e === "container" || e === "decompression" || e === "parsing" || e === "serialization" || e === "layout" || e === "rendering" || e === "worker";
 }
-function N(e, t) {
+function F(e, t) {
 	return typeof e == "string" && e.length > 0 && e.length <= t && !/[\u0000-\u001f\u007f]/u.test(e);
 }
-function P(e) {
-	return N(e, E) && /^[a-z0-9][a-z0-9-]*$/u.test(e);
+function I(e) {
+	return F(e, O) && /^[a-z0-9][a-z0-9-]*$/u.test(e);
 }
-function F(e) {
-	return !N(e, O) || e.startsWith("/") || e.startsWith("\\") || e.includes("\\") || e.includes("?") || e.includes("#") || e.includes("://") || /^[a-z]:/iu.test(e) ? !1 : e.split("/").every((e) => e !== "" && e !== "." && e !== "..");
+function L(e) {
+	return !F(e, A) || e.startsWith("/") || e.startsWith("\\") || e.includes("\\") || e.includes("?") || e.includes("#") || e.includes("://") || /^[a-z]:/iu.test(e) ? !1 : e.split("/").every((e) => e !== "" && e !== "." && e !== "..");
 }
-var I = new Map([
+var R = new Map([
 	["archive-entry:declared-inflated-bytes", {
 		stage: "container",
 		part: "required"
@@ -287,7 +303,8 @@ var I = new Map([
 	["xml-tree:depth", {
 		stage: "parsing",
 		part: "optional",
-		configurable: !1
+		configurable: !1,
+		scalable: !1
 	}],
 	["worksheet-row:projected-bytes", {
 		stage: "parsing",
@@ -307,33 +324,35 @@ var I = new Map([
 	["style-inheritance:depth", {
 		stage: "parsing",
 		part: "required",
-		configurable: !1
+		configurable: !1,
+		scalable: !1
 	}],
 	["complex-field:depth", {
 		stage: "parsing",
 		part: "forbidden",
-		configurable: !1
+		configurable: !1,
+		scalable: !1
 	}]
-]), L = new Set([...I.keys()].map((e) => e.slice(0, e.indexOf(":")))), R = new Set([...I.keys()].map((e) => e.slice(e.indexOf(":") + 1)));
-function z(e) {
-	if (!e || typeof e != "object" || Array.isArray(e)) return !1;
-	let t = e;
-	return !j(t.format) || !N(t.operation, D) || !P(t.resource) || !P(t.metric) || !k(t.limit) || !k(t.observed) || typeof t.configurable != "boolean" || !A(t.usage) ? !1 : !("part" in t) || F(t.part);
-}
-function B(e) {
-	if (!e || typeof e != "object" || Array.isArray(e)) return !1;
-	let t = e;
-	if (!M(t.stage) || !z(t.violation)) return !1;
-	let n = t.violation, r = I.get(`${n.resource}:${n.metric}`);
-	return r ? t.stage !== r.stage || r.configurable === !1 && n.configurable !== !1 ? !1 : r.part === "required" ? n.part !== void 0 : r.part === "forbidden" ? n.part === void 0 : !0 : !(L.has(n.resource) && R.has(n.metric));
-}
+]), z = new Set([...R.keys()].map((e) => e.slice(0, e.indexOf(":")))), B = new Set([...R.keys()].map((e) => e.slice(e.indexOf(":") + 1)));
 function V(e) {
+	if (!e || typeof e != "object" || Array.isArray(e)) return !1;
+	let t = e;
+	return !N(t.format) || !F(t.operation, k) || !I(t.resource) || !I(t.metric) || !j(t.limit) || !j(t.observed) || typeof t.configurable != "boolean" || typeof t.scalable != "boolean" || t.configurable && t.scalable || !M(t.usage) ? !1 : !("part" in t) || L(t.part);
+}
+function H(e) {
+	if (!e || typeof e != "object" || Array.isArray(e)) return !1;
+	let t = e;
+	if (!P(t.stage) || !V(t.violation)) return !1;
+	let n = t.violation, r = R.get(`${n.resource}:${n.metric}`);
+	return r ? t.stage !== r.stage || r.configurable === !1 && n.configurable !== !1 || r.scalable !== void 0 && n.scalable !== r.scalable ? !1 : r.part === "required" ? n.part !== void 0 : r.part === "forbidden" ? n.part === void 0 : !0 : !(z.has(n.resource) && B.has(n.metric));
+}
+function U(e) {
 	let t = e.violation;
 	return `OOXML resource limit exceeded${t.part ? ` for ${t.part}` : ""} (${t.resource}, ${e.stage}): ${t.metric} ${t.observed} > ${t.limit}`;
 }
-function H(e) {
+function W(e) {
 	let t = e instanceof Error ? e.message : String(e);
-	if (!t.startsWith(T)) return;
+	if (!t.startsWith(D)) return;
 	let n;
 	try {
 		n = JSON.parse(t.slice(21));
@@ -342,35 +361,35 @@ function H(e) {
 	}
 	if (!n || typeof n != "object") return;
 	let r = n;
-	if (!(r.code !== "ooxml-resource-limit" || !B(r.details))) return new w(V(r.details), r.details);
+	if (!(r.code !== "ooxml-resource-limit" || !H(r.details))) return new E(U(r.details), r.details);
 }
-function U(e) {
+function G(e) {
 	try {
 		return e();
 	} catch (e) {
-		throw e instanceof w || typeof e != "string" && !(e instanceof Error) ? e : H(e) ?? e;
+		throw e instanceof E || typeof e != "string" && !(e instanceof Error) ? e : W(e) ?? e;
 	}
 }
 //#endregion
 //#region packages/core/src/worker/wasm-guard.ts
-function W(e) {
+function K(e) {
 	let t = globalThis.WebAssembly?.RuntimeError;
 	return t && e instanceof t || e instanceof RangeError ? !0 : e instanceof Error ? e.name === "RuntimeError" || e.name === "CompileError" || e.name === "LinkError" || e.name === "InternalError" || e.name === "OOMError" : !1;
 }
 //#endregion
 //#region packages/core/src/source/worker-model-source.ts
-function G(e, t) {
+function q(e, t) {
 	return new Proxy(e, { get(e, n) {
-		if (n === t) return (...n) => new Uint8Array(f(Reflect.apply(e[t], e, n)));
+		if (n === t) return (...n) => new Uint8Array(m(Reflect.apply(e[t], e, n)));
 		let r = Reflect.get(e, n);
 		return typeof r == "function" ? r.bind(e) : r;
 	} });
 }
-function K(e, t) {
+function J(e, t) {
 	try {
-		return U(e);
+		return G(e);
 	} catch (e) {
-		if (W(e)) try {
+		if (K(e)) try {
 			t();
 		} catch {}
 		throw e;
@@ -378,7 +397,7 @@ function K(e, t) {
 }
 //#endregion
 //#region packages/pptx/src/internal/worker-presentation-source.ts
-var q = [
+var Y = [
 	"pull_slide",
 	"slide_cursor_resource_usage",
 	"acknowledge_slide",
@@ -388,24 +407,24 @@ var q = [
 	"presentation_bootstrap",
 	"extract_image"
 ];
-function J(e) {
-	return b(e, "PPTX", q), e;
+function X(e) {
+	return S(e, "PPTX", Y), e;
 }
-function Y(e) {
+function Z(e) {
 	let [t] = Object.keys(e);
 	if (t !== void 0) throw TypeError(`unsupported PPTX model source view default: ${t}`);
 }
-var X = (e, t, n, r) => h(e, t, J, void 0, n, r), Z = class {
+var Q = (e, t, n, r) => _(e, t, X, void 0, n, r), $ = class {
 	ooxmlHost;
 	openSource;
 	modelSource;
 	copyBytes(e) {
-		return f(e);
+		return m(e);
 	}
 	extractImage(e) {
 		return this.execute((t) => this.copyBytes(t.extract_image(e)));
 	}
-	constructor(e, t = X) {
+	constructor(e, t = Q) {
 		this.ooxmlHost = e, this.openSource = t;
 	}
 	get kind() {
@@ -415,14 +434,14 @@ var X = (e, t, n, r) => h(e, t, J, void 0, n, r), Z = class {
 		if (this.modelSource || this.ooxmlHost.archive) throw Error("Presentation source already loaded");
 		let i = await this.openSource(t, e, n, r);
 		try {
-			if (Y(i.viewDefaults), this.modelSource || this.ooxmlHost.archive) throw Error("Presentation source open was superseded");
+			if (Z(i.viewDefaults), this.modelSource || this.ooxmlHost.archive) throw Error("Presentation source open was superseded");
 		} catch (e) {
 			try {
 				i.close();
 			} catch {}
 			throw e;
 		}
-		let a = G(i.archive, "pull_slide");
+		let a = q(i.archive, "pull_slide");
 		return this.modelSource = {
 			archive: i.archive,
 			transferArchive: a,
@@ -439,7 +458,7 @@ var X = (e, t, n, r) => h(e, t, J, void 0, n, r), Z = class {
 			if (!t) throw Error("Presentation not loaded");
 			return this.ooxmlHost.run(() => e(t));
 		}
-		return K(() => e(t.transferArchive), () => {
+		return J(() => e(t.transferArchive), () => {
 			this.modelSource === t && this.closeModelSource();
 		});
 	}
@@ -451,7 +470,7 @@ var X = (e, t, n, r) => h(e, t, J, void 0, n, r), Z = class {
 	}
 	resourceUsage() {
 		let e = this.modelSource;
-		if (!(e && !x(e.archive, "resource_usage"))) return this.optional("resource_usage", "resource usage", (e) => e.resource_usage());
+		if (!(e && !C(e.archive, "resource_usage"))) return this.optional("resource_usage", "resource usage", (e) => e.resource_usage());
 	}
 	toMarkdown() {
 		return this.optional("to_markdown", "Markdown conversion", (e) => e.to_markdown());
@@ -463,7 +482,7 @@ var X = (e, t, n, r) => h(e, t, J, void 0, n, r), Z = class {
 	optional(e, t, n) {
 		let r = this.modelSource;
 		if (r) {
-			if (!x(r.archive, e)) throw S(t);
+			if (!C(r.archive, e)) throw w(t);
 			return this.execute(() => n(r.archive));
 		}
 		let i = this.ooxmlHost.archive;
@@ -472,4 +491,4 @@ var X = (e, t, n, r) => h(e, t, J, void 0, n, r), Z = class {
 	}
 };
 //#endregion
-export { Z as WorkerPresentationSourceOwner };
+export { $ as WorkerPresentationSourceOwner };

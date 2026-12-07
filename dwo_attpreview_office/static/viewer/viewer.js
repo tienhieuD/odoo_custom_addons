@@ -403,7 +403,9 @@ async function open(data) {
     kind = data.kind;
     // No call to the outside, no hyperlink navigation. No `fonts` source is given, so no web font is requested
     // (silurus 0.90 deprecated its old Google Fonts switch: any value of it, even false, logs a warning).
-    const opts = { enableHyperlinks: false };
+    // silurus 0.91: `regionalFormat` defaults to 'auto' (numbers and dates follow the browser language); pinned to en-US
+    // so the preview looks the same for every user and as before the upgrade.
+    const opts = { enableHyperlinks: false, regionalFormat: "en-US" };
     const addon = LEGACY[kind] || OPENDOCUMENT[kind];
     const target = addon ? addon.target : kind;
     if (LEGACY[kind]) {
