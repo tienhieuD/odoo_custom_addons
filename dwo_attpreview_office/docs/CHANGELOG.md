@@ -1,5 +1,13 @@
 # CHANGELOG - dwo_attpreview_office
 
+## 2026-12-07 - 14.0.1.1.4 - silurus 0.91.2
+
+**Library:** `@silurus/ooxml`, `@silurus/ooxml-legacy-office`, `@silurus/ooxml-opendocument` 0.91.1 -> **0.91.2**
+(Excel shortcuts on non-Latin keyboards and copy without the async Clipboard API; Word: note, table-cell and text-frame layout fixes,
+faster load of long tables with drawings). Compatible patch release, no migration. Patches `0002` and `0003` re-applied on the renamed
+chunks (`legacy-source-CCQISkol.js`, `odf-source-DDW5lJYQ.js`, `xlsx-Bl2d5TqM.js`) and regenerated. `static/lib/silurus/` replaced whole
+(161 files + 6 licence/notice files). Same upgrade as 17-20.
+
 ## 2026-12-05 - 17.0.1.1.3 - silurus 0.91.1
 
 **Library:** `@silurus/ooxml`, `@silurus/ooxml-legacy-office`, `@silurus/ooxml-opendocument` 0.90.1 -> **0.91.1** (0.90.2, 0.91.0,
