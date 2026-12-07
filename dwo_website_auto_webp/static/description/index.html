@@ -1,343 +1,128 @@
 <section class="oe_container">
 <div class="container">
 
-    <!-- Module Header -->
-    <div class="text-center pt-5 pb-3 border-bottom">
-        <h1 class="font-weight-bold mt-0 mb-2" style="font-size: 30px; color: #4A2F45;">Auto WebP Image Conversion for Odoo</h1>
-        <p class="font-weight-bold mb-2" style="font-size: 18px; color: #4A2F45;">Your website images, 25&ndash;35% smaller. Zero effort.</p>
-        <p class="mb-4" style="font-size: 15px;">Install once &mdash; <code>/web/image</code> URLs are served as WebP to browsers that support it, with a built-in cache and a safe fallback.</p>
+    <div class="text-center pt-5 pb-4">
+        <h1 class="font-weight-bold mt-0 mb-3" style="font-size: 44px; color: #141414;">Lighter images. Zero effort.</h1>
+        <p class="mx-auto mb-0" style="font-size: 19px; color: #5E5E5E;">Install once. Images served through /web/image reach browsers as WebP, 25 to 35% smaller.</p>
     </div>
 
-    <!-- Hero -->
-    <div class="my-5">
-        <p class="mb-4" style="font-size: 17px;">
-            Heavy images are one of the main reasons an online store feels slow. <strong>Auto WebP Image Conversion</strong>
-            automatically converts the images that Odoo serves through <code>/web/image</code> (product photos, website
-            images, logos&hellip;) to <strong>WebP</strong> &mdash; a modern format that is typically 25&ndash;35% smaller than
-            JPEG or PNG at the same visual quality &mdash; so pages load faster, you use less bandwidth, and visitors stay engaged.
-            There is nothing to configure to get started: install the module and it just works.
-        </p>
-                <div class="text-center mb-4">
-            <img src="flow.png" alt="How it works: visitor requests an image, Auto WebP converts it to WebP, a lighter image is served, the website gets faster" class="img-fluid rounded shadow-sm"/>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">The same URL, two answers.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">A browser that sends Accept: image/webp gets WebP. Any other browser gets the original.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshot_1.webp" alt="The real sizes of the same images served as WebP and as the original" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Everything in one place.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Settings, Auto WebP: a switch per website, the quality and a Clear WebP Cache button.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="screenshot_2.webp" alt="The Auto WebP section of Settings" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Quality you control.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Pick 1 to 100 per website. The default of 85 balances size and quality.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshot_3.webp" alt="One image served at several WebP quality values with their sizes" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Check the server in one click.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Test Python Import and Test WebP Image tell you what to fix if something is missing.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="screenshot_4.webp" alt="The built-in install and config tests with their results" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
         </div>
     </div>
 
-    <!-- Why -->
-    <h2 class="font-weight-bold mt-5 mb-4" style="font-size: 30px; color: #4A2F45;">Why Your Website Needs This</h2>
+    <h2 class="font-weight-bold text-center mb-5" style="font-size: 32px; color: #141414; margin-top: 72px;">All the features done right.</h2>
     <div class="row">
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Faster Page Loads</h4>
-                    <p class="mb-0" style="font-size: 14px;">Images 25&ndash;35% smaller means pages load faster on every device, especially on mobile connections.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Works on /web/image</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Product photos, website images, logos. JPEG, PNG, BMP, TIFF.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Better SEO Signals</h4>
-                    <p class="mb-0" style="font-size: 14px;">Page speed is a ranking factor. Lighter images help your Core Web Vitals, such as Largest Contentful Paint.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Built-in smart cache</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Converted once, stored in ir.attachment. No CDN needed.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Lower Bandwidth Cost</h4>
-                    <p class="mb-0" style="font-size: 14px;">Serve the same images with roughly a third less data. The savings grow with your traffic.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Multi-website ready</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Own switch, quality and cache per website.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Self-maintaining</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Re-upload an image and a fresh WebP is made.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Safe fallback</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Old browsers, SVG, GIF and failures get the original.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Better Core Web Vitals</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Lighter images help Largest Contentful Paint.</p>
             </div>
         </div>
     </div>
 
-    <!-- Key Features -->
-    <h2 class="font-weight-bold mt-5 mb-4" style="font-size: 30px; color: #4A2F45;">Key Features &amp; Benefits</h2>
-    <div class="row">
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Works on /web/image</h4>
-                    <p class="mb-0" style="font-size: 14px;">Every image served through <code>/web/image</code> is converted: product photos, website images, logos, attachments. JPEG, PNG, BMP and TIFF are supported. Static theme files and <code>/web/content</code> downloads are not touched.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Built-in Smart Cache</h4>
-                    <p class="mb-0" style="font-size: 14px;">Each image is converted once and the result is stored in Odoo (<code>ir.attachment</code>). Next requests are served from the cache &mdash; no CDN or extra service needed.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Multi-Website Ready</h4>
-                    <p class="mb-0" style="font-size: 14px;">Every Odoo website has its own on/off switch, quality setting and isolated cache. Change one site without touching the others.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Quality You Control</h4>
-                    <p class="mb-0" style="font-size: 14px;">Choose a quality from 1 to 100 per website. The default of 85 is a good balance of file size and visual quality.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Self-Maintaining</h4>
-                    <p class="mb-0" style="font-size: 14px;">Re-upload an image and a fresh WebP is generated automatically. Cache of deleted records is removed by Odoo's daily autovacuum. A one-click &ldquo;Clear WebP Cache&rdquo; button is also available.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Safe Fallback</h4>
-                    <p class="mb-0" style="font-size: 14px;">Browsers without WebP support receive the original image. SVG, GIF (which may be animated) and already-WebP files are passed through unchanged. If a conversion fails, the original image is served.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- How it works (highlight) -->
-    <div class="rounded p-4 my-5" style="border: 2px solid #875A7B;">
-        <h2 class="font-weight-bold text-center mt-0 mb-2" style="font-size: 26px; color: #4A2F45;">How It Works</h2>
-        <p class="text-center mb-4" style="font-size: 16px;">Four steps, all automatic &mdash; your templates and image URLs do not change.</p>
-        <div class="row">
-            <div class="col-md-3 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #875A7B;">1. Browser asks</h4>
-                    <p class="mb-0" style="font-size: 13px;">The browser requests an image and announces <code>Accept: image/webp</code>.</p>
-                </div></div>
-            </div>
-            <div class="col-md-3 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #875A7B;">2. Cache lookup</h4>
-                    <p class="mb-0" style="font-size: 13px;">The module looks for an already converted WebP for this image, size, website and quality.</p>
-                </div></div>
-            </div>
-            <div class="col-md-3 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #875A7B;">3. Convert once</h4>
-                    <p class="mb-0" style="font-size: 13px;">On a cache miss the image is converted to WebP with Pillow and stored for next time.</p>
-                </div></div>
-            </div>
-            <div class="col-md-3 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #875A7B;">4. WebP served</h4>
-                    <p class="mb-0" style="font-size: 13px;">The response is returned as <code>image/webp</code>. Other browsers still get the original.</p>
-                </div></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Proof screenshot -->
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">See It in Action</h2>
-    <p class="mb-4" style="font-size: 16px;">
-        The same <code>/web/image</code> address gives two responses: a browser that sends <code>Accept: image/webp</code> receives WebP, any other browser receives the original image, unchanged.
-        The sizes below are the real response sizes of three demo products at WebP quality 85; the savings on your own images depend on the images.
-    </p>
-    <div class="text-center mb-5">
-        <img src="screenshot_1.png" alt="Three product images shown as the original JPEG and as the WebP response, with the file sizes before and after" class="img-fluid rounded shadow"/>
-    </div>
-
-    <!-- Configuration -->
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Simple to Configure</h2>
-    <p class="mb-4" style="font-size: 16px;">
-        Everything lives in one place: <strong>Settings &rarr; Auto WebP</strong>. The options apply to the website selected in the Settings page.
-        Conversion is <strong>on by default</strong>, so most shops never need to change anything.
-    </p>
-    <div class="text-center mb-4">
-        <img src="screenshot_2.png" alt="Auto WebP settings with the conversion toggle, WebP Quality, Clear WebP Cache and the two test buttons with their success messages" class="img-fluid rounded shadow"/>
-    </div>
-    <div class="row mb-5">
-        <div class="col-md-4 mb-3">
-            <div class="card h-100"><div class="card-body">
-                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Auto WebP Conversion</h4>
-                <p class="mb-0" style="font-size: 14px;">Enable or disable per website with a single checkbox. Default: on.</p>
-            </div></div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="card h-100"><div class="card-body">
-                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">WebP Quality (1&ndash;100)</h4>
-                <p class="mb-0" style="font-size: 14px;">Default 85. Changing it automatically resets the cache of that website only.</p>
-            </div></div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="card h-100"><div class="card-body">
-                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Clear WebP Cache</h4>
-                <p class="mb-0" style="font-size: 14px;">Asks for confirmation, then flushes the cache of the current website. Images are re-converted on the next request.</p>
-            </div></div>
-        </div>
-    </div>
-
-    <p class="mb-4" style="font-size: 16px;">
-        Quality is a trade-off between file size and detail. The example below serves one product image at several WebP Quality values (real sizes of a demo image; yours will differ).
-    </p>
-    <div class="text-center mb-5">
-        <img src="screenshot_3.png" alt="One product image as the original JPEG and as WebP at quality 20, 50, 85 and 100 with the file size of each" class="img-fluid rounded shadow"/>
-    </div>
-
-    <!-- Built-in tests -->
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Built-in Install &amp; Config Tests</h2>
-    <p class="mb-4" style="font-size: 16px;">
-        Not sure the server is ready? The <strong>Test Install and Config</strong> section of the settings page checks it for you in one click, and tells you what to fix if something is missing.
-    </p>
-    <div class="row mb-5">
-        <div class="col-md-6 mb-3">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;"><div class="card-body">
-                <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Test Python Import</h4>
-                <p class="mb-0" style="font-size: 14px;">Runs Python inside the Odoo server: imports Pillow and encodes a test image to WebP. Success shows the Pillow version; a failure explains that the WebP encoder (libwebp) is missing.</p>
-            </div></div>
-        </div>
-        <div class="col-md-6 mb-3">
-            <div class="card h-100" style="border-top: 4px solid #5B8DB8;"><div class="card-body">
-                <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Test WebP Image</h4>
-                <p class="mb-0" style="font-size: 14px;">Loads a real <code>/web/image</code> URL of your own Odoo server with <code>Accept: image/webp</code>. If the response is a WebP image, you get a green <strong>WebP Test Success</strong> message.</p>
-            </div></div>
-        </div>
-    </div>
-
-    <!-- Requirements & Installation (tabs) -->
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Requirements &amp; Installation</h2>
-    <p class="mb-3" style="font-size: 16px;">
-        The module needs <strong>Pillow with the WebP encoder</strong> (built on <code>libwebp</code>) on the machine that runs Odoo.
-        Most Linux and Windows installs already have it. If it is missing, the module does not crash &mdash; it simply serves the original images and logs a warning.
-    </p>
-    <p class="mb-3" style="font-size: 16px;">
-        The same instructions are also inside Odoo, at the bottom of <strong>Settings &rarr; Auto WebP</strong>:
-    </p>
-    <div class="text-center mb-4">
-        <img src="screenshot_4.png" alt="Installation Guide in the Auto WebP settings with the Linux tab open and the test buttons above it" class="img-fluid rounded shadow"/>
-    </div>
-    <p class="mb-3 p-3 border rounded" style="font-size: 15px; border-left: 4px solid #ffc107;">
-        Always install Pillow with the <strong>exact Python that runs Odoo</strong> (its virtualenv or the system Python), then restart Odoo.
-        Installing into the wrong Python is the most common mistake.
-    </p>
-    <p class="mb-3 p-3 border rounded" style="font-size: 15px; border-left: 4px solid #875A7B;">
-        Replace <code>X.Y.Z</code> with the Pillow version listed in the <code>requirements.txt</code> of your Odoo version, so Odoo keeps running with the Pillow release it was tested with. The official Pillow wheels already include WebP support.
-    </p>
-
-    <ul class="nav nav-tabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link active" data-toggle="tab" data-bs-toggle="tab" href="#dwo_webp_linux" role="tab" aria-controls="dwo_webp_linux" aria-selected="true">Linux</a>
+    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #141414;">Good to know</h2>
+    <ul class="nav mb-2" role="tablist">
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark active" data-toggle="tab" data-bs-toggle="tab" href="#waw_limits" role="tab" aria-controls="waw_limits" aria-selected="true" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Limitations</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_webp_docker" role="tab" aria-controls="dwo_webp_docker" aria-selected="false">Docker</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#waw_install" role="tab" aria-controls="waw_install" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Install</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_webp_windows" role="tab" aria-controls="dwo_webp_windows" aria-selected="false">Windows</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_webp_macos_intel" role="tab" aria-controls="dwo_webp_macos_intel" aria-selected="false">macOS (Intel)</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_webp_macos_arm" role="tab" aria-controls="dwo_webp_macos_arm" aria-selected="false">macOS (Apple Silicon)</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_webp_verify" role="tab" aria-controls="dwo_webp_verify" aria-selected="false">Verify</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#waw_faq" role="tab" aria-controls="waw_faq" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">FAQ</a>
         </li>
     </ul>
-    <div class="tab-content border border-top-0 rounded-bottom p-4 mb-5">
-
-        <div class="tab-pane fade show active" id="dwo_webp_linux" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #875A7B;">Linux (Ubuntu / Debian)</h4>
-            <pre class="bg-dark text-white p-3 rounded mb-2" style="font-size: 13px;">sudo apt install -y libwebp-dev
-sudo /path/to/python3 -m pip install --upgrade pip
-sudo /path/to/python3 -m pip install --force-reinstall "Pillow==X.Y.Z"
-sudo systemctl restart odoo</pre>
-            <p class="text-muted mb-0" style="font-size: 14px;">
-                If pip reports <code>externally-managed-environment</code>, add <code>--break-system-packages</code>.
-                Avoid <code>--no-binary Pillow</code> on Linux: the prebuilt wheel already includes WebP, and compiling from source is slow and can fail.
-            </p>
+    <div class="tab-content border p-4 mb-5" style="border-radius: 24px;">
+        <div class="tab-pane fade show active" id="waw_limits" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;"><strong>Needs Pillow with WebP.</strong> The machine that runs Odoo needs Pillow built with libwebp. If it is missing, the module does not crash: it serves the original images and logs a warning.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>What is not touched.</strong> Static theme files and /web/content downloads. SVG, GIF (which may be animated) and already-WebP files pass through unchanged.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Savings vary.</strong> The sizes shown are real for the demo images; the savings on your own images depend on the images.</p>
         </div>
-
-        <div class="tab-pane fade" id="dwo_webp_docker" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #875A7B;">Docker</h4>
-            <p class="mb-2" style="font-size: 14px;">Add this to the Odoo image's Dockerfile, then rebuild the image and restart the container.</p>
-            <pre class="bg-dark text-white p-3 rounded mb-0" style="font-size: 13px;">RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends libwebp-dev \
-    &amp;&amp; pip3 install --force-reinstall "Pillow==X.Y.Z"</pre>
+        <div class="tab-pane fade" id="waw_install" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;">The module needs Pillow with the WebP encoder (libwebp) on the machine that runs Odoo. Most Linux and Windows installs already have it.</p>
+            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>dwo_website_auto_webp</code> folder into an add-ons path of your Odoo server. 2. Restart Odoo, update the apps list and install <strong>Auto WebP Image Conversion</strong>. It works at once: conversion is on by default. Always install Pillow with the exact Python that runs Odoo, then restart Odoo.</p>
         </div>
-
-        <div class="tab-pane fade" id="dwo_webp_windows" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #875A7B;">Windows</h4>
-            <p class="mb-2" style="font-size: 14px;">The official Pillow wheel for Windows already includes WebP.</p>
-            <pre class="bg-dark text-white p-3 rounded mb-0" style="font-size: 13px;">pip install --upgrade "Pillow==X.Y.Z"</pre>
+        <div class="tab-pane fade" id="waw_faq" role="tabpanel">
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Do I have to change my templates or image URLs?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. The same /web/image URLs are served as WebP to browsers that ask for it.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">What does changing the quality do?</h4>
+            <p class="mb-2" style="font-size: 14px;">It resets the cache of that website only. Images are re-converted on the next request.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">What if a conversion fails?</h4>
+            <p class="mb-2" style="font-size: 14px;">The original image is served.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Is the cache cleaned?</h4>
+            <p class="mb-2" style="font-size: 14px;">The cache of deleted records is removed by Odoo's daily autovacuum, and a Clear WebP Cache button flushes the current website.</p>
         </div>
-
-        <div class="tab-pane fade" id="dwo_webp_macos_intel" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #875A7B;">macOS (Intel)</h4>
-            <pre class="bg-dark text-white p-3 rounded mb-0" style="font-size: 13px;">brew install webp
-/path/to/venv/bin/pip install --force-reinstall --no-cache-dir --no-binary Pillow "Pillow==X.Y.Z"</pre>
-        </div>
-
-        <div class="tab-pane fade" id="dwo_webp_macos_arm" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #875A7B;">macOS Apple Silicon (M1 / M2 / M3 / M4)</h4>
-            <p class="mb-2 p-3 border rounded" style="font-size: 14px; border-left: 4px solid #ffc107;">
-                Homebrew on Apple Silicon lives in <code>/opt/homebrew/</code>. Set the library paths explicitly, otherwise Pillow is built without WebP even though libwebp is installed.
-            </p>
-            <pre class="bg-dark text-white p-3 rounded mb-0" style="font-size: 13px;">brew install webp
-LDFLAGS="-L/opt/homebrew/lib" CPPFLAGS="-I/opt/homebrew/include" \
-  /path/to/venv/bin/pip install --force-reinstall --no-cache-dir --no-binary Pillow "Pillow==X.Y.Z"</pre>
-        </div>
-
-        <div class="tab-pane fade" id="dwo_webp_verify" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #875A7B;">Verify it works</h4>
-            <p class="mb-2" style="font-size: 14px;">Run with the same Python as Odoo (or simply click <strong>Test Python Import</strong> in the settings):</p>
-            <pre class="bg-dark text-white p-3 rounded mb-0" style="font-size: 13px;">python -c "from PIL import Image; import io; img=Image.new('RGB',(1,1)); out=io.BytesIO(); img.save(out,format='WEBP'); print('OK, bytes:', len(out.getvalue()))"
-# Expected output: OK, bytes: 44</pre>
-        </div>
-
     </div>
 
-    <!-- FAQ -->
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Frequently Asked Questions</h2>
-
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Does WebP look different from the original?</h4>
-        <p class="mb-0" style="font-size: 14px;">At the default quality of 85 the difference is hard to notice for typical photos. PNG images with transparency keep their alpha channel. You can raise the quality per website if you need pixel-perfect output.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Will it slow down my server?</h4>
-        <p class="mb-0" style="font-size: 14px;">Only the first request for each image (and size) is converted. After that the WebP is served from the cache stored in Odoo.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">What happens when I update an image?</h4>
-        <p class="mb-0" style="font-size: 14px;">The cache is tied to the version of the source image. After you upload a new image, a fresh WebP is generated on the next request &mdash; no action needed.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">What if a visitor's browser does not support WebP?</h4>
-        <p class="mb-0" style="font-size: 14px;">The browser receives the original image unchanged. Conversion only happens when the browser announces WebP support.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">What about animated GIF images?</h4>
-        <p class="mb-0" style="font-size: 14px;">GIF files are never converted, so animations keep working. The same applies to SVG and images that are already WebP.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Does it work with several Odoo websites?</h4>
-        <p class="mb-0" style="font-size: 14px;">Yes. Each website has its own toggle, quality and cache. Changing the settings of one website never affects another.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Where is the cache stored? Will I see extra attachments?</h4>
-        <p class="mb-0" style="font-size: 14px;">Converted images are stored as <code>ir.attachment</code> records named <code>webp_cache:...</code>, linked to the source record. They may therefore appear in the attachment list of that record. Use <strong>Clear WebP Cache</strong> to remove them at any time; they are re-created on demand.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">I see <code>KeyError: 'WEBP'</code> in the Odoo log.</h4>
-        <p class="mb-0" style="font-size: 14px;">Pillow was installed without the WebP encoder. Follow the installation steps above for your platform, restart Odoo, then click <strong>Test Python Import</strong> to confirm.</p>
-    </div></div>
-
-    <!-- Compatibility / CTA -->
     <div class="mt-5">
-        <p class="text-muted mb-0" style="font-size: 13px;"><strong>Keywords:</strong> webp, webp images, convert to webp, image optimization, optimize images, image compression, website speed, page speed, pagespeed, seo images</p>
+        <p class="text-muted mb-0" style="font-size: 13px;"><strong>Keywords:</strong> webp, webp images, image optimization, website speed, page speed, core web vitals, image compression, convert images to webp, lighter images, lazy images, website performance, odoo website images, web image, pillow webp</p>
     </div>
-    <div class="text-center rounded p-4 mt-5 mb-3" style="border: 2px solid #875A7B;">
-        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #875A7B;">Faster site. Lower bandwidth. Zero maintenance.</p>
-        <p class="mb-2" style="font-size: 15px;">One install and your <code>/web/image</code> images are optimized automatically. Works with Odoo Community and Enterprise.</p>
+    <div class="text-center mt-5 mb-3" style="background-color: #F3F3F3; border-radius: 24px; padding: 32px 24px;">
+        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #141414;">Faster pages, no extra work.</p>
+        <p class="mb-2" style="font-size: 15px;">Install it and let the images shrink.</p>
         <p class="text-muted mb-0" style="font-size: 13px;">Developed by DuoTEK</p>
         <p class="text-muted mt-1 mb-0" style="font-size: 13px;">Questions or support: <a href="mailto:hello@duotek.io.vn">hello@duotek.io.vn</a></p>
     </div>
