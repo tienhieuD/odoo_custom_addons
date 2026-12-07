@@ -1,207 +1,115 @@
 <section class="oe_container">
 <div class="container">
 
-    <div class="text-center pt-5 pb-3 border-bottom">
-        <h1 class="font-weight-bold mt-0 mb-2" style="font-size: 30px; color: #1B2A48;">Secure DWG Preview: AutoCAD drawings</h1>
-        <p class="font-weight-bold mb-2" style="font-size: 18px; color: #1B2A48;">Open AutoCAD DWG drawings right inside Odoo, free.</p>
-        <p class="mb-4" style="font-size: 15px;">Pan, zoom and switch layers of a DWG drawing from the chatter or a file field, with nothing to install on the server.</p>
+    <div class="text-center pt-5 pb-4">
+        <h1 class="font-weight-bold mt-0 mb-3" style="font-size: 44px; color: #141414;">AutoCAD drawings, nothing to install.</h1>
+        <p class="mx-auto mb-0" style="font-size: 19px; color: #5E5E5E;">Pan, zoom and switch the layers of a DWG drawing. The conversion runs in the browser.</p>
     </div>
 
-    <div class="my-5">
-        <p class="mb-4" style="font-size: 17px;">Click a DWG file in the chatter or in a file field. The drawing is converted to DXF <strong>in your browser</strong> by LibreDWG (WebAssembly) and drawn like the DXF files of the Secure CAD Preview module. Drag to pan, scroll to zoom, use the <strong>Layers</strong> list. Works with the free <strong>Secure Attachment Preview</strong> module, installed automatically. This module is free and open source (GPL-3).</p>
-        <div class="text-center mb-4">
-            <img src="flow.png" alt="How it works: click a DWG file, Odoo checks the access rights and the size, the file goes to a sandboxed viewer frame, and the drawing is converted and drawn in your browser" class="img-fluid rounded shadow-sm"/>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">A DWG drawing in Odoo.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Converted to DXF in your browser by LibreDWG and drawn like a DXF.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshots/01-dwg-drawing.webp" alt="A DWG drawing shown in the preview dialog" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Layers on and off.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">A list with the colour of each layer, a fit-to-view button and a dark background.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="screenshots/02-dwg-layers.webp" alt="A DWG drawing with the Layers list open" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-4" style="font-size: 30px; color: #1B2A48;">Key Features</h2>
+    <h2 class="font-weight-bold text-center mb-5" style="font-size: 32px; color: #141414; margin-top: 72px;">All the features done right.</h2>
     <div class="row">
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">No converter on the server</h4>
-                    <p class="mb-0" style="font-size: 14px;">Nothing to install and no external tool to call: the conversion runs in the browser of the person who opens the file.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">No converter on the server</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Nothing to install and no external tool to call.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Layers</h4>
-                    <p class="mb-0" style="font-size: 14px;">A list with the colour of each layer and a switch to show or hide it, plus a fit-to-view button and a dark background.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">From AutoCAD R13</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Up to the versions LibreDWG reads.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Free and open source</h4>
-                    <p class="mb-0" style="font-size: 14px;">Licensed GPL-3, because it bundles LibreDWG. The source of the bundled libraries is named in the module.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Free and open source</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">GPL-3, because it bundles LibreDWG.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Files never leave your server</h4>
-                    <p class="mb-0" style="font-size: 14px;">The viewer is bundled in the module and runs in a sandboxed frame with no network access. Nothing is uploaded to a conversion service, a CDN or any other site.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Size limit you control</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">30 MB by default, in Settings.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Same rights as Odoo</h4>
-                    <p class="mb-0" style="font-size: 14px;">A user can preview a file only if Odoo lets them read that attachment or record. The check is made again when the file is handed to the viewer.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Never leaves your server</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">The viewer runs in a sandboxed frame with no network access.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Size limits you control</h4>
-                    <p class="mb-0" style="font-size: 14px;">Each group of file types has its own limit in Settings, so a large model does not slow the server.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Same rights as Odoo</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Only people who can read the file can preview it.</p>
             </div>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">A DWG Drawing in Odoo</h2>
-    <div class="text-center mb-4">
-        <img src="screenshots/01-dwg-drawing.png" alt="A DWG drawing with a rectangle, a circle, a triangle and a line of text in the preview dialog" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">More Screens</h2>
-    <ul class="nav nav-tabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link active" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_dwg_shots_layers" role="tab" aria-controls="dwo_ap_dwg_shots_layers" aria-selected="true">Layers</a>
+    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #141414;">Good to know</h2>
+    <ul class="nav mb-2" role="tablist">
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark active" data-toggle="tab" data-bs-toggle="tab" href="#apw_limits" role="tab" aria-controls="apw_limits" aria-selected="true" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Limitations</a>
+        </li>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#apw_install" role="tab" aria-controls="apw_install" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Install</a>
+        </li>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#apw_faq" role="tab" aria-controls="apw_faq" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">FAQ</a>
+        </li>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#apw_family" role="tab" aria-controls="apw_family" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">More engines</a>
         </li>
     </ul>
-    <div class="tab-content border border-top-0 rounded-bottom p-4 mb-5">
-        <div class="tab-pane fade show active" id="dwo_ap_dwg_shots_layers" role="tabpanel">
-            <div class="text-center mb-3">
-                <img src="screenshots/02-dwg-layers.png" alt="The layer list of a DWG drawing next to the drawing" class="img-fluid rounded shadow"/>
-            </div>
+    <div class="tab-content border p-4 mb-5" style="border-radius: 24px;">
+        <div class="tab-pane fade show active" id="apw_limits" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;"><strong>A quick look, not the exact drawing.</strong> The common 2D entities are drawn. Complex drawings may show with missing details, and 3D content is not drawn.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Versions.</strong> The versions that LibreDWG reads, from AutoCAD R13 up to recent releases. A file that cannot be read gets a clear message and a Download button.</p>
+        </div>
+        <div class="tab-pane fade" id="apw_install" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;">The module depends on Secure Attachment Preview (<code>dwo_attpreview_core</code>, free), installed automatically. No Python library to add, no converter and no internet access needed.</p>
+            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>dwo_attpreview_dwg</code> folder into an add-ons path of your Odoo server. 2. Restart Odoo, update the apps list and install <strong>Secure DWG Preview</strong>. 3. Click a DWG file in the chatter or in a file field.</p>
+        </div>
+        <div class="tab-pane fade" id="apw_faq" role="tabpanel">
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Which DWG versions does it open?</h4>
+            <p class="mb-2" style="font-size: 14px;">The versions that LibreDWG reads, from AutoCAD R13 up to recent releases. A file that cannot be read gets a clear message and a Download button.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Is everything in the drawing shown?</h4>
+            <p class="mb-2" style="font-size: 14px;">The common 2D entities are. Complex drawings may show with missing details, and 3D content is not drawn. Treat the preview as a quick look, not as the exact drawing.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Is anything sent to another server?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. The drawing is converted and drawn in your browser, in a sandboxed frame with no network access.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">How large can a file be?</h4>
+            <p class="mb-2" style="font-size: 14px;">30 MB by default; change it in Settings.</p>
+        </div>
+        <div class="tab-pane fade" id="apw_family" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;">Secure Attachment Preview works with separate preview engines. Each one adds the file types of its own family: <strong>Secure Office Preview</strong>, <strong>Secure Text &amp; Code Preview</strong>, <strong>Secure Email Preview</strong>, <strong>Secure Archive Preview</strong>, <strong>Secure 3D Preview</strong>, <strong>Secure CAD Preview</strong>, <strong>Secure BIM Preview</strong>. They all follow the same access rules and keep your files on your Odoo server.</p>
         </div>
     </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">More Modules of the Preview Family</h2>
-    <p class="mb-4" style="font-size: 16px;">Secure Attachment Preview works with separate preview engines. Each one adds the file types of its own family; they all follow the same access rules and keep your files on your Odoo server.</p>
-    <div class="row">
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_core.png" alt="Secure Attachment Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Attachment Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">PDF, images, video and audio in a large dialog. Free; add engines for more file types.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_core">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_office.png" alt="Secure Office Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Office Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open Word, Excel and PowerPoint files without leaving Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_office">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_mail.png" alt="Secure Email Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Email Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Read saved emails without leaving Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_mail">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_archive.png" alt="Secure Archive Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Archive Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Browse archives in Odoo without extracting them.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_archive">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_text.png" alt="Secure Text &amp; Code Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Text & Code Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Raw text, rendered preview and tree view for text files in Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_text">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_3d.png" alt="Secure 3D Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure 3D Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open 3D models and CAD solids right inside Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_3d">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_cad.png" alt="Secure CAD Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure CAD Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open DXF drawings right inside Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_cad">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_bim.png" alt="Secure BIM Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure BIM Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open IFC building models right inside Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_bim">View module</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">Frequently Asked Questions</h2>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Which DWG versions does it open?</h4>
-        <p class="mb-0" style="font-size: 14px;">The versions that LibreDWG reads, from AutoCAD R13 up to recent releases. A file that cannot be read gets a clear message and a Download button.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Is everything in the drawing shown?</h4>
-        <p class="mb-0" style="font-size: 14px;">The common 2D entities are. Complex drawings may show with missing details, and 3D content is not drawn. Treat the preview as a quick look, not as the exact drawing.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Is anything sent to another server?</h4>
-        <p class="mb-0" style="font-size: 14px;">No. The drawing is converted and drawn in your browser, in a sandboxed frame with no network access.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">How large can a file be?</h4>
-        <p class="mb-0" style="font-size: 14px;">30 MB by default; change it in Settings.</p>
-    </div></div>
 
     <div class="mt-5">
         <p class="text-muted mb-0" style="font-size: 13px;"><strong>Keywords:</strong> dwg preview, preview dwg, dwg viewer, autocad preview, autocad viewer, cad viewer, drawing viewer, open dwg file, attachment preview</p>
     </div>
-    <div class="text-center rounded p-4 mt-5 mb-3" style="border: 2px solid #2F4B7C;">
-        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #2F4B7C;">Open DWG drawings without CAD software.</p>
-        <p class="mb-2" style="font-size: 15px;">Free and open source, nothing to install, drawn in your browser. Works with Odoo Community and Enterprise.</p>
+    <div class="text-center mt-5 mb-3" style="background-color: #F3F3F3; border-radius: 24px; padding: 32px 24px;">
+        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #141414;">Open the DWG. Skip the CAD.</p>
+        <p class="mb-2" style="font-size: 15px;">Install it and click a DWG file.</p>
         <p class="text-muted mb-0" style="font-size: 13px;">Developed by DuoTEK</p>
         <p class="text-muted mt-1 mb-0" style="font-size: 13px;">Questions or support: <a href="mailto:hello@duotek.io.vn">hello@duotek.io.vn</a></p>
     </div>
