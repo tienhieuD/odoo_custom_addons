@@ -23,7 +23,7 @@
         # 'views/assets.xml',
     ],
     # 'qweb': ['static/src/xml/*.xml'],
-    "images": ['static/description/banner.png', 'static/description/theme_screenshot.png'],
+    "images": ['static/description/banner.png'],
     'assets': {
         'web.assets_backend': [
             'listview_sticky_header_and_column/static/src/scss/main.scss',
