@@ -1,411 +1,205 @@
 <section class="oe_container">
 <div class="container">
 
-    <div class="text-center pt-5 pb-3 border-bottom">
-        <h1 class="font-weight-bold mt-0 mb-2" style="font-size: 30px; color: #14304F;">Secure Office Preview: DOCX, XLSX, PPTX, ODT, ODS, ODP, DOC, XLS, PPT, CSV</h1>
-        <p class="font-weight-bold mb-2" style="font-size: 18px; color: #14304F;">Your documents never leave your Odoo server.</p>
-        <p class="mb-4" style="font-size: 15px;">Open Word, Excel, PowerPoint and LibreOffice files right inside Odoo, without downloading them and without any online viewer or conversion service.</p>
+    <div class="text-center pt-5 pb-4">
+        <h1 class="font-weight-bold mt-0 mb-3" style="font-size: 44px; color: #141414;">Office files, right inside Odoo.</h1>
+        <p class="mx-auto mb-0" style="font-size: 19px; color: #5E5E5E;">Word, Excel, PowerPoint and LibreOffice open in a dialog. Your files never leave your Odoo server.</p>
     </div>
 
-    <div class="rounded p-4 mt-4 mb-4" style="border: 3px solid #C0392B;">
-        <p class="font-weight-bold mt-0 mb-2" style="font-size: 22px; color: #C0392B;">Your files never leave your Odoo server</p>
-        <p class="mb-0" style="font-size: 16px; color: #C0392B;">Word, Excel, PowerPoint and LibreOffice files are never sent to Microsoft, Google or any other online viewer, conversion service or CDN. The viewer is shipped inside the module and draws the file in the browser of the user who opens it, inside an isolated frame that cannot reach the internet. Built for contracts, payroll, financial and other sensitive documents.</p>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Excel, with its charts.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Sheet tabs, merged cells, formats, native charts and shapes. Formulas show the value stored in the file.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshots/02-xlsx-sheet-with-charts.webp" alt="An Excel workbook with sheet tabs, formatted cells and a chart in the preview dialog" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
     </div>
-    <div class="my-5">
-        <p class="mb-4" style="font-size: 17px;">Click a <code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>, <code>.odt</code>, <code>.ods</code> or <code>.odp</code> attachment in the chatter, or the Preview button of a file field, and the document opens in a large dialog. The file goes only from your Odoo server to the browser of the user who is allowed to read it. The viewer is bundled in the module and draws the document in that browser, inside an isolated frame that has no network access. Nothing is uploaded to a third-party service, and no CDN or web font is loaded. This engine works with the free <strong>Secure Attachment Preview</strong> module (<code>dwo_attpreview_core</code>), installed automatically as a dependency.</p>
-        <div class="text-center mb-4">
-            <img src="flow.png" alt="How it works: click a file, Odoo checks the access rights and the file, a sandboxed viewer draws it in the browser, the user reads and searches it in a large dialog" class="img-fluid rounded shadow-sm"/>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Word, as one smooth scroll.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Tables, images, headers and footers, with a page counter and zoom, like a PDF reader.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="screenshots/04-docx-continuous-scroll.webp" alt="A Word document shown as a continuous scroll with the page number and zoom in the toolbar" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">PowerPoint, slide by slide.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Layouts, charts, tables, images and flow diagrams, with previous and next buttons.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshots/05-pptx-slide-with-chart.webp" alt="A PowerPoint slide with a chart in the preview dialog" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">LibreOffice, no conversion.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">ODT, ODS and ODP open like their Microsoft twins. No LibreOffice needed on the server.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="screenshots/20-ods-spreadsheet.webp" alt="A LibreOffice spreadsheet (ods) with sheet tabs and formats in the preview dialog" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-4" style="font-size: 30px; color: #14304F;">Why It Is Safe for Sensitive Documents</h2>
+    <h2 class="font-weight-bold text-center mb-5" style="font-size: 32px; color: #141414; margin-top: 72px;">All the features done right.</h2>
     <div class="row">
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #0E7C66;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">Never leaves your server</h4>
-                    <p class="mb-0" style="font-size: 14px;">No online document viewer, no conversion service, no CDN, no Google Fonts. The viewer libraries are shipped inside the module, so the preview also works on a server without internet access.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Never leaves your server</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">No online viewer, no CDN, no conversion service.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #0E7C66;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">Isolated viewer frame</h4>
-                    <p class="mb-0" style="font-size: 14px;">The document is drawn in a sandboxed frame (scripts only, no same-origin access) with a Content Security Policy of <code>default-src 'none'</code>: it cannot read your Odoo session or page, and it can load files only from your own server.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Same rights as Odoo</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Only people who can read the file can preview it.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #0E7C66;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">Same rights as Odoo</h4>
-                    <p class="mb-0" style="font-size: 14px;">A user can preview a file only if Odoo lets them read that attachment or record. The access is checked again when the file is sent to the viewer.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Macros never run</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Macro files open as plain documents.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #0E7C66;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">Macros never run</h4>
-                    <p class="mb-0" style="font-size: 14px;">Macro-enabled files (<code>xlsm</code>, <code>docm</code>, <code>pptm</code>...) open as plain documents. The macro part is not read, no code of the document is executed (also no script, macro or form of an OpenDocument file), and links inside documents are disabled.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Search inside</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Ctrl+F across pages, slides and sheets.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #0E7C66;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">Checked before opening</h4>
-                    <p class="mb-0" style="font-size: 14px;">Size limit per file type (defaults: Excel 50 MB, Word 30 MB, PowerPoint 30 MB, CSV 20 MB; each one is set in Settings). Office and OpenDocument files are checked as sane archives with limits on unpacked size and number of parts (zip bombs are refused). XML is read as data only. Old <code>.doc/.xls/.ppt</code> files are parsed in the browser, never in the Odoo server process.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">CSV and TSV</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Every cell stays text: no lost zeros.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #0E7C66;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">No tracking, no key</h4>
-                    <p class="mb-0" style="font-size: 14px;">The module collects no data, sends no statistics and needs no activation key or account.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Clear messages</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">A file that cannot open gets a notice and a Download button.</p>
             </div>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-4" style="font-size: 30px; color: #14304F;">Key Features</h2>
-    <div class="row">
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">Word (docx)</h4>
-                    <p class="mb-0" style="font-size: 14px;">Pages with tables, images, headers and footers, shown as one continuous scroll like a PDF reader, with page counter and zoom.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">Excel (xlsx)</h4>
-                    <p class="mb-0" style="font-size: 14px;">Sheet tabs, merged cells, formats, conditional colours, images, native charts, shapes and connector arrows.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">PowerPoint (pptx)</h4>
-                    <p class="mb-0" style="font-size: 14px;">One slide at a time with previous/next buttons: layouts, charts, tables, images and flow diagrams.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">LibreOffice (odt, ods, odp)</h4>
-                    <p class="mb-0" style="font-size: 14px;">OpenDocument text, spreadsheets and presentations, and their templates (<code>ott</code>, <code>ots</code>, <code>otp</code>), open in the same viewers, with search. No conversion step and no LibreOffice needed on the server.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">Search in the preview</h4>
-                    <p class="mb-0" style="font-size: 14px;">Magnifier button or Ctrl+F: every match is highlighted, Enter goes to the next one, across pages, slides and sheets. Works for docx, xlsx, pptx, odt, ods, odp, csv, tsv and the old formats.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">Chatter and file fields</h4>
-                    <p class="mb-0" style="font-size: 14px;">Opens from chatter attachments and from the Preview buttons of file fields: binary fields of any record, <code>many2many_binary</code>, attachment lists and kanban.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">11 template and macro variants</h4>
-                    <p class="mb-0" style="font-size: 14px;"><code>xlsm</code>, <code>xltx</code>, <code>xltm</code>, <code>docm</code>, <code>dotx</code>, <code>dotm</code>, <code>pptm</code>, <code>ppsx</code>, <code>ppsm</code>, <code>potx</code>, <code>potm</code> open like their base format.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">CSV and TSV</h4>
-                    <p class="mb-0" style="font-size: 14px;">Shown as a sheet where every cell stays text: leading zeros kept, no date or formula guessing. Delimiter detected (comma, semicolon, tab), UTF-8 with or without BOM.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">Old formats, with a warning</h4>
-                    <p class="mb-0" style="font-size: 14px;"><code>.doc</code>, <code>.xls</code> and <code>.ppt</code> (Office 97-2003) open with limited support and a visible warning. A file that cannot be shown gets a short message and a Download button.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #14304F;">Clear messages</h4>
-                    <p class="mb-0" style="font-size: 14px;">A damaged, empty or too large file opens no dialog: a short notice names the file, gives the reason and offers a Download button.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #14304F;">Excel Sheets with Charts</h2>
-    <p class="mb-4" style="font-size: 16px;">Workbooks keep their formats, merged cells, charts and sheet tabs. Formulas show the value stored in the file.</p>
-    <div class="text-center mb-4">
-        <img src="screenshots/02-xlsx-sheet-with-charts.png" alt="An xlsx workbook previewed in a large dialog: a formatted table and a doughnut chart, with sheet tabs at the bottom" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #14304F;">Word Documents as a Continuous Scroll</h2>
-    <p class="mb-4" style="font-size: 16px;">Long documents scroll smoothly page after page; the toolbar shows the page number and the zoom.</p>
-    <div class="text-center mb-4">
-        <img src="screenshots/04-docx-continuous-scroll.png" alt="A docx report previewed as continuous pages with a table of headline figures" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #14304F;">Search Inside the Document</h2>
-    <p class="mb-4" style="font-size: 16px;">Find a word in the whole document, not only on the visible page. The counter shows the active match and the total.</p>
-    <div class="text-center mb-4">
-        <img src="screenshots/15-docx-search.png" alt="The search bar of the preview with the query minimum wage and the counter 1 of 12, the match highlighted in the document" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #14304F;">PowerPoint Slides</h2>
-    <div class="text-center mb-4">
-        <img src="screenshots/05-pptx-slide-with-chart.png" alt="A pptx slide with a line chart and a bar chart, previous and next buttons and the slide counter" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #14304F;">LibreOffice Spreadsheets and Documents</h2>
-    <p class="mb-4" style="font-size: 16px;">OpenDocument files open like their Microsoft Office equivalents: sheets with formats and tabs, documents as continuous pages, presentations slide by slide.</p>
-    <div class="text-center mb-4">
-        <img src="screenshots/20-ods-spreadsheet.png" alt="An ods spreadsheet saved by LibreOffice previewed in a large dialog: a sales table with totals and the sheet tabs at the bottom" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #14304F;">OpenDocument Text</h2>
-    <div class="text-center mb-4">
-        <img src="screenshots/21-odt-document.png" alt="An odt document with headings, a list and a table, previewed as continuous pages" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #14304F;">More Screens</h2>
-    <ul class="nav nav-tabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link active" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_office_shots_flow" role="tab" aria-controls="dwo_ap_office_shots_flow" aria-selected="true">Shapes and arrows</a>
+    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #141414;">Good to know</h2>
+    <ul class="nav mb-2" role="tablist">
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark active" data-toggle="tab" data-bs-toggle="tab" href="#apo_limits" role="tab" aria-controls="apo_limits" aria-selected="true" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Limitations</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_office_shots_legacy" role="tab" aria-controls="dwo_ap_office_shots_legacy" aria-selected="false">Old .xls</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#apo_install" role="tab" aria-controls="apo_install" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Install</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_office_shots_doc" role="tab" aria-controls="dwo_ap_office_shots_doc" aria-selected="false">Old .doc</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#apo_faq" role="tab" aria-controls="apo_faq" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">FAQ</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_office_shots_csv" role="tab" aria-controls="dwo_ap_office_shots_csv" aria-selected="false">CSV</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#apo_family" role="tab" aria-controls="apo_family" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">More engines</a>
         </li>
     </ul>
-    <div class="tab-content border border-top-0 rounded-bottom p-4 mb-5">
-        <div class="tab-pane fade show active" id="dwo_ap_office_shots_flow" role="tabpanel">
-            <div class="text-center mb-3">
-                <img src="screenshots/03-xlsx-hiring-flow-arrows.png" alt="An xlsx sheet with a flow diagram made of shapes and connector arrows" class="img-fluid rounded shadow"/>
-            </div>
-            <p class="text-muted mb-3" style="font-size: 14px;">Shapes and connector arrows drawn on a sheet.</p>
+    <div class="tab-content border p-4 mb-5" style="border-radius: 24px;">
+        <div class="tab-pane fade show active" id="apo_limits" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;"><strong>Old formats (.doc, .xls, .ppt).</strong> Support is limited and a warning is shown. Some files show incorrectly or cannot be opened (for example .doc files with hyperlinks, merged table cells, footnotes or most pictures, and encrypted files); the user then gets a short message and a Download button.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>OpenDocument (.odt, .ods, .odp).</strong> Read directly, without conversion. Features that have no exact equivalent are drawn with the closest one, so small differences from LibreOffice can remain. Encrypted files cannot be shown.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Formulas are not recalculated.</strong> The value stored in the file is shown.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Display can differ slightly</strong> from Microsoft Office or LibreOffice (fonts, some drawing types). Text is drawn on a canvas, so it is selected with the viewer, not like normal page text.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>CSV/TSV:</strong> UTF-8 only, default column width, up to 200,000 rows. Not supported: xlsb, rtf, odg, flat OpenDocument XML and password-protected files. The labels of the viewer toolbar are in English.</p>
         </div>
-        <div class="tab-pane fade" id="dwo_ap_office_shots_legacy" role="tabpanel">
-            <div class="text-center mb-3">
-                <img src="screenshots/17-legacy-xls-warning.png" alt="An old xls file previewed under a yellow warning about limited support" class="img-fluid rounded shadow"/>
-            </div>
-            <p class="text-muted mb-3" style="font-size: 14px;">Old formats open under a warning that support is limited.</p>
+        <div class="tab-pane fade" id="apo_install" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;">Odoo Community or Enterprise, on premise or on Odoo.sh. Odoo Online is not supported (it cannot install third-party modules). A recent desktop browser with WebAssembly.</p>
+            <p class="mb-2" style="font-size: 14px;">The module depends on Secure Attachment Preview (<code>dwo_attpreview_core</code>, free), installed automatically. No Python library to add, no system package, no internet access needed.</p>
+            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>dwo_attpreview_office</code> folder into an add-ons path of your Odoo server. 2. Restart Odoo, update the apps list and install <strong>Secure Office Preview</strong>. 3. Click a .docx, .xlsx or .pptx attachment in the chatter. Nothing to configure; the size limits per file type (Excel 50 MB, Word 30 MB, PowerPoint 30 MB, CSV 20 MB by default) are in Settings, Attachment Preview.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Supported types.</strong> Full support: docx, xlsx, pptx, odt, ods, odp, csv, tsv. Variants shown as their base format, macros never run: xlsm, xltx, xltm, docm, dotx, dotm, pptm, ppsx, ppsm, potx, potm, ott, ots, otp. Limited support, with a warning: doc, xls, ppt.</p>
         </div>
-        <div class="tab-pane fade" id="dwo_ap_office_shots_doc" role="tabpanel">
-            <div class="text-center mb-3">
-                <img src="screenshots/18-legacy-doc-warning.png" alt="An old doc file previewed under the same warning" class="img-fluid rounded shadow"/>
-            </div>
-            <p class="text-muted mb-3" style="font-size: 14px;">A Word 97-2003 document with lists.</p>
+        <div class="tab-pane fade" id="apo_faq" role="tabpanel">
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Is my document sent to Microsoft, Google or any other service?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. The file goes from your Odoo server to the browser of the user who opened it, and is drawn there by a library shipped inside the module. No online viewer, CDN or font service is called.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Can someone see a file they are not allowed to open?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. The preview follows the Odoo access rights of the attachment or the record, and the access is checked again when the file is sent to the viewer.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">How is the viewer isolated?</h4>
+            <p class="mb-2" style="font-size: 14px;">The document is drawn in a sandboxed frame (scripts only, no same-origin access) with a Content Security Policy of default-src 'none': it cannot read your Odoo session or page, and it can load files only from your own server.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Do macros run?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. Macro-enabled files are shown as plain documents; the macro part is not read and no code of the document is executed.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Why do old .doc, .xls and .ppt files show a warning?</h4>
+            <p class="mb-2" style="font-size: 14px;">Their binary format is only partly supported. Many files open well, but some show differences or cannot be opened. The warning says so, and a Download button is always there.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Does it change or convert my files?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. The original file is never modified and no converted copy is stored.</p>
         </div>
-        <div class="tab-pane fade" id="dwo_ap_office_shots_csv" role="tabpanel">
-            <div class="text-center mb-3">
-                <img src="screenshots/19-csv-as-sheet.png" alt="A csv file shown as a sheet of text cells" class="img-fluid rounded shadow"/>
-            </div>
-            <p class="text-muted mb-3" style="font-size: 14px;">CSV and TSV files are shown as a sheet; every cell stays text.</p>
-        </div>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #14304F;">Details</h2>
-    <ul class="nav nav-tabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link active" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_office_formats" role="tab" aria-controls="dwo_ap_office_formats" aria-selected="true">File types</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_office_security" role="tab" aria-controls="dwo_ap_office_security" aria-selected="false">Security</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_office_limits" role="tab" aria-controls="dwo_ap_office_limits" aria-selected="false">Limitations</a>
-        </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_office_install" role="tab" aria-controls="dwo_ap_office_install" aria-selected="false">Requirements</a>
-        </li>
-    </ul>
-    <div class="tab-content border border-top-0 rounded-bottom p-4 mb-5">
-        <div class="tab-pane fade show active" id="dwo_ap_office_formats" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1F5A96;">Supported file types</h4>
-            <p class="mb-2" style="font-size: 14px;"><strong>Full support:</strong> <code>docx</code>, <code>xlsx</code>, <code>pptx</code>, <code>odt</code>, <code>ods</code>, <code>odp</code>, <code>csv</code>, <code>tsv</code>.</p>
-            <p class="mb-2" style="font-size: 14px;"><strong>Variants (shown as their base format, macros never run):</strong> <code>xlsm</code>, <code>xltx</code>, <code>xltm</code>, <code>docm</code>, <code>dotx</code>, <code>dotm</code>, <code>pptm</code>, <code>ppsx</code>, <code>ppsm</code>, <code>potx</code>, <code>potm</code>, and the OpenDocument templates <code>ott</code>, <code>ots</code>, <code>otp</code>. A slideshow file opens as normal slides.</p>
-            <p class="mb-2" style="font-size: 14px;"><strong>Limited support, with a warning:</strong> <code>doc</code>, <code>xls</code>, <code>ppt</code>.</p>
-            <p class="text-muted mb-0" style="font-size: 14px;">Not supported: <code>xlsb</code>, <code>rtf</code>, <code>odg</code>, flat OpenDocument XML (<code>fodt</code>, <code>fods</code>, <code>fodp</code>) and password-protected files. They get the short notice with a Download button.</p>
-        </div>
-        <div class="tab-pane fade" id="dwo_ap_office_security" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1F5A96;">What happens to a file</h4>
-            <p class="mb-2" style="font-size: 14px;">1. The user clicks a file. Odoo checks that this user can read the attachment or the record, applies the size limit and checks the file structure.</p>
-            <p class="mb-2" style="font-size: 14px;">2. The browser of that user receives the original file from your Odoo server only, through a route that checks the access again.</p>
-            <p class="mb-2" style="font-size: 14px;">3. The bundled viewer draws it inside a sandboxed frame. Its Content Security Policy blocks every address except your own server, so the document cannot call out to the internet, and the frame cannot read the Odoo session.</p>
-            <p class="mb-2 p-3 border rounded" style="font-size: 14px; border-left: 4px solid #ffc107;">Rendered results kept by the preview cache are readable only by administrators and are cleaned automatically. A file stored in a binary field outside attachments is checked in memory and no copy is created.</p>
-        </div>
-        <div class="tab-pane fade" id="dwo_ap_office_limits" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1F5A96;">Good to know</h4>
-            <p class="mb-2" style="font-size: 14px;"><strong>Old formats (.doc, .xls, .ppt):</strong> support is limited. Some files show incorrectly or cannot be opened (for example .doc files with hyperlinks, merged table cells, footnotes or most pictures, and encrypted files); the user then gets a short message and a Download button. In our tests with public sample files, about 70% of .xls and .ppt files and about 40% of .doc files opened.</p>
-            <p class="mb-2" style="font-size: 14px;"><strong>OpenDocument (.odt, .ods, .odp):</strong> read directly, without conversion. Features that have no exact equivalent are drawn with the closest one, so small differences from LibreOffice can remain. Encrypted files cannot be shown; the user then gets a short message and a Download button.</p>
-            <p class="mb-2" style="font-size: 14px;"><strong>Formulas</strong> are not recalculated: the value stored in the file is shown.</p>
-            <p class="mb-2" style="font-size: 14px;"><strong>Display</strong> can differ slightly from Microsoft Office or LibreOffice (fonts, some drawing types). Text is drawn on a canvas, so it is selected with the viewer, not like normal page text.</p>
-            <p class="mb-2" style="font-size: 14px;"><strong>CSV/TSV:</strong> UTF-8 only, default column width, up to 200,000 rows.</p>
-            <p class="text-muted mb-0" style="font-size: 14px;">The labels of the viewer toolbar and search bar are in English.</p>
-        </div>
-        <div class="tab-pane fade" id="dwo_ap_office_install" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1F5A96;">Requirements</h4>
-            <p class="mb-2" style="font-size: 14px;">Odoo Community or Enterprise, on premise or on Odoo.sh. <strong>Odoo Online is not supported</strong> (it cannot install third-party modules).</p>
-            <p class="mb-2" style="font-size: 14px;">Depends on <strong>Secure Attachment Preview</strong> (<code>dwo_attpreview_core</code>, free), installed automatically. No Python library to add, no system package, no internet access needed.</p>
-            <p class="mb-2" style="font-size: 14px;">A recent desktop browser (Chrome, Edge, Firefox, Safari) with WebAssembly. After installation the engine is ready: there is nothing to configure. The size limits (one per file type) are in <strong>Settings &rarr; Attachment Preview</strong>.</p>
+        <div class="tab-pane fade" id="apo_family" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;">Secure Attachment Preview works with separate preview engines. Each one adds the file types of its own family: <strong>Secure Text &amp; Code Preview</strong>, <strong>Secure Email Preview</strong>, <strong>Secure Archive Preview</strong>, <strong>Secure 3D Preview</strong>, <strong>Secure CAD Preview</strong>, <strong>Secure DWG Preview</strong> and <strong>Secure BIM Preview</strong>. They all follow the same access rules and keep your files on your Odoo server.</p>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #14304F;">More Modules of the Preview Family</h2>
-    <p class="mb-4" style="font-size: 16px;">Secure Attachment Preview works with separate preview engines. Each one adds the file types of its own family; they all follow the same access rules and keep your files on your Odoo server.</p>
-    <div class="row">
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_core.png" alt="Secure Attachment Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Secure Attachment Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">PDF, images, video and audio in a large dialog. Free; add engines for more file types.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/18.0/dwo_attpreview_core">View module</a>
+    <div class="mt-5 mb-5" style="background-color: #F3F3F3; border-radius: 24px; padding: 40px 24px 24px 24px;">
+        <h2 class="font-weight-bold text-center mt-0 mb-3" style="font-size: 32px; color: #141414;">See it in action.</h2>
+        <p class="text-center mx-auto mb-4" style="font-size: 17px; color: #5E5E5E;">Six more views of Secure Office Preview.</p>
+    <div id="apo_shots" class="carousel slide" data-interval="false" data-bs-interval="false" data-ride="false" data-bs-ride="false">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="border rounded bg-white p-1"><img src="screenshots/15-docx-search.webp" alt="A Word document with the search bar open and the matches highlighted" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">1 / 6</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Search inside the document</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Find a word in the whole document, not only on the visible page. The counter shows the active match and the total.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshots/03-xlsx-hiring-flow-arrows.webp" alt="An Excel sheet with a flow diagram of shapes and arrows" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">2 / 6</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Shapes and arrows</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Flow diagrams in a sheet keep their shapes, connectors and arrow heads.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshots/19-csv-as-sheet.webp" alt="A CSV file shown as a sheet" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">3 / 6</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">CSV as a sheet</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Every cell stays text: leading zeros kept, no date or formula guessing. The delimiter is detected.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshots/21-odt-document.webp" alt="An OpenDocument text file in the preview dialog" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">4 / 6</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">OpenDocument text</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">An .odt file shown as continuous pages, with search.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshots/17-legacy-xls-warning.webp" alt="An old xls file shown with a warning bar" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">5 / 6</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Old .xls, with a warning</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Office 97-2003 files open with limited support and a visible warning.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshots/18-legacy-doc-warning.webp" alt="An old doc file shown with a warning bar" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">6 / 6</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Old .doc, with a warning</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">The same warning for .doc and .ppt. A Download button is always there.</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_mail.png" alt="Secure Email Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Secure Email Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Read saved emails without leaving Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/18.0/dwo_attpreview_mail">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_archive.png" alt="Secure Archive Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Secure Archive Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Browse archives in Odoo without extracting them.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/18.0/dwo_attpreview_archive">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_text.png" alt="Secure Text &amp; Code Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Secure Text & Code Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Raw text, rendered preview and tree view for text files in Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/18.0/dwo_attpreview_text">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_3d.png" alt="Secure 3D Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Secure 3D Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open 3D models and CAD solids right inside Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/18.0/dwo_attpreview_3d">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_cad.png" alt="Secure CAD Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Secure CAD Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open DXF drawings right inside Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/18.0/dwo_attpreview_cad">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_dwg.png" alt="Secure DWG Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Secure DWG Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open AutoCAD DWG drawings right inside Odoo, free.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/18.0/dwo_attpreview_dwg">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_bim.png" alt="Secure BIM Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Secure BIM Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open IFC building models right inside Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/18.0/dwo_attpreview_bim">View module</a>
-                </div>
-            </div>
-        </div>
+        <a class="carousel-control-prev" href="#apo_shots" role="button" data-slide="prev" data-bs-target="#apo_shots" data-bs-slide="prev">
+            <img src="img/arrow_prev.png" alt="Previous" width="42" height="42"/>
+        </a>
+        <a class="carousel-control-next" href="#apo_shots" role="button" data-slide="next" data-bs-target="#apo_shots" data-bs-slide="next">
+            <img src="img/arrow_next.png" alt="Next" width="42" height="42"/>
+        </a>
     </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #14304F;">Frequently Asked Questions</h2>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Is my document sent to Microsoft, Google or any other service?</h4>
-        <p class="mb-0" style="font-size: 14px;">No. The file goes from your Odoo server to the browser of the user who opened it, and is drawn there by a library shipped inside the module. No online viewer, CDN or font service is called.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Can someone see a file they are not allowed to open?</h4>
-        <p class="mb-0" style="font-size: 14px;">No. The preview follows the Odoo access rights of the attachment or the record, and the access is checked again when the file is sent to the viewer.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Do macros run?</h4>
-        <p class="mb-0" style="font-size: 14px;">No. Macro-enabled files are shown as plain documents; the macro part is not read and no code of the document is executed.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Does it open LibreOffice files?</h4>
-        <p class="mb-0" style="font-size: 14px;">Yes. OpenDocument text (.odt), spreadsheets (.ods), presentations (.odp) and their templates open in the same dialog, read in the browser like the other files. Nothing is installed on the server.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Why do old .doc, .xls and .ppt files show a warning?</h4>
-        <p class="mb-0" style="font-size: 14px;">Their binary format is only partly supported. Many files open well, but some show differences or cannot be opened. The warning says so, and a Download button is always there.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Does it change or convert my files?</h4>
-        <p class="mb-0" style="font-size: 14px;">No. The original file is never modified and no converted copy is stored.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #14304F;">Can I preview files stored in custom binary fields?</h4>
-        <p class="mb-0" style="font-size: 14px;">Yes. File fields get a Preview button; an Office file in a binary field of any record opens in the same viewer, with the same access checks.</p>
-    </div></div>
+    </div>
 
     <div class="mt-5">
         <p class="text-muted mb-0" style="font-size: 13px;"><strong>Keywords:</strong> office preview, preview office, ms office preview, document preview, document viewer, docx preview, preview docx, word preview, preview word, xlsx preview, preview xlsx, excel preview, preview excel, excel viewer, pptx preview, powerpoint preview, doc preview, xls preview, ppt preview, odt preview, ods preview, odp preview, libreoffice preview, opendocument viewer, csv preview, csv viewer, office viewer, file preview, attachment preview</p>
     </div>
-    <div class="text-center rounded p-4 mt-5 mb-3" style="border: 2px solid #1F5A96;">
-        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #1F5A96;">Read Office files in Odoo. Keep them on your server.</p>
-        <p class="mb-2" style="font-size: 15px;">Word, Excel, PowerPoint and LibreOffice previews in a large, searchable dialog, with access rights and an isolated viewer. Works with Odoo Community and Enterprise.</p>
+    <div class="text-center mt-5 mb-3" style="background-color: #F3F3F3; border-radius: 24px; padding: 32px 24px;">
+        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #141414;">Open the file. Keep the file.</p>
+        <p class="mb-2" style="font-size: 15px;">Install it and click any Office attachment.</p>
         <p class="text-muted mb-0" style="font-size: 13px;">Developed by DuoTEK</p>
         <p class="text-muted mt-1 mb-0" style="font-size: 13px;">Questions or support: <a href="mailto:hello@duotek.io.vn">hello@duotek.io.vn</a></p>
     </div>
