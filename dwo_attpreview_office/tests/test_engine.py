@@ -570,9 +570,9 @@ class TestOfficeRoutes(_AssetRouteWithoutTestCookie, HttpCase):
         self.assertIn("javascript", mjs.headers["Content-Type"])
         # the legacy add-on: modules, wasm, shared chunk and the companion runtime next to them
         # and the OpenDocument add-on (#84): same companion runtime
-        for name in ("doc.mjs", "xls.mjs", "ppt.mjs", "internal-companion.mjs", "legacy-source-XBrZgYPQ.js",
+        for name in ("doc.mjs", "xls.mjs", "ppt.mjs", "internal-companion.mjs", "legacy-source-CCQISkol.js",
                      "legacy-doc-source-module.mjs", "legacy-xls-source-module.mjs", "legacy-ppt-source-module.mjs",
-                     "odt.mjs", "ods.mjs", "odp.mjs", "odf-source-DtIRUExK.js", "odt-source-module.mjs",
+                     "odt.mjs", "ods.mjs", "odp.mjs", "odf-source-DDW5lJYQ.js", "odt-source-module.mjs",
                      "ods-source-module.mjs", "odp-source-module.mjs"):
             res = self.url_open(base + "lib/c2lsdXJ1cw/" + name)
             self.assertEqual(res.status_code, 200, name)
