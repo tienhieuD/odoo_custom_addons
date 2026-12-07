@@ -1,4 +1,4 @@
-import { n as e, r as t, t as n } from "./odf-source-Cee46vyi.js";
+import { n as e, r as t, t as n } from "./odf-source-DDW5lJYQ.js";
 //#region src/wasm-odp/opendocument_odp_bg.wasm?url
 var r = new URL("opendocument_odp_bg.wasm", import.meta.url).href, i = new URL("odp-source-module.mjs", import.meta.url).href;
 //#endregion

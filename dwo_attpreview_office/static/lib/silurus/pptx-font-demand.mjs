@@ -2945,13 +2945,13 @@ function g(e) {
 }
 //#endregion
 //#region packages/core/src/fonts/symbol-encoding.ts
-function _(e, t) {
+function ne(e, t) {
 	let n = {}, r = e, i = 0;
 	for (let e of t.split(",")) e && (i += Number.parseInt(e, 36), n[r] = i), r++;
 	return Object.freeze(n);
 }
-var v, y, b = e((() => {
-	v = _(32, "w,1,6ov,-6ot,6ow,-6ou,1,6p1,-6oz,1,6pa,-6p8,1,6p2,-6p0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,6py,-62c,1,l,-j,1,h,-j,4,2,1k,-1j,1,1,1,2,1,-8,9,2,1,1,t,-p,-b,a,-i,-mz,6op,-6on,6rs,-6rq,,nm,1,l,-j,1,w,-y,4,2,d,-c,1,1,1,2,1,-8,9,2,1,1,h,-d,-b,a,-i,-mz,1,1,6nz,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,-b4,-5p6,5ls,fm,-f4,d6,-6fg,79t,3,-1,-5,-y4,-4,1,1,1,-6hv,1,682,fm,-6mm,6km,-r,-dc,-65n,6ll,1,-p,-f6,,,b3,-3k,-10,b,-4,an,-2,-40,10,1,2h,4,-3,-2,4,-3i,1,n,-p,,,,8,b,4r,-6qh,6m3,1,-2c,-4,1,1,1,s7,-ip,,,,-7s,,,,,,,,,,,,7t,-73,6t,,1,,,,,,,,,"), y = {
+var _, v, re = e((() => {
+	_ = ne(32, "w,1,6ov,-6ot,6ow,-6ou,1,6p1,-6oz,1,6pa,-6p8,1,6p2,-6p0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,6py,-62c,1,l,-j,1,h,-j,4,2,1k,-1j,1,1,1,2,1,-8,9,2,1,1,t,-p,-b,a,-i,-mz,6op,-6on,6rs,-6rq,,nm,1,l,-j,1,w,-y,4,2,d,-c,1,1,1,2,1,-8,9,2,1,1,h,-d,-b,a,-i,-mz,1,1,6nz,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,-b4,-5p6,5ls,fm,-f4,d6,-6fg,79t,3,-1,-5,-y4,-4,1,1,1,-6hv,1,682,fm,-6mm,6km,-r,-dc,-65n,6ll,1,-p,-f6,,,b3,-3k,-10,b,-4,an,-2,-40,10,1,2h,4,-3,-2,4,-3i,1,n,-p,,,,8,b,4r,-6qh,6m3,1,-2c,-4,1,1,1,s7,-ip,,,,-7s,,,,,,,,,,,,7t,-73,6t,,1,,,,,,,,,"), v = {
 		96: 8254,
 		189: 9168,
 		190: 9135,
@@ -2982,37 +2982,37 @@ var v, y, b = e((() => {
 		253: 9132,
 		254: 9133
 	};
-})), x = ",2r2h,-2jd3,-1,2j4i,7u,1,1,g,-2jcp,2jcs,1,-49,1,1,1,5v,1,d,1,1,-c,-2k0h,2jzv,2,2,1,1,-9,1,-2jdx,6,2jcx,-2jcy,2jcz,-8y,1,-2jaq,2,-1,2jju,-7,-2jiu,2jme,-2jmf,2jca,5q,-am,-2,-2j1l,-5o,2j1i,-2iu6,2j9e,-2jag,2jai,-2jag,1,-6v,5,2jh6,-2jgx,g,1,1,1,1,1,1,1,1,1,1,1,2jod,5,-2jm2,2jdf,-2jia,2jyr,1,-2jpb,1,2jpp,-2j78,-th,b4,2jpf,-2kj6,1oy,-1pd,2jtp,1,hs,1,,-12k,-2idn,1,1,1,1,1,1,1,1,1,2idf,-2ide,1,1,1,1,1,1,1,1,1,2jf3,-2,1,2,-5,-2,1,2,-2khy,-dz,263,1n,2iwe,2,2,1,-gc,-2jkl,2k10,1f,4,-2k00,2k06,4,4,-2,-2iv5,-1q2,1q0,1,2,-x3,6,2ja8,1,1,1,1,1,1,1,1,1,1,1,-2iej,1,1,1,1,1,1,1,2ilv,1,-m,-1,3,-1,-6,1,1,1,-2ka0,-5,1o2,2,-1,2,-j,2,-1,2,2j19,2,-1,2,1,1,2,-1,a,2,-1,2,1,1,2,-1,-2kyg,2,-1,2,1sr,-1sh,1se,-1,3,-1,2j6y,1,-jb,-2jfn,2jfo,2,", S = ",2r2i,1,1,1,-2jd5,-4,2jcu,-1,20,1,1,1,1,1,1,1,1,-76,7a,3,-v,1,1,1,-b,2,2,-v,1,5,1,1,1,-9f,1,9f,1,1,1,1,1,-9n,1,9n,1,-i,2r,4,-3,-2jms,14c,-14b,14c,1,2io8,-2j2n,2j09,3,-2,1,-2kvq,2kvw,1,1,-l,-2,1,2,-d,-2,1,2,-2jxt,-3u,1,1,1,1,1,1,1,1,1,46,hj,1,1,1,1,1,1,1,1,1,,-ae,2j2k,-2j14,1,1kx,-1eq,2jai,l,1,1,1,1,1,1,1,1,1,1,1,75,1,-2kdg,2klb,-2j9f,-qa,-4,2jzu,2,2,-2kmo,1eu,2j7x,1,-2jyn,-2m,1,2k1c,1,1,1,-2k1d,2k1e,1,1,1,-2iy7,-4,-126,2k0j,-2k0i,2k0j,1,1,1,-2iyc,-3,-125,2k0m,-2k0a,1,16b,1,-b,1,-4i,4j,-4f,-1,4h,1,2iu5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,3,1,-2jro,2jrq,2,2,2,-2jrt,2jre,4,-2jrs,2jry,7,-2ivc,1,-2aa,7,,,,,,", C = ",8kg,2,-1,2,3,1,2,-1,8,2,-1,2,3,2,3,2,-p,1,5,2,-1,2,-w,2b,1,1,1,1,1,1,1,-n,1,1,1,-j,3,-5,1,5,2,-1,2,8,-2,1,-2,-u,1,-1k4,-2v,-x,y,72,-4m,-b7,1xq,2j1k,1,1,1,1,1,1,1,1,1,1,1,-2j,2,-1,2,1,1,2,-1,2,1,-2k6f,a,-9,a,3,-a,b,-a,18,-1,2,1,2jyz,2,-1,,2,-2ita,1,1,1,-18,2,-1,2,2iy9,2,-1,2,1,2,-1,2,1,2,-1,2,1,2,-1,2,-v,2,-1,2,1,2,-1,2,1,2,-1,2,l,2,2,2,2,2,2,34,1,1,1,-35,2,2,2,2,2,2,-1,2,2l,2,-1,2,-2n,2,-1,2,1,2,-1,2,1,2,-1,2,-2izj,1,1,1,1,1,1,1,2j01,2,-1,2,1,1,2,-1,a,2,-1,2,1,1,2,-1,a,2,-1,2,1,1,2,-1,a,2,-1,2,1,2,-1,2,,,,,,,,,,,,,,,", w = ",2r1z,1,-6,4,-c0,-1c,dt,2p,1,7,1,-jf,2p,kn,-2,-4n,1,1,-2k0z,1,1,1,-d,-1,5,-1,b,1,1,2k0w,p,6l,-ll,1,1,1,2,h,-i,5,-a,7,li,-d2,-8p,31,1,-2s,-9,lr,-lh,lw,-av,-1,-3,-2o,-ac,1,gn,41,-40,-3,1,-2ijb,-w0,2jku,-2is6,2ith,-e3,ej,-2ity,2ira,1j,x,7,60,-gk,-2ij4,2itd,-29,-58,1,-2jd2,2jkv,-2z,6,-2jkq,jp,-1eq,2kgn,-5b,-2k2m,2k2n,3,,5j,1,f,1,-e,-fz,-4y,-2j10,2j0r,a,-2,-6,9,1,ju,-54,76,-fm,-55,58,-21,af,1,1,-2jec,2jbp,1,-2,3,1f,1,1,-1y,-5,25,1,-6r,7b,1,-2t,-44,78,1,-s,-1,-6,-en,-h,-4,1,e,7s,-81,9l,-9k,d,9d,-4,5,-3,-9t,1,9r,-1r,6i,1,1,-1a,-cr,ct,1,-4d,4i,-1,14,1,m,-l,1e,-5m,1,5m,-6w,-1,3z,-gg,1,1,1,-2j39,2j3b,-1,2,1,2,-1,-f,5,q2,4,-nm,-5,nq,-1,-2k20,ca,2jpj,-8u,-dx,gh,1,1,1,77,-iz,-p,-7,-a,-d,h0,2,-1,2,-39,-kt,2,-1,fw";
+})), ie = ",2r2h,-2jd3,-1,2j4i,7u,1,1,g,-2jcp,2jcs,1,-49,1,1,1,5v,1,d,1,1,-c,-2k0h,2jzv,2,2,1,1,-9,1,-2jdx,6,2jcx,-2jcy,2jcz,-8y,1,-2jaq,2,-1,2jju,-7,-2jiu,2jme,-2jmf,2jca,5q,-am,-2,-2j1l,-5o,2j1i,-2iu6,2j9e,-2jag,2jai,-2jag,1,-6v,5,2jh6,-2jgx,g,1,1,1,1,1,1,1,1,1,1,1,2jod,5,-2jm2,2jdf,-2jia,2jyr,1,-2jpb,1,2jpp,-2j78,-th,b4,2jpf,-2kj6,1oy,-1pd,2jtp,1,hs,1,,-12k,-2idn,1,1,1,1,1,1,1,1,1,2idf,-2ide,1,1,1,1,1,1,1,1,1,2jf3,-2,1,2,-5,-2,1,2,-2khy,-dz,263,1n,2iwe,2,2,1,-gc,-2jkl,2k10,1f,4,-2k00,2k06,4,4,-2,-2iv5,-1q2,1q0,1,2,-x3,6,2ja8,1,1,1,1,1,1,1,1,1,1,1,-2iej,1,1,1,1,1,1,1,2ilv,1,-m,-1,3,-1,-6,1,1,1,-2ka0,-5,1o2,2,-1,2,-j,2,-1,2,2j19,2,-1,2,1,1,2,-1,a,2,-1,2,1,1,2,-1,-2kyg,2,-1,2,1sr,-1sh,1se,-1,3,-1,2j6y,1,-jb,-2jfn,2jfo,2,", ae = ",2r2i,1,1,1,-2jd5,-4,2jcu,-1,20,1,1,1,1,1,1,1,1,-76,7a,3,-v,1,1,1,-b,2,2,-v,1,5,1,1,1,-9f,1,9f,1,1,1,1,1,-9n,1,9n,1,-i,2r,4,-3,-2jms,14c,-14b,14c,1,2io8,-2j2n,2j09,3,-2,1,-2kvq,2kvw,1,1,-l,-2,1,2,-d,-2,1,2,-2jxt,-3u,1,1,1,1,1,1,1,1,1,46,hj,1,1,1,1,1,1,1,1,1,,-ae,2j2k,-2j14,1,1kx,-1eq,2jai,l,1,1,1,1,1,1,1,1,1,1,1,75,1,-2kdg,2klb,-2j9f,-qa,-4,2jzu,2,2,-2kmo,1eu,2j7x,1,-2jyn,-2m,1,2k1c,1,1,1,-2k1d,2k1e,1,1,1,-2iy7,-4,-126,2k0j,-2k0i,2k0j,1,1,1,-2iyc,-3,-125,2k0m,-2k0a,1,16b,1,-b,1,-4i,4j,-4f,-1,4h,1,2iu5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,3,1,-2jro,2jrq,2,2,2,-2jrt,2jre,4,-2jrs,2jry,7,-2ivc,1,-2aa,7,,,,,,", oe = ",8kg,2,-1,2,3,1,2,-1,8,2,-1,2,3,2,3,2,-p,1,5,2,-1,2,-w,2b,1,1,1,1,1,1,1,-n,1,1,1,-j,3,-5,1,5,2,-1,2,8,-2,1,-2,-u,1,-1k4,-2v,-x,y,72,-4m,-b7,1xq,2j1k,1,1,1,1,1,1,1,1,1,1,1,-2j,2,-1,2,1,1,2,-1,2,1,-2k6f,a,-9,a,3,-a,b,-a,18,-1,2,1,2jyz,2,-1,,2,-2ita,1,1,1,-18,2,-1,2,2iy9,2,-1,2,1,2,-1,2,1,2,-1,2,1,2,-1,2,-v,2,-1,2,1,2,-1,2,1,2,-1,2,l,2,2,2,2,2,2,34,1,1,1,-35,2,2,2,2,2,2,-1,2,2l,2,-1,2,-2n,2,-1,2,1,2,-1,2,1,2,-1,2,-2izj,1,1,1,1,1,1,1,2j01,2,-1,2,1,1,2,-1,a,2,-1,2,1,1,2,-1,a,2,-1,2,1,1,2,-1,a,2,-1,2,1,2,-1,2,,,,,,,,,,,,,,,", se = ",2r1z,1,-6,4,-c0,-1c,dt,2p,1,7,1,-jf,2p,kn,-2,-4n,1,1,-2k0z,1,1,1,-d,-1,5,-1,b,1,1,2k0w,p,6l,-ll,1,1,1,2,h,-i,5,-a,7,li,-d2,-8p,31,1,-2s,-9,lr,-lh,lw,-av,-1,-3,-2o,-ac,1,gn,41,-40,-3,1,-2ijb,-w0,2jku,-2is6,2ith,-e3,ej,-2ity,2ira,1j,x,7,60,-gk,-2ij4,2itd,-29,-58,1,-2jd2,2jkv,-2z,6,-2jkq,jp,-1eq,2kgn,-5b,-2k2m,2k2n,3,,5j,1,f,1,-e,-fz,-4y,-2j10,2j0r,a,-2,-6,9,1,ju,-54,76,-fm,-55,58,-21,af,1,1,-2jec,2jbp,1,-2,3,1f,1,1,-1y,-5,25,1,-6r,7b,1,-2t,-44,78,1,-s,-1,-6,-en,-h,-4,1,e,7s,-81,9l,-9k,d,9d,-4,5,-3,-9t,1,9r,-1r,6i,1,1,-1a,-cr,ct,1,-4d,4i,-1,14,1,m,-l,1e,-5m,1,5m,-6w,-1,3z,-gg,1,1,1,-2j39,2j3b,-1,2,1,2,-1,-f,5,q2,4,-nm,-5,nq,-1,-2k20,ca,2jpj,-8u,-dx,gh,1,1,1,77,-iz,-p,-7,-a,-d,h0,2,-1,2,-39,-kt,2,-1,fw";
 //#endregion
 //#region packages/core/src/fonts/symbol-font.ts
-b();
-var T = new Set([
+re();
+var ce = new Set([
 	"symbol",
 	"wingdings",
 	"wingdings 2",
 	"wingdings 3",
 	"webdings"
 ]);
-function E(e) {
+function y(e) {
 	let t = e?.trim().toLowerCase();
-	return t && T.has(t) ? t : void 0;
+	return t && ce.has(t) ? t : void 0;
 }
-var D = Object.freeze(Object.fromEntries(Object.entries({
-	...v,
-	...y
+var b = Object.freeze(Object.fromEntries(Object.entries({
+	..._,
+	...v
 }).map(([e, t]) => [Number(e), String.fromCodePoint(t)])));
-function O(e) {
+function x(e) {
 	let t = {}, n = 32, r = 0;
 	for (let i of e.split(",")) i && (r += Number.parseInt(i, 36), t[n] = String.fromCodePoint(r)), n++;
 	return t;
 }
-var ne = Object.freeze(O(x)), re = new Map([
-	["symbol", D],
-	["wingdings", ne],
-	["wingdings 2", O(S)],
-	["wingdings 3", O(C)],
-	["webdings", O(w)]
-]), ie = new Map([["symbol", Object.fromEntries([
+var le = Object.freeze(x(ie)), ue = new Map([
+	["symbol", b],
+	["wingdings", le],
+	["wingdings 2", x(ae)],
+	["wingdings 3", x(oe)],
+	["webdings", x(se)]
+]), de = new Map([["symbol", Object.fromEntries([
 	163,
 	167,
 	168,
@@ -3030,7 +3030,7 @@ var ne = Object.freeze(O(x)), re = new Map([
 	183,
 	184,
 	185
-].map((e) => [e, D[e]]))], ["wingdings", {
+].map((e) => [e, b[e]]))], ["wingdings", {
 	33: "✏",
 	34: "✂",
 	36: "👓",
@@ -3055,45 +3055,45 @@ var ne = Object.freeze(O(x)), re = new Map([
 	252: "✓",
 	253: "☒",
 	254: "☑"
-}]]), ae = /(?![#*0-9])\p{Emoji}/u, oe = "︎";
-function se(e, t) {
+}]]), fe = /(?![#*0-9])\p{Emoji}/u, pe = "︎";
+function me(e, t) {
 	let n = e.codePointAt(0) ?? 0, r = n >= 61472 && n <= 61695;
 	if (!r && (n < 32 || n > 255)) return e;
 	let i = r ? n - 61440 : n, a = r ? e : e + String.fromCharCode(61440 + i);
-	for (let e of [re.get(t)?.[i], ie.get(t)?.[i]]) e !== void 0 && (a += ae.test(e) ? e + oe : e);
+	for (let e of [ue.get(t)?.[i], de.get(t)?.[i]]) e !== void 0 && (a += fe.test(e) ? e + pe : e);
 	return a;
 }
 //#endregion
 //#region packages/core/src/fonts/scalar-demand.ts
 n();
-var ce = /* @__PURE__ */ new Set(), k;
-function A(e) {
-	if (!k) {
-		k = /* @__PURE__ */ new Map();
-		for (let e = 0; e < t.length; e += 2) k.set(t[e], t[e + 1]);
+var he = /* @__PURE__ */ new Set(), S;
+function ge(e) {
+	if (!S) {
+		S = /* @__PURE__ */ new Map();
+		for (let e = 0; e < t.length; e += 2) S.set(t[e], t[e + 1]);
 	}
-	return k.get(e);
+	return S.get(e);
 }
-function j(e) {
+function C(e) {
 	return e >= 1536 && e <= 1791 || e >= 1872 && e <= 1919 || e >= 2160 && e <= 2303 || e >= 64336 && e <= 65023 || e >= 65136 && e <= 65279 || e >= 69312 && e <= 69375;
 }
-var M = [
+var _e = [
 	61953,
 	61969,
 	62190
-], N;
-function P() {
-	if (!N) {
+], w;
+function ve() {
+	if (!w) {
 		let e = [];
 		for (let [t, n] of [[64336, 65023], [65136, 65279]]) for (let r = t; r <= n; r++) {
 			let t = String.fromCodePoint(r), n = t.normalize("NFKD");
 			n !== t && e.push([r, [...n].map((e) => e.codePointAt(0))]);
 		}
-		N = e;
+		w = e;
 	}
-	return N;
+	return w;
 }
-var F = /\p{M}/u, I = class {
+var ye = /\p{M}/u, be = class {
 	points = /* @__PURE__ */ new Set();
 	committed;
 	budget;
@@ -3105,7 +3105,7 @@ var F = /\p{M}/u, I = class {
 	dottedCircle = !1;
 	arabic = !1;
 	constructor(e) {
-		this.budget = e.budget, this.committed = e.committed ?? ce, this.declined = this.bytes > this.budget, this.declined || this.add("Mii ");
+		this.budget = e.budget, this.committed = e.committed ?? he, this.declined = this.bytes > this.budget, this.declined || this.add("Mii ");
 	}
 	get isAll() {
 		return this.declined;
@@ -3115,7 +3115,7 @@ var F = /\p{M}/u, I = class {
 	}
 	collect(e, t) {
 		if (this.declined) return !1;
-		if (!this.dottedCircle && F.test(e) && !this.demandDottedCircle()) return this.decline();
+		if (!this.dottedCircle && ye.test(e) && !this.demandDottedCircle()) return this.decline();
 		let n = !0;
 		for (let r of e) {
 			let e = r.codePointAt(0);
@@ -3171,7 +3171,7 @@ var F = /\p{M}/u, I = class {
 		if (this.declined) return !1;
 		let r = /* @__PURE__ */ new Set();
 		for (let e of t) {
-			let t = E(e);
+			let t = y(e);
 			t && r.add(t);
 		}
 		if (!r.size) return this.collect(e, n);
@@ -3182,7 +3182,7 @@ var F = /\p{M}/u, I = class {
 				i += t;
 				continue;
 			}
-			for (let e of r) for (let n of se(t, e)) if (!this.admit(n.codePointAt(0))) return this.decline();
+			for (let e of r) for (let n of me(t, e)) if (!this.admit(n.codePointAt(0))) return this.decline();
 		}
 		return this.add(i);
 	}
@@ -3192,8 +3192,8 @@ var F = /\p{M}/u, I = class {
 	admitScalar(e) {
 		if (this.committed.has(e) || this.points.has(e)) return !0;
 		if (!this.admitOne(e)) return !1;
-		j(e) && (this.arabic = !0);
-		let t = A(e);
+		C(e) && (this.arabic = !0);
+		let t = ge(e);
 		if (t === void 0 || this.committed.has(t) || this.points.has(t)) return !0;
 		if (!this.admitScalar(t)) return !1;
 		if (g(t)) return !0;
@@ -3210,14 +3210,14 @@ var F = /\p{M}/u, I = class {
 	}
 	closeArabicForms() {
 		if (!this.arabic) return !0;
-		for (let e of M) if (!this.admitScalar(e)) return !1;
+		for (let e of _e) if (!this.admitScalar(e)) return !1;
 		let e = /* @__PURE__ */ new Set();
-		for (let t of [this.points, this.committed]) for (let n of t) if (j(n)) {
+		for (let t of [this.points, this.committed]) for (let n of t) if (C(n)) {
 			e.add(n);
 			for (let t of String.fromCodePoint(n).normalize("NFKD")) e.add(t.codePointAt(0));
 		}
 		let t = (t) => e.has(t) || this.points.has(t) || this.committed.has(t);
-		for (let [e, n] of P()) if (!this.points.has(e) && !this.committed.has(e) && n.every(t) && !this.admitScalar(e)) return !1;
+		for (let [e, n] of ve()) if (!this.points.has(e) && !this.committed.has(e) && n.every(t) && !this.admitScalar(e)) return !1;
 		return !0;
 	}
 	result() {
@@ -3225,8 +3225,574 @@ var F = /\p{M}/u, I = class {
 	}
 };
 //#endregion
+//#region packages/core/src/regional-format.ts
+function T(e) {
+	if (!(typeof e != "string" || e === "")) try {
+		return Intl.getCanonicalLocales(e)[0];
+	} catch {
+		return;
+	}
+}
+function E(e) {
+	if (e !== void 0 && e !== "auto") {
+		let t = T(e);
+		if (!t) throw TypeError("regionalFormat must be \"auto\" or a BCP 47 language tag");
+		return t;
+	}
+	if (typeof navigator < "u") {
+		for (let e of navigator.languages ?? []) {
+			let t = T(e);
+			if (t) return t;
+		}
+		let e = T(navigator.language);
+		if (e) return e;
+	}
+	return Intl.DateTimeFormat().resolvedOptions().locale;
+}
+var D = e((() => {}));
+//#endregion
+//#region packages/core/src/number-symbols.ts
+function xe(e) {
+	let t = N.get(e);
+	if (t) return t;
+	let n = M;
+	try {
+		let t = new Intl.NumberFormat([e, "en-US"], {
+			numberingSystem: "latn",
+			useGrouping: !0
+		}).formatToParts(1234567.5), r = t.find((e) => e.type === "decimal")?.value, i = t.find((e) => e.type === "group")?.value;
+		r && i && r !== i && (n = r === "." && i === "," ? M : Object.freeze({
+			decimal: r,
+			group: i
+		}));
+	} catch {}
+	return N.size === 64 && N.clear(), N.set(e, n), n;
+}
+function O(e, t = "__sectionLocales") {
+	let n = e?.[t];
+	return Array.isArray(n) ? n : void 0;
+}
+function k(e, t) {
+	if (!e) return t;
+	if (!e.startsWith("-")) return e;
+	if (!P || P.key !== t) {
+		let e = "en";
+		try {
+			e = new Intl.Locale(t).language ?? e;
+		} catch {}
+		P = {
+			key: t,
+			language: e
+		};
+	}
+	return P.language + e;
+}
+function A(e, t = E()) {
+	return xe(k(e, t));
+}
+function j(e) {
+	return e === M ? [] : [e.decimal + e.group];
+}
+var M, N, P, F = e((() => {
+	D(), M = Object.freeze({
+		decimal: ".",
+		group: ","
+	}), N = /* @__PURE__ */ new Map();
+})), I, Se = e((() => {
+	I = {
+		1: "ar",
+		2: "bg",
+		3: "ca",
+		4: "zh-Hans",
+		5: "cs",
+		6: "da",
+		7: "de",
+		8: "el",
+		9: "en",
+		10: "es",
+		11: "fi",
+		12: "fr",
+		13: "he",
+		14: "hu",
+		15: "is",
+		16: "it",
+		17: "ja",
+		18: "ko",
+		19: "nl",
+		20: "no",
+		21: "pl",
+		22: "pt",
+		23: "rm",
+		24: "ro",
+		25: "ru",
+		26: "hr",
+		27: "sk",
+		28: "sq",
+		29: "sv",
+		30: "th",
+		31: "tr",
+		32: "ur",
+		33: "id",
+		34: "uk",
+		35: "be",
+		36: "sl",
+		37: "et",
+		38: "lv",
+		39: "lt",
+		40: "tg",
+		41: "fa",
+		42: "vi",
+		43: "hy",
+		44: "az",
+		45: "eu",
+		46: "hsb",
+		47: "mk",
+		48: "st",
+		49: "ts",
+		50: "tn",
+		51: "ve",
+		52: "xh",
+		53: "zu",
+		54: "af",
+		55: "ka",
+		56: "fo",
+		57: "hi",
+		58: "mt",
+		59: "se",
+		60: "ga",
+		61: "yi",
+		62: "ms",
+		63: "kk",
+		64: "ky",
+		65: "sw",
+		66: "tk",
+		67: "uz",
+		68: "tt",
+		69: "bn",
+		70: "pa",
+		71: "gu",
+		72: "or",
+		73: "ta",
+		74: "te",
+		75: "kn",
+		76: "ml",
+		77: "as",
+		78: "mr",
+		79: "sa",
+		80: "mn",
+		81: "bo",
+		82: "cy",
+		83: "km",
+		84: "lo",
+		85: "my",
+		86: "gl",
+		87: "kok",
+		88: "mni",
+		89: "sd",
+		90: "syr",
+		91: "si",
+		92: "chr",
+		93: "iu",
+		94: "am",
+		95: "tzm",
+		96: "ks",
+		97: "ne",
+		98: "fy",
+		99: "ps",
+		100: "fil",
+		101: "dv",
+		102: "bin",
+		103: "ff",
+		104: "ha",
+		105: "ibb",
+		106: "yo",
+		107: "quz",
+		108: "nso",
+		109: "ba",
+		110: "lb",
+		111: "kl",
+		112: "ig",
+		113: "kr",
+		114: "om",
+		115: "ti",
+		116: "gn",
+		117: "haw",
+		118: "la",
+		119: "so",
+		120: "ii",
+		121: "pap",
+		122: "arn",
+		124: "moh",
+		126: "br",
+		128: "ug",
+		129: "mi",
+		130: "oc",
+		131: "co",
+		132: "gsw",
+		133: "sah",
+		134: "qut",
+		135: "rw",
+		136: "wo",
+		140: "prs",
+		145: "gd",
+		146: "ku",
+		147: "quc",
+		1025: "ar-SA",
+		1026: "bg-BG",
+		1027: "ca-ES",
+		1028: "zh-TW",
+		1029: "cs-CZ",
+		1030: "da-DK",
+		1031: "de-DE",
+		1032: "el-GR",
+		1033: "en-US",
+		1034: "es-ES",
+		1035: "fi-FI",
+		1036: "fr-FR",
+		1037: "he-IL",
+		1038: "hu-HU",
+		1039: "is-IS",
+		1040: "it-IT",
+		1041: "ja-JP",
+		1042: "ko-KR",
+		1043: "nl-NL",
+		1044: "nb-NO",
+		1045: "pl-PL",
+		1046: "pt-BR",
+		1047: "rm-CH",
+		1048: "ro-RO",
+		1049: "ru-RU",
+		1050: "hr-HR",
+		1051: "sk-SK",
+		1052: "sq-AL",
+		1053: "sv-SE",
+		1054: "th-TH",
+		1055: "tr-TR",
+		1056: "ur-PK",
+		1057: "id-ID",
+		1058: "uk-UA",
+		1059: "be-BY",
+		1060: "sl-SI",
+		1061: "et-EE",
+		1062: "lv-LV",
+		1063: "lt-LT",
+		1064: "tg-Cyrl-TJ",
+		1065: "fa-IR",
+		1066: "vi-VN",
+		1067: "hy-AM",
+		1068: "az-Latn-AZ",
+		1069: "eu-ES",
+		1070: "hsb-DE",
+		1071: "mk-MK",
+		1072: "st-ZA",
+		1073: "ts-ZA",
+		1074: "tn-ZA",
+		1075: "ve-ZA",
+		1076: "xh-ZA",
+		1077: "zu-ZA",
+		1078: "af-ZA",
+		1079: "ka-GE",
+		1080: "fo-FO",
+		1081: "hi-IN",
+		1082: "mt-MT",
+		1083: "se-NO",
+		1085: "yi-001",
+		1086: "ms-MY",
+		1087: "kk-KZ",
+		1088: "ky-KG",
+		1089: "sw-KE",
+		1090: "tk-TM",
+		1091: "uz-Latn-UZ",
+		1092: "tt-RU",
+		1093: "bn-IN",
+		1094: "pa-IN",
+		1095: "gu-IN",
+		1096: "or-IN",
+		1097: "ta-IN",
+		1098: "te-IN",
+		1099: "kn-IN",
+		1100: "ml-IN",
+		1101: "as-IN",
+		1102: "mr-IN",
+		1103: "sa-IN",
+		1104: "mn-MN",
+		1105: "bo-CN",
+		1106: "cy-GB",
+		1107: "km-KH",
+		1108: "lo-LA",
+		1109: "my-MM",
+		1110: "gl-ES",
+		1111: "kok-IN",
+		1112: "mni-IN",
+		1113: "sd-Deva-IN",
+		1114: "syr-SY",
+		1115: "si-LK",
+		1116: "chr-Cher-US",
+		1117: "iu-Cans-CA",
+		1118: "am-ET",
+		1119: "tzm-Arab-MA",
+		1120: "ks-Arab",
+		1121: "ne-NP",
+		1122: "fy-NL",
+		1123: "ps-AF",
+		1124: "fil-PH",
+		1125: "dv-MV",
+		1126: "bin-NG",
+		1127: "ff-NG",
+		1128: "ha-Latn-NG",
+		1129: "ibb-NG",
+		1130: "yo-NG",
+		1131: "quz-BO",
+		1132: "nso-ZA",
+		1133: "ba-RU",
+		1134: "lb-LU",
+		1135: "kl-GL",
+		1136: "ig-NG",
+		1137: "kr-Latn-NG",
+		1138: "om-ET",
+		1139: "ti-ET",
+		1140: "gn-PY",
+		1141: "haw-US",
+		1142: "la-VA",
+		1143: "so-SO",
+		1144: "ii-CN",
+		1145: "pap-029",
+		1146: "arn-CL",
+		1148: "moh-CA",
+		1150: "br-FR",
+		1152: "ug-CN",
+		1153: "mi-NZ",
+		1154: "oc-FR",
+		1155: "co-FR",
+		1156: "gsw-FR",
+		1157: "sah-RU",
+		1158: "qut-GT",
+		1159: "rw-RW",
+		1160: "wo-SN",
+		1164: "prs-AF",
+		1165: "plt-MG",
+		1166: "yue-HK",
+		1167: "tdd-Tale-CN",
+		1168: "khb-Talu-CN",
+		1169: "gd-GB",
+		1170: "ku-Arab-IQ",
+		1171: "quc-CO",
+		1281: "qps-ploc",
+		1534: "qps-ploca",
+		2049: "ar-IQ",
+		2051: "ca-ES-valencia",
+		2052: "zh-CN",
+		2055: "de-CH",
+		2057: "en-GB",
+		2058: "es-MX",
+		2060: "fr-BE",
+		2064: "it-CH",
+		2065: "ja-Ploc-JP",
+		2067: "nl-BE",
+		2068: "nn-NO",
+		2070: "pt-PT",
+		2072: "ro-MD",
+		2073: "ru-MD",
+		2074: "sr-Latn-CS",
+		2077: "sv-FI",
+		2080: "ur-IN",
+		2092: "az-Cyrl-AZ",
+		2094: "dsb-DE",
+		2098: "tn-BW",
+		2107: "se-SE",
+		2108: "ga-IE",
+		2110: "ms-BN",
+		2111: "kk-Latn-KZ",
+		2115: "uz-Cyrl-UZ",
+		2117: "bn-BD",
+		2118: "pa-Arab-PK",
+		2121: "ta-LK",
+		2128: "mn-Mong-CN",
+		2129: "bo-BT",
+		2137: "sd-Arab-PK",
+		2141: "iu-Latn-CA",
+		2143: "tzm-Latn-DZ",
+		2144: "ks-Deva-IN",
+		2145: "ne-IN",
+		2151: "ff-Latn-SN",
+		2155: "quz-EC",
+		2163: "ti-ER",
+		2559: "qps-plocm",
+		3073: "ar-EG",
+		3076: "zh-HK",
+		3079: "de-AT",
+		3081: "en-AU",
+		3082: "es-ES",
+		3084: "fr-CA",
+		3098: "sr-Cyrl-CS",
+		3131: "se-FI",
+		3152: "mn-Mong-MN",
+		3153: "dz-BT",
+		3167: "tmz-MA",
+		3179: "quz-PE",
+		4097: "ar-LY",
+		4100: "zh-SG",
+		4103: "de-LU",
+		4105: "en-CA",
+		4106: "es-GT",
+		4108: "fr-CH",
+		4122: "hr-BA",
+		4155: "smj-NO",
+		4191: "tzm-Tfng-MA",
+		5121: "ar-DZ",
+		5124: "zh-MO",
+		5127: "de-LI",
+		5129: "en-NZ",
+		5130: "es-CR",
+		5132: "fr-LU",
+		5146: "bs-Latn-BA",
+		5179: "smj-SE",
+		6145: "ar-MA",
+		6153: "en-IE",
+		6154: "es-PA",
+		6156: "fr-MC",
+		6170: "sr-Latn-BA",
+		6203: "sma-NO",
+		7169: "ar-TN",
+		7177: "en-ZA",
+		7178: "es-DO",
+		7180: "fr-029",
+		7194: "sr-Cyrl-BA",
+		7227: "sma-SE",
+		8193: "ar-OM",
+		8201: "en-JM",
+		8202: "es-VE",
+		8204: "fr-RE",
+		8218: "bs-Cyrl-BA",
+		8251: "sms-FI",
+		9217: "ar-YE",
+		9225: "en-029",
+		9226: "es-CO",
+		9228: "fr-CD",
+		9242: "sr-Latn-RS",
+		9275: "smn-FI",
+		10241: "ar-SY",
+		10249: "en-BZ",
+		10250: "es-PE",
+		10252: "fr-SN",
+		10266: "sr-Cyrl-RS",
+		11265: "ar-JO",
+		11273: "en-TT",
+		11274: "es-AR",
+		11276: "fr-CM",
+		11290: "sr-Latn-ME",
+		12289: "ar-LB",
+		12297: "en-ZW",
+		12298: "es-EC",
+		12300: "fr-CI",
+		12314: "sr-Cyrl-ME",
+		13313: "ar-KW",
+		13321: "en-PH",
+		13322: "es-CL",
+		13324: "fr-ML",
+		14337: "ar-AE",
+		14345: "en-ID",
+		14346: "es-UY",
+		14348: "fr-MA",
+		15361: "ar-BH",
+		15369: "en-HK",
+		15370: "es-PY",
+		15372: "fr-HT",
+		16385: "ar-QA",
+		16393: "en-IN",
+		16394: "es-BO",
+		17409: "ar-Ploc-SA",
+		17417: "en-MY",
+		17418: "es-SV",
+		18433: "ar-145",
+		18441: "en-SG",
+		18442: "es-HN",
+		19465: "en-AE",
+		19466: "es-NI",
+		20489: "en-BH",
+		20490: "es-PR",
+		21513: "en-EG",
+		21514: "es-US",
+		22537: "en-JO",
+		22538: "es-419",
+		23561: "en-KW",
+		23562: "es-CU",
+		24585: "en-TR",
+		25609: "en-YE",
+		25626: "bs-Cyrl",
+		26650: "bs-Latn",
+		27674: "sr-Cyrl",
+		28698: "sr-Latn",
+		28731: "smn",
+		29740: "az-Cyrl",
+		29755: "sms",
+		30724: "zh",
+		30740: "nn",
+		30746: "bs",
+		30764: "az-Latn",
+		30779: "sma",
+		30783: "kk-Cyrl",
+		30787: "uz-Cyrl",
+		30800: "mn-Cyrl",
+		30813: "iu-Cans",
+		30815: "tzm-Tfng",
+		31748: "zh-Hant",
+		31764: "nb",
+		31770: "sr",
+		31784: "tg-Cyrl",
+		31790: "dsb",
+		31803: "smj",
+		31807: "kk-Latn",
+		31811: "uz-Latn",
+		31814: "pa-Arab",
+		31824: "mn-Mong",
+		31833: "sd-Arab",
+		31836: "chr-Cher",
+		31837: "iu-Latn",
+		31839: "tzm-Latn",
+		31847: "ff-Latn",
+		31848: "ha-Latn",
+		31890: "ku-Arab",
+		58380: "fr-015"
+	};
+}));
+//#endregion
+//#region packages/core/src/text/sea-break.ts
+function Ce() {
+	if (L !== void 0) return L;
+	let e = null;
+	try {
+		typeof Intl < "u" && typeof Intl.Segmenter == "function" && (e = new Intl.Segmenter(void 0, { granularity: "grapheme" }));
+	} catch {
+		e = null;
+	}
+	return L = e, e;
+}
+function we(e) {
+	if (R.test(e) && !e.includes("\r\n")) {
+		let t = Array(Math.max(0, e.length - 1));
+		for (let n = 1; n < e.length; n += 1) t[n - 1] = n;
+		return t;
+	}
+	let t = Ce();
+	if (t) try {
+		let n = [];
+		for (let r of t.segment(e)) r.index > 0 && n.push(r.index);
+		return n;
+	} catch {}
+	let n = [];
+	for (let t = 0; t < e.length;) {
+		let r = e.codePointAt(t);
+		t += r > 65535 ? 2 : 1, t < e.length && n.push(t);
+	}
+	return n;
+}
+var L, R, Te = e((() => {
+	R = /^[\u0000-\u00ff\u3000-\u3029\u3030-\u303f\u3041-\u3096\u309b-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff01-\uff9d]*$/;
+}));
+//#endregion
 //#region packages/core/src/excel-number-format.ts
-function L(e) {
+function Ee(e) {
 	let t = [], n = "", r = 0;
 	for (; r < e.length;) {
 		let i = e[r];
@@ -3241,30 +3807,128 @@ function L(e) {
 	}
 	return t.push(n), t;
 }
-function R(e) {
-	let t = [];
-	if (/m{3}/i.test(e) && t.push(...V), /d{3}/i.test(e) && t.push(...H), /a{3}/i.test(e) && t.push(...U, ...W), /[ap]/i.test(e) && t.push("AM", "PM", "A", "P"), /\[QQ?\]/.test(e) && t.push("Q", ...q, " quarter", ...J), /g|r{2}/i.test(e) && z(e)) for (let e of G) t.push(e.abbr, e.short, e.long);
-	return t;
-}
 function z(e) {
-	let t = 0;
-	for (; t < e.length;) {
-		let n = e[t];
-		if (n === "\\" || n === "_" || n === "*") t += 2;
-		else if (n === "\"") {
-			let n = e.indexOf("\"", t + 1);
-			t = n < 0 ? e.length : n + 1;
-		} else if (n === "[") {
-			let n = e.indexOf("]", t);
-			if (n < 0) break;
-			let r = /^\$[^-]*-([0-9a-f]+)$/i.exec(e.slice(t + 1, n));
-			if (r && (parseInt(r[1], 16) & 65535) == 1041) return !0;
-			t = n + 1;
-		} else t++;
+	if (/^en(?:-|$)/i.test(e)) return U;
+	let t = W.get(e);
+	if (t) return t;
+	let n = [e, "en-US"], r = {
+		timeZone: "UTC",
+		calendar: "gregory"
+	}, i = new Intl.DateTimeFormat(n, {
+		...r,
+		month: "long"
+	}), a = U;
+	if (!/^en(?:-|$)/i.test(i.resolvedOptions().locale)) {
+		let e = new Intl.DateTimeFormat(n, {
+			...r,
+			month: "short"
+		}), t = new Intl.DateTimeFormat(n, {
+			...r,
+			weekday: "short"
+		}), o = new Intl.DateTimeFormat(n, {
+			...r,
+			weekday: "long"
+		}), s = V.map((e, t) => Date.UTC(2e3, t, 15)), c = H.map((e, t) => Date.UTC(2e3, 0, 2 + t)), l = s.map((e) => i.format(e));
+		a = {
+			shortMonths: s.map((t) => e.format(t)),
+			longMonths: l,
+			initialMonths: l.map((e) => e.slice(0, we(e)[0] ?? e.length)),
+			shortWeekdays: c.map((e) => t.format(e)),
+			longWeekdays: c.map((e) => o.format(e))
+		};
 	}
-	return !1;
+	return W.size === 64 && W.clear(), W.set(e, a), a;
+}
+function De(e, t = E(), n) {
+	let r = [], i = B(e), a = /m{3}/i.test(e), o = /d{3}/i.test(e);
+	if (a || o) {
+		let e = Oe(i, t, n);
+		a && r.push(...e.shortMonths, ...e.longMonths, ...e.initialMonths), o && r.push(...e.shortWeekdays, ...e.longWeekdays);
+	}
+	if (/a{3}/i.test(e) && r.push(...G, ...K), /[ap]/i.test(e) && r.push("AM", "PM", "A", "P"), /\[QQ?\]/.test(e) && r.push("Q", ...Fe, " quarter", ...Ie), /g|r{2}/i.test(e) && i?.japaneseEra) for (let e of q) r.push(e.abbr, e.short, e.long);
+	return r;
+}
+function Oe(e, t, n) {
+	return n ? z(k(n, t)) : e?.legacyJapaneseNames ? U : z(e?.tag ?? t);
+}
+function ke(e) {
+	let t = Y.get(e);
+	if (t !== void 0) return t ?? void 0;
+	let n;
+	try {
+		n = Intl.DateTimeFormat.supportedLocalesOf(e, { localeMatcher: "lookup" })[0];
+	} catch {}
+	return Y.size === 64 && Y.clear(), Y.set(e, n ?? null), n;
+}
+function Ae(e, t) {
+	if (t === 63488 || e.toLowerCase() === "x-sysdate") return "longDate";
+	if (t === 62464 || e.toLowerCase() === "x-systime") return "time";
+}
+function je(e, t) {
+	let n = `${e}|${t}`, r = X.get(n);
+	return r || (r = new Intl.DateTimeFormat([t, "en-US"], e === "longDate" ? {
+		dateStyle: "full",
+		timeZone: "UTC"
+	} : {
+		timeStyle: "medium",
+		timeZone: "UTC"
+	}), X.size === 128 && X.clear(), X.set(n, r)), r;
+}
+function Me(e) {
+	return e !== "en-US" && !e.startsWith("en-US-");
+}
+function Ne(e, t = E()) {
+	let n = B(e)?.system;
+	if (!n || !Me(t)) return;
+	let r = je(n, t), i = r.resolvedOptions(), a = [];
+	if (n === "time") for (let e = 0; e < 24; e += 1) a.push(r.format(Date.UTC(2e3, 0, 1, e, 0, 0)));
+	else {
+		for (let e = 1; e <= 7; e += 1) a.push(r.format(Date.UTC(2001, 0, e)));
+		for (let e = 0; e < 12; e += 1) a.push(r.format(Date.UTC(2001, e, 28)));
+	}
+	if (i.calendar === "gregory" && i.numberingSystem === "latn") return a.push("0123456789"), Object.freeze({
+		texts: Object.freeze(a),
+		complete: !0
+	});
+	for (let e = 1899; e <= 2101; e += 1) a.push(r.format(Date.UTC(e, 0, 1)), r.format(Date.UTC(e, 11, 31)));
+	for (let e = 2110; e <= 9990; e += 10) a.push(r.format(Date.UTC(e, 0, 1)));
+	return Object.freeze({
+		texts: Object.freeze(a),
+		complete: !1
+	});
 }
 function B(e) {
+	if (!e.includes("[$")) return;
+	let t, n = !1, r = !1, i = 0;
+	for (; i < e.length;) {
+		let a = e[i];
+		if (a === "\\" || a === "_" || a === "*") i += 2;
+		else if (a === "\"") {
+			let t = e.indexOf("\"", i + 1);
+			i = t < 0 ? e.length : t + 1;
+		} else if (a === "[") {
+			let a = e.indexOf("]", i);
+			if (a < 0) break;
+			let o = /^\$[^-]*-(.+)$/.exec(e.slice(i + 1, a))?.[1];
+			if (o) {
+				let e = /^[0-9a-f]+$/i.test(o) ? parseInt(o.slice(-4), 16) : void 0, i = Ae(o, e);
+				if (i) return {
+					japaneseEra: !1,
+					legacyJapaneseNames: !1,
+					system: i
+				};
+				e === 1041 && (n = !0), t || (t = ke((e === void 0 ? void 0 : I[e]) ?? o), r = t !== void 0 && e === 1041);
+			}
+			i = a + 1;
+		} else i++;
+	}
+	return t || n ? {
+		tag: t,
+		japaneseEra: n,
+		legacyJapaneseNames: r
+	} : void 0;
+}
+function Pe(e) {
 	let t = 0, n = !1;
 	for (; t < e.length;) {
 		let r = e[t];
@@ -3276,7 +3940,7 @@ function B(e) {
 			let n = e.indexOf("]", t);
 			if (n < 0) return !1;
 			let r = e.slice(t + 1, n);
-			if (/^([hms])\1*$/i.test(r) || K.test(r)) return !0;
+			if (/^([hms])\1*$/i.test(r) || J.test(r)) return !0;
 			t = n + 1;
 		} else if (/^general/i.test(e.slice(t))) t += 7;
 		else if (/[ymdhsgr]/i.test(r)) return !0;
@@ -3289,8 +3953,8 @@ function B(e) {
 	}
 	return !1;
 }
-var V, H, U, W, G, K, q, J, le = e((() => {
-	V = [
+var V, H, U, W, G, K, q, J, Fe, Ie, Y, X, Le = e((() => {
+	D(), F(), Se(), Te(), V = [
 		"January",
 		"February",
 		"March",
@@ -3311,7 +3975,13 @@ var V, H, U, W, G, K, q, J, le = e((() => {
 		"Thursday",
 		"Friday",
 		"Saturday"
-	], U = [
+	], U = {
+		shortMonths: V.map((e) => e.slice(0, 3)),
+		longMonths: V,
+		initialMonths: V.map((e) => e[0]),
+		shortWeekdays: H.map((e) => e.slice(0, 3)),
+		longWeekdays: H
+	}, W = /* @__PURE__ */ new Map(), G = [
 		"日",
 		"月",
 		"火",
@@ -3319,7 +3989,7 @@ var V, H, U, W, G, K, q, J, le = e((() => {
 		"木",
 		"金",
 		"土"
-	], W = [
+	], K = [
 		"日曜日",
 		"月曜日",
 		"火曜日",
@@ -3327,7 +3997,7 @@ var V, H, U, W, G, K, q, J, le = e((() => {
 		"木曜日",
 		"金曜日",
 		"土曜日"
-	], G = [
+	], q = [
 		{
 			start: new Date(Date.UTC(2019, 4, 1)),
 			abbr: "R",
@@ -3358,22 +4028,22 @@ var V, H, U, W, G, K, q, J, le = e((() => {
 			short: "明",
 			long: "明治"
 		}
-	], K = /^(?:(Q{1,2})|WW(?::([0-6]),([1-7]))?)$/, q = [
+	], J = /^(?:(Q{1,2})|WW(?::([0-6]),([1-7]))?)$/, Fe = [
 		"1st",
 		"2nd",
 		"3rd",
 		"4th"
-	], J = [
+	], Ie = [
 		"第１四半期",
 		"第２四半期",
 		"第３四半期",
 		"第４四半期"
-	];
+	], Y = /* @__PURE__ */ new Map(), X = /* @__PURE__ */ new Map();
 }));
 //#endregion
 //#region packages/core/src/chart/chart-number-format.ts
-function ue(e = typeof navigator > "u" ? void 0 : navigator.language) {
-	let t = new Intl.DateTimeFormat(e, {
+function Re(e = E()) {
+	let t = new Intl.DateTimeFormat([e, "en-US"], {
 		year: "numeric",
 		month: "numeric",
 		day: "numeric",
@@ -3406,38 +4076,71 @@ function ue(e = typeof navigator > "u" ? void 0 : navigator.language) {
 		complete: !0
 	});
 }
-e((() => {}))(), le();
-function de(e) {
-	let t = [he], n = !1, r = [e], i = /* @__PURE__ */ new Set(), a = /* @__PURE__ */ new Set();
-	for (; r.length;) {
-		let e = r.pop();
-		if (typeof e != "object" || !e || i.has(e) || ArrayBuffer.isView(e)) continue;
-		i.add(e);
-		let o = e;
+function ze(e, t = E()) {
+	if (e !== 14 && e !== 22) return;
+	let n = Re(t);
+	return e === 14 ? n : Object.freeze({
+		texts: Object.freeze([
+			...n.texts,
+			"0123456789",
+			" :"
+		]),
+		complete: n.complete
+	});
+}
+var Be = e((() => {
+	D(), Object.freeze([]);
+}));
+D(), Be(), F(), Le();
+function Ve(e, t = E()) {
+	let n = [qe], r = /* @__PURE__ */ new Set(), i = [e], a = /* @__PURE__ */ new Set(), o = /* @__PURE__ */ new Set(), s = /* @__PURE__ */ new Set();
+	for (; i.length;) {
+		let e = i.pop();
+		if (typeof e != "object" || !e || a.has(e) || ArrayBuffer.isView(e)) continue;
+		a.add(e);
+		let c = e;
 		if (!Array.isArray(e)) {
-			if (o.chartType === "regionMap" || typeof o.imagePath == "string" && !Y(o.imagePath, o.mimeType)) return "all";
-			o.catFormatBuiltinId === 14 && (n = !0);
+			if (c.chartType === "regionMap" || typeof c.imagePath == "string" && !Z(c.imagePath, c.mimeType)) return "all";
+			(c.catFormatBuiltinId === 14 || c.catFormatBuiltinId === 22) && r.add(c.catFormatBuiltinId);
 		}
-		let s = Array.isArray(e) && a.has(e);
-		for (let e in o) {
-			let n = o[e];
-			if (typeof n == "string") {
-				if (me.test(e) || (t.push(n), !s && !X.test(e))) continue;
-				for (let e of L(n)) B(e) && t.push(...R(e));
-			} else typeof n == "object" && n && (Array.isArray(n) && X.test(e) && a.add(n), r.push(n));
+		let l = Array.isArray(e) && o.has(e);
+		for (let e in c) {
+			let r = c[e];
+			if (typeof r == "string") {
+				if (Ke.test(e) || (n.push(r), !l && !We.test(e))) continue;
+				let i = Ge.test(e) ? O(c, `__${e.slice(0, -4)}Locales`) : void 0;
+				if (!i?.length) {
+					if (s.has(r)) continue;
+					s.add(r);
+				}
+				let a = Ee(r);
+				for (let [e, r] of a.entries()) if (Pe(r)) {
+					n.push(...De(r, t, i?.[e]));
+					let a = Ne(r, t);
+					if (a && !a.complete) return "all";
+					a && n.push(...a.texts);
+				}
+			} else if (typeof r == "object" && r) {
+				if (Array.isArray(r) && /^__(?:catAxisFormat|valAxisFormat|format|percentFormat)Locales$/.test(e)) {
+					for (let r of O(c, e) ?? []) r && n.push(...j(A(r, t)));
+					continue;
+				}
+				Array.isArray(r) && We.test(e) && o.add(r), i.push(r);
+			}
 		}
 	}
-	if (n) {
-		let e = ue();
-		if (!e.complete) return "all";
-		t.push(...e.texts);
+	n.push(...j(A(void 0, t)));
+	for (let e of r) {
+		let r = ze(e, t);
+		if (!r.complete) return "all";
+		n.push(...r.texts);
 	}
-	return t;
+	return n;
 }
-function Y(e, t) {
-	return typeof e == "string" && pe.test(e) ? !0 : typeof t == "string" && fe.has(t.toLowerCase());
+function Z(e, t) {
+	return typeof e == "string" && Ue.test(e) ? !0 : typeof t == "string" && He.has(t.toLowerCase());
 }
-var fe = new Set([
+var He = new Set([
 	"image/png",
 	"image/jpeg",
 	"image/jpg",
@@ -3448,64 +4151,64 @@ var fe = new Set([
 	"image/svg+xml",
 	"image/wmf",
 	"image/emf"
-]), pe = /\.(?:wmf|emf|wmz|emz)$/i, X = /format/i, me = /^(?:fontFace|[A-Za-z]+FontFace|themeMajorFontLatin|themeMinorFontLatin)$/, he = `${String.fromCharCode(...Array.from({ length: 95 }, (e, t) => 32 + t))}…≤≥−²\ufffd`, Z = String.fromCharCode(...Array.from({ length: 10 }, (e, t) => 65040 + t), ...Array.from({ length: 32 }, (e, t) => 65072 + t));
+]), Ue = /\.(?:wmf|emf|wmz|emz)$/i, We = /format/i, Ge = /^(?:catAxisFormat|valAxisFormat|format|percentFormat)Code$/, Ke = /^(?:fontFace|[A-Za-z]+FontFace|themeMajorFontLatin|themeMinorFontLatin)$/, qe = `${String.fromCharCode(...Array.from({ length: 95 }, (e, t) => 32 + t))}…≤≥−²\ufffd`, Je = String.fromCharCode(...Array.from({ length: 10 }, (e, t) => 65040 + t), ...Array.from({ length: 32 }, (e, t) => 65072 + t));
 //#endregion
 //#region packages/pptx/src/font-display-text.ts
-function ge(e, t) {
+function Ye(e, t) {
 	let n = e.fieldType === "slidenum" && t !== void 0 ? String(t) : e.text;
 	return e.caps === "all" || e.caps === "small" ? n.toUpperCase() : n;
 }
 //#endregion
 //#region packages/pptx/src/font-preload-demand.ts
-function _e(e, t, n) {
-	let r = new I({
+function Xe(e, t, n, r) {
+	let i = new be({
 		budget: n,
 		committed: t
-	}), i = (t) => t ? t.startsWith("+") ? t.startsWith("+mj-") ? e.theme?.majorFont : e.theme?.minorFont : t.split(",")[0] : e.theme?.minorFont, a = /* @__PURE__ */ new Map(), o = E(i(null)) !== void 0, s = (e) => {
-		if (!e) return o;
-		let t = a.get(e);
-		return t === void 0 && a.set(e, t = E(i(e)) !== void 0), t;
-	}, c = /* @__PURE__ */ new Set(), l = (e) => c.has(e) ? !0 : (c.add(e), r.add(e)), u = (e) => r.addSymbolText(e, [], !0), d = (e, t, n) => s(t) || n && s(n) ? r.addSymbolText(e, [i(t), n && i(n)]) : l(e), f = (t) => {
+	}), a = (t) => t ? t.startsWith("+") ? t.startsWith("+mj-") ? e.theme?.majorFont : e.theme?.minorFont : t.split(",")[0] : e.theme?.minorFont, o = /* @__PURE__ */ new Map(), s = y(a(null)) !== void 0, c = (e) => {
+		if (!e) return s;
+		let t = o.get(e);
+		return t === void 0 && o.set(e, t = y(a(e)) !== void 0), t;
+	}, l = /* @__PURE__ */ new Set(), u = (e) => l.has(e) ? !0 : (l.add(e), i.add(e)), d = (e) => i.addSymbolText(e, [], !0), f = (e, t, n) => c(t) || n && c(n) ? i.addSymbolText(e, [a(t), n && a(n)]) : u(e), p = (t) => {
 		if (!t) return !0;
-		if (t.vert && !ye.has(t.vert) || t.vert && be.has(t.vert) && !r.add(Z)) return !1;
+		if (t.vert && !Qe.has(t.vert) || t.vert && $e.has(t.vert) && !i.add(Je)) return !1;
 		for (let n of t.paragraphs) {
 			let t = n.bullet;
 			if (t?.type === "char") {
-				if (!d(t.char, t.fontFamily)) return !1;
+				if (!f(t.char, t.fontFamily)) return !1;
 			} else if (t?.type === "autoNum") {
 				let e = n.runs.find((e) => e.type === "text" && !!e.fontFamily);
-				if (!d(xe, t.fontFamily ?? (e?.type === "text" ? e.fontFamily : null) ?? n.defFontFamily)) return !1;
+				if (!f(et, t.fontFamily ?? (e?.type === "text" ? e.fontFamily : null) ?? n.defFontFamily)) return !1;
 			} else if (t?.type !== "none" && t?.type !== "inherit" && t?.type !== "blip") return !1;
-			for (let e of n.mathFallbacks ?? []) if (!u(e.text)) return !1;
+			for (let e of n.mathFallbacks ?? []) if (!d(e.text)) return !1;
 			for (let t of n.runs) {
 				if (t.type === "break") continue;
 				if (t.type === "math") {
-					if (!u(t.fallbackText ?? "") || !u(ve)) return !1;
+					if (!d(t.fallbackText ?? "") || !d(Ze)) return !1;
 					continue;
 				}
 				if (t.type !== "text") return !1;
-				let r = t.fontFamily ?? n.defFontFamily, i = ge(t, e.slideNumber);
-				if (!d(t.text, r, t.fontFamilySym) || i !== t.text && !d(i, r, t.fontFamilySym)) return !1;
+				let r = t.fontFamily ?? n.defFontFamily, i = Ye(t, e.slideNumber);
+				if (!f(t.text, r, t.fontFamilySym) || i !== t.text && !f(i, r, t.fontFamilySym)) return !1;
 			}
 		}
 		return !0;
-	}, p = (e) => {
-		if (!Q(e) || (e.type === "shape" || e.type === "table") && e.mathFallback && !e.mathFallback.elements.every(p)) return !1;
+	}, m = (e) => {
+		if (!Q(e) || (e.type === "shape" || e.type === "table") && e.mathFallback && !e.mathFallback.elements.every(m)) return !1;
 		switch (e.type) {
-			case "shape": return f(e.textBody);
-			case "table": return e.rows.every((e) => e.cells.every((e) => f(e.textBody)));
+			case "shape": return p(e.textBody);
+			case "table": return e.rows.every((e) => e.cells.every((e) => p(e.textBody)));
 			case "picture":
 			case "media": return !0;
 			case "chart": {
-				let t = de(e.chart);
-				return t !== "all" && t.every(l);
+				let t = Ve(e.chart, r);
+				return t !== "all" && t.every(u);
 			}
 			default: return !1;
 		}
 	};
-	return r.isAll || e.parseError || e.background && !Q(e.background) || !e.elements.every(p) ? "all" : r.result();
+	return i.isAll || e.parseError || e.background && !Q(e.background) || !e.elements.every(m) ? "all" : i.result();
 }
-var ve = "Equation unavailable", ye = new Set([
+var Ze = "Equation unavailable", Qe = new Set([
 	"horz",
 	"vert",
 	"vert270",
@@ -3513,11 +4216,11 @@ var ve = "Equation unavailable", ye = new Set([
 	"eaVert",
 	"wordArtVert",
 	"wordArtVertRtl"
-]), be = new Set([
+]), $e = new Set([
 	"eaVert",
 	"wordArtVert",
 	"wordArtVertRtl"
-]), xe = `${String.fromCharCode(...Array.from({ length: 95 }, (e, t) => 32 + t))}${String.fromCharCode(...Array.from({ length: 10 }, (e, t) => 65296 + t))}`;
+]), et = `${String.fromCharCode(...Array.from({ length: 95 }, (e, t) => 32 + t))}${String.fromCharCode(...Array.from({ length: 10 }, (e, t) => 65296 + t))}`;
 function Q(e) {
 	return typeof e != "object" || !e || $(e, 0);
 }
@@ -3535,11 +4238,11 @@ function $(e, t) {
 		let r = n[e];
 		if (typeof r == "string") {
 			if (e === "imagePath") {
-				if (!Y(r, n.mimeType)) return !1;
-			} else if (e === "posterPath" && r && !Y(r, n.posterMimeType)) return !1;
+				if (!Z(r, n.mimeType)) return !1;
+			} else if (e === "posterPath" && r && !Z(r, n.posterMimeType)) return !1;
 		} else if (typeof r == "object" && r && e !== "chart" && e !== "mathFallback" && !$(r, t + 1)) return !1;
 	}
 	return !0;
 }
 //#endregion
-export { _e as collectSlideFontDemand };
+export { Xe as collectSlideFontDemand };
