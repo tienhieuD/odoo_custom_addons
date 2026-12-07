@@ -105,7 +105,9 @@
         </div>
         <div class="tab-pane fade" id="mor_install" role="tabpanel">
             <p class="mb-2" style="font-size: 14px;">The module depends only on the standard <code>mail</code> module. It needs no external library.</p>
-            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>dwo_mail_orphan_routing</code> folder into an add-ons path of your server. 2. Restart Odoo and update the apps list. 3. Install <strong>Orphan Mail Router</strong>.</p>
+            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>dwo_mail_orphan_routing</code> folder into an add-ons path of your server.</p>
+            <p class="mb-2" style="font-size: 14px;">2. Restart Odoo and update the apps list.</p>
+            <p class="mb-2" style="font-size: 14px;">3. Install <strong>Orphan Mail Router</strong>.</p>
             <p class="mb-2" style="font-size: 14px;">Open <strong>Settings</strong>, then <strong>Orphan Mail</strong>. Choose the models an email can be routed to, the daily digest and how long handled emails are kept. Administrators are managers; add other people to the group <em>Orphan Mail Manager</em>. The <strong>Orphan Mail</strong> app has the Inbox, Reporting and Configuration menus.</p>
             <p class="mb-2" style="font-size: 14px;"><strong>How it works.</strong> The module extends the incoming mail routing of the <code>mail</code> module. When Odoo finds no route for an email or answers with a catch-all bounce, the email is stored as an orphan email. If a rule matches, it is applied at once; otherwise the suggestions are computed. Routing posts the email with <code>message_post</code> on the target record.</p>
         </div>
