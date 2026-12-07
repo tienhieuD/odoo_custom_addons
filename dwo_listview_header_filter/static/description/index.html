@@ -66,6 +66,104 @@
         </div>
     </div>
 
+    <h2 class="font-weight-bold mt-5 mb-4" style="font-size: 30px; color: #4A2F45;">See it in action.</h2>
+    <div id="lhf_shots" class="carousel slide mb-5" data-interval="false" data-bs-interval="false" data-ride="false" data-bs-ride="false">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="border rounded bg-white p-1"><a role="button" data-toggle="modal" data-bs-toggle="modal" data-target="#lhf_shots_zoom_1" data-bs-target="#lhf_shots_zoom_1" title="Click to enlarge"><img src="screenshots/extra_1.webp" alt="Pointer on the framed filter icon of the Email column" class="d-block w-100 rounded"/></a></div>
+                <div class="px-1 pt-3" style="min-height: 120px; padding-bottom: 36px;">
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #4A2F45;">The icon shows on hover</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #555555;">Move the pointer over a column title: its filter icon appears in a framed box and grows a little under the pointer, so you hit it and not the sort.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><a role="button" data-toggle="modal" data-bs-toggle="modal" data-target="#lhf_shots_zoom_2" data-bs-target="#lhf_shots_zoom_2" title="Click to enlarge"><img src="screenshots/extra_2.webp" alt="Tags popover with VIP and Partner ticked on top" class="d-block w-100 rounded"/></a></div>
+                <div class="px-1 pt-3" style="min-height: 120px; padding-bottom: 36px;">
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #4A2F45;">Many2many tags</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #555555;">Tags and other many2many columns get the same checkbox list: tick VIP and Partner to see the contacts that have either tag.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><a role="button" data-toggle="modal" data-bs-toggle="modal" data-target="#lhf_shots_zoom_3" data-bs-target="#lhf_shots_zoom_3" title="Click to enlarge"><img src="screenshots/extra_3.webp" alt="Created on popover with Between two days and two dates set" class="d-block w-100 rounded"/></a></div>
+                <div class="px-1 pt-3" style="min-height: 120px; padding-bottom: 36px;">
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #4A2F45;">Between two days</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #555555;">Pick a start and an end day for any date column; the range becomes one facet of the search bar.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><a role="button" data-toggle="modal" data-bs-toggle="modal" data-target="#lhf_shots_zoom_4" data-bs-target="#lhf_shots_zoom_4" title="Click to enlarge"><img src="screenshots/extra_4.webp" alt="Search menu open on Save current search with two header filter facets" class="d-block w-100 rounded"/></a></div>
+                <div class="px-1 pt-3" style="min-height: 120px; padding-bottom: 36px;">
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #4A2F45;">Save it as a favourite</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #555555;">Header filters are normal facets: open the search menu and Save current search keeps them with the rest.</p>
+                </div>
+            </div>
+        </div>
+        <a class="carousel-control-prev" href="#lhf_shots" role="button" data-slide="prev" data-bs-target="#lhf_shots" data-bs-slide="prev">
+            <img src="img/arrow_prev.png" alt="Previous" width="42" height="42"/>
+        </a>
+        <a class="carousel-control-next" href="#lhf_shots" role="button" data-slide="next" data-bs-target="#lhf_shots" data-bs-slide="next">
+            <img src="img/arrow_next.png" alt="Next" width="42" height="42"/>
+        </a>
+        <div class="carousel-indicators mb-2">
+            <button type="button" data-target="#lhf_shots" data-bs-target="#lhf_shots" data-slide-to="0" data-bs-slide-to="0" class="active" aria-current="true" aria-label="The icon shows on hover" style="width: 10px; height: 10px; border-radius: 50%; border: 0; margin: 0 5px; padding: 0; text-indent: 0; background-color: #875A7B;"></button>
+            <button type="button" data-target="#lhf_shots" data-bs-target="#lhf_shots" data-slide-to="1" data-bs-slide-to="1" aria-label="Many2many tags" style="width: 10px; height: 10px; border-radius: 50%; border: 0; margin: 0 5px; padding: 0; text-indent: 0; background-color: #875A7B;"></button>
+            <button type="button" data-target="#lhf_shots" data-bs-target="#lhf_shots" data-slide-to="2" data-bs-slide-to="2" aria-label="Between two days" style="width: 10px; height: 10px; border-radius: 50%; border: 0; margin: 0 5px; padding: 0; text-indent: 0; background-color: #875A7B;"></button>
+            <button type="button" data-target="#lhf_shots" data-bs-target="#lhf_shots" data-slide-to="3" data-bs-slide-to="3" aria-label="Save it as a favourite" style="width: 10px; height: 10px; border-radius: 50%; border: 0; margin: 0 5px; padding: 0; text-indent: 0; background-color: #875A7B;"></button>
+        </div>
+    </div>
+    <div class="modal fade" id="lhf_shots_zoom_1" tabindex="-1" role="dialog" aria-label="The icon shows on hover" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body p-2">
+                    <img src="screenshots/extra_1.webp" alt="Pointer on the framed filter icon of the Email column" class="d-block w-100 rounded"/>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <p class="mb-0 text-left" style="font-size: 15px;"><strong style="color: #4A2F45;">The icon shows on hover</strong> Move the pointer over a column title: its filter icon appears in a framed box and grows a little under the pointer, so you hit it and not the sort.</p>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="lhf_shots_zoom_2" tabindex="-1" role="dialog" aria-label="Many2many tags" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body p-2">
+                    <img src="screenshots/extra_2.webp" alt="Tags popover with VIP and Partner ticked on top" class="d-block w-100 rounded"/>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <p class="mb-0 text-left" style="font-size: 15px;"><strong style="color: #4A2F45;">Many2many tags</strong> Tags and other many2many columns get the same checkbox list: tick VIP and Partner to see the contacts that have either tag.</p>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="lhf_shots_zoom_3" tabindex="-1" role="dialog" aria-label="Between two days" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body p-2">
+                    <img src="screenshots/extra_3.webp" alt="Created on popover with Between two days and two dates set" class="d-block w-100 rounded"/>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <p class="mb-0 text-left" style="font-size: 15px;"><strong style="color: #4A2F45;">Between two days</strong> Pick a start and an end day for any date column; the range becomes one facet of the search bar.</p>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="lhf_shots_zoom_4" tabindex="-1" role="dialog" aria-label="Save it as a favourite" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body p-2">
+                    <img src="screenshots/extra_4.webp" alt="Search menu open on Save current search with two header filter facets" class="d-block w-100 rounded"/>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <p class="mb-0 text-left" style="font-size: 15px;"><strong style="color: #4A2F45;">Save it as a favourite</strong> Header filters are normal facets: open the search menu and Save current search keeps them with the rest.</p>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Good to know</h2>
     <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item" role="presentation">
