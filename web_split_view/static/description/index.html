@@ -1,254 +1,186 @@
 <section class="oe_container">
 <div class="container">
 
-    <div class="text-center pt-5 pb-3 border-bottom">
-        <h1 class="font-weight-bold mt-0 mb-2" style="font-size: 30px; color: #4A2F45;">Web Split View for Odoo</h1>
-        <p class="font-weight-bold mb-2" style="font-size: 18px; color: #4A2F45;">See the list and the record at the same time.</p>
-        <p class="mb-4" style="font-size: 15px;">A new <strong>Split</strong> button appears in the view switcher of every list that has a form. The list stays on the left, the form of the selected record opens on the right.</p>
+    <div class="text-center pt-5 pb-4">
+        <h1 class="font-weight-bold mt-0 mb-3" style="font-size: 44px; color: #141414;">The list on the left. The form on the right.</h1>
+        <p class="mx-auto mb-0" style="font-size: 19px; color: #5E5E5E;">Read, edit, create and delete records without leaving the list.</p>
     </div>
 
-    <div class="my-5">
-        <p class="mb-4" style="font-size: 17px;">Going back and forth between a list and a form costs time and context. With Web Split View you keep the list in front of you while you read, edit, create and delete records in the pane next to it. There is <strong>nothing to configure</strong>: the split view is built from the list, form and search views your action already uses.</p>
-        <div class="text-center mb-4">
-            <img src="flow.png" alt="Open a list, click Split, pick a record, edit and save" class="img-fluid rounded shadow-sm"/>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">One click away on every list.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">The Split button sits in the view switcher, right after the list view.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshot_1.webp" alt="The view switcher with a Split button after the list view" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Side by side.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">The selected order opens on the right with its lines and chatter, and its row is highlighted.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="screenshot_2.webp" alt="A list on the left and the form of the selected order on the right" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Create without leaving.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Click New and the form opens on the right. Save and the list shows it at once.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshot_4.webp" alt="A new record form on the right of the list" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Safe when you switch.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Clicking another row saves first. If it cannot be saved, you stay and Odoo says what is missing.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="screenshot_5.webp" alt="A validation message for a required field when switching records" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-4" style="font-size: 30px; color: #4A2F45;">What you get</h2>
+    <h2 class="font-weight-bold text-center mb-5" style="font-size: 32px; color: #141414; margin-top: 72px;">All the features done right.</h2>
     <div class="row">
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Split on every list</h4>
-                    <p class="mb-0" style="font-size: 14px;">Every window action that has a list and a form view gets a Split mode in its view switcher. It is added next to the list view and never becomes the default view.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Split on every list</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Any action with a list and a form gets it.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Create, edit, delete in place</h4>
-                    <p class="mb-0" style="font-size: 14px;">New, Save, Discard and Delete work in the right pane. The list refreshes by itself and the record you work on is highlighted.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Your list stays a list</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Own search bar, filters, group by and pager.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Your list stays a list</h4>
-                    <p class="mb-0" style="font-size: 14px;">The left pane keeps its own search bar, filters, group by and pager, using the search view of the action.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Full form in one click</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">The breadcrumb brings you back.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Full form in one click</h4>
-                    <p class="mb-0" style="font-size: 14px;">An expand button on the right pane opens the record in the normal full form view. The breadcrumb brings you back.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Resizable panes</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">The width is remembered per action.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Back where you left</h4>
-                    <p class="mb-0" style="font-size: 14px;">Come back from the full form and the list still has its search, filters and page, and the same record is open and highlighted.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Back where you left</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Same search, page and open record.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Resizable panes</h4>
-                    <p class="mb-0" style="font-size: 14px;">Drag the divider to give more room to the list or to the form. The width is remembered for each action in your browser.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Safe when you switch</h4>
-                    <p class="mb-0" style="font-size: 14px;">Clicking another record saves your pending changes first. If they cannot be saved, for example a required field is empty, you stay on the record and Odoo tells you what is missing.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Works with standard lists</h4>
-                    <p class="mb-0" style="font-size: 14px;">Lists of the standard apps, such as Sales, work too, including lists that use their own list renderer. In split mode a click on a row opens the record instead of editing the row.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #875A7B;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #4A2F45;">Your control</h4>
-                    <p class="mb-0" style="font-size: 14px;">Switch the automatic mode off for the whole database in Settings, or opt a single action out. You can still define your own split view with chosen list and form views.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Your control</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Switch it off, or opt a single action out.</p>
             </div>
         </div>
     </div>
 
-    <div class="rounded p-4 my-5" style="border: 2px solid #875A7B;">
-        <h2 class="font-weight-bold text-center mt-0 mb-2" style="font-size: 26px; color: #4A2F45;">How to use it</h2>
-        <p class="text-center mb-4" style="font-size: 16px;">Three clicks, nothing to install on your data.</p>
-        <div class="row">
-            <div class="col-md-4 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #875A7B;">1. Click Split</h4>
-                    <p class="mb-0" style="font-size: 13px;">In the view switcher of any list, click the Split button (two columns).</p>
-                </div></div>
-            </div>
-            <div class="col-md-4 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #875A7B;">2. Select a record</h4>
-                    <p class="mb-0" style="font-size: 13px;">Click a row: its form opens on the right and the row is highlighted.</p>
-                </div></div>
-            </div>
-            <div class="col-md-4 mb-3">
-                <div class="card h-100"><div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #875A7B;">3. Work next to the list</h4>
-                    <p class="mb-0" style="font-size: 13px;">Edit and save, create with New, or expand the record to the full form.</p>
-                </div></div>
-            </div>
-        </div>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">One click away on every list</h2>
-    <p class="mb-4" style="font-size: 16px;">The Split button sits in the view switcher, right after the list view. Click it to turn the list into a split view.</p>
-    <div class="text-center mb-4">
-        <img src="screenshot_1.png" alt="Sales orders list with the Split button, outlined, in the view switcher" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">The list and the form, side by side</h2>
-    <p class="mb-4" style="font-size: 16px;">The selected order opens on the right with its lines and chatter, and its row is highlighted. The expand button in the top corner of the right pane (outlined here) opens the record in the full form.</p>
-    <div class="text-center mb-4">
-        <img src="screenshot_2.png" alt="Sales orders in split mode: the list on the left with the selected order highlighted, the order on the right and the expand button outlined in the top corner" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">The list stays a list</h2>
-    <p class="mb-4" style="font-size: 16px;">The left pane keeps its own search bar, filters, group by and pager. Here the list is searched and grouped by salesperson, and the order picked in a group is open on the right.</p>
-    <div class="text-center mb-4">
-        <img src="screenshot_3.png" alt="Split view with a search and a group by active in the left pane while an order is open on the right" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Create records without leaving the list</h2>
-    <p class="mb-4" style="font-size: 16px;">Click New and the form of the new record opens on the right. Save it and the list shows it right away; Save, Discard and Delete work in the right pane.</p>
-    <div class="text-center mb-4">
-        <img src="screenshot_4.png" alt="A new quotation being created in the right pane while the list stays on the left" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Safe when you switch records</h2>
-    <p class="mb-4" style="font-size: 16px;">Clicking another row first saves your changes. If they cannot be saved, here because the required Customer is empty, you stay on the record and Odoo tells you what is missing.</p>
-    <div class="text-center mb-4">
-        <img src="screenshot_5.png" alt="A new quotation with the Customer field missing: a Missing required fields message appears when another row is clicked and the record stays open" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Give the room to what you need</h2>
-    <p class="mb-4" style="font-size: 16px;">Drag the divider between the panes to give more room to the list or to the form. The width is remembered for each action in your browser.</p>
-    <div class="text-center mb-4">
-        <img src="screenshot_6.png" alt="Split view with the divider dragged to the left: a narrow list and a wide form" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">The full form, one click away</h2>
-    <p class="mb-4" style="font-size: 16px;">The expand button opens the record in the normal full form view. The breadcrumb takes you back.</p>
-    <div class="text-center mb-4">
-        <img src="screenshot_7.png" alt="The full form view of a sales order opened from the split view, with the breadcrumb above it" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Come back to the same place</h2>
-    <p class="mb-4" style="font-size: 16px;">Use the breadcrumb to go back and the split view is exactly as you left it: same search, same page, same record open and highlighted.</p>
-    <div class="text-center mb-4">
-        <img src="screenshot_8.png" alt="Split view after returning from the full form: the search, the open record and the highlighted row are unchanged" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Switch it off when you do not want it</h2>
-    <p class="mb-4" style="font-size: 16px;">Settings > Split View turns the automatic Split mode on or off for the whole database. In developer mode a single window action can opt out.</p>
-    <div class="text-center mb-4">
-        <img src="screenshot_9.png" alt="Settings page of the Split View module with the option to add the Split mode to every list" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Requirements &amp; Installation</h2>
-    <p class="mb-3" style="font-size: 16px;">The module depends only on the standard <code>web</code> module and needs no external Python library. It adds no data and no menu.</p>
-    <p class="mb-3 p-3 border rounded" style="font-size: 15px; border-left: 4px solid #875A7B;">The width of the panes is stored in the <strong>browser</strong> (local storage), so it is remembered per browser and not shared between users or devices.</p>
-    <ul class="nav nav-tabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link active" data-toggle="tab" data-bs-toggle="tab" href="#wsv_install" role="tab" aria-controls="wsv_install" aria-selected="true">Install</a>
+    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #141414;">Good to know</h2>
+    <ul class="nav mb-2" role="tablist">
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark active" data-toggle="tab" data-bs-toggle="tab" href="#wsv_limits" role="tab" aria-controls="wsv_limits" aria-selected="true" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Limitations</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#wsv_use" role="tab" aria-controls="wsv_use" aria-selected="false">Use</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#wsv_install" role="tab" aria-controls="wsv_install" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Install</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#wsv_settings" role="tab" aria-controls="wsv_settings" aria-selected="false">Settings</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#wsv_faq" role="tab" aria-controls="wsv_faq" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">FAQ</a>
         </li>
     </ul>
-    <div class="tab-content border border-top-0 rounded-bottom p-4 mb-5">
-        <div class="tab-pane fade show active" id="wsv_install" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #875A7B;">Install the module</h4>
-            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>web_split_view</code> folder into an add-ons path of your Odoo server.</p>
-            <p class="mb-2" style="font-size: 14px;">2. Restart Odoo, activate developer mode and click <strong>Update Apps List</strong> in the Apps menu.</p>
-            <p class="mb-2" style="font-size: 14px;">3. Search for <em>Web Split View</em> and click <strong>Install</strong>.</p>
-            <p class="text-muted mb-0" style="font-size: 14px;">Reload your browser page after installing so the new assets are loaded.</p>
+    <div class="tab-content border p-4 mb-5" style="border-radius: 24px;">
+        <div class="tab-pane fade show active" id="wsv_limits" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;"><strong>No inline editing in split mode.</strong> A click on a row opens the record on the right instead of editing the row. The normal list view still edits inline.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Needs a form view.</strong> Split mode is offered for actions that have both a list and a form view.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Pending changes.</strong> If they cannot be saved when you click another record, for example a required field is empty, you stay on the record.</p>
         </div>
-        <div class="tab-pane fade" id="wsv_use" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #875A7B;">Open the split view</h4>
-            <p class="mb-2" style="font-size: 14px;">Open any list that has a form view, for example Sales Orders or Contacts, and click the <strong>Split</strong> button in the view switcher.</p>
-            <p class="mb-2" style="font-size: 14px;">Click a row to open it on the right. Use <strong>New</strong> to create a record in the right pane.</p>
-            <p class="text-muted mb-0" style="font-size: 14px;">In split mode a click on a row always opens the record on the right: lists are not edited inline.</p>
+        <div class="tab-pane fade" id="wsv_install" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;">The module depends only on the standard <code>web</code> module and needs no external Python library. It adds no data and no menu.</p>
+            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>web_split_view</code> folder into an add-ons path of your Odoo server. 2. Restart Odoo, activate developer mode and click Update Apps List. 3. Search for <strong>Web Split View</strong> and click Install. Reload your browser page after installing.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Turn it off or customise it.</strong> Settings, Split View switches the automatic mode on or off for the whole database. In developer mode, tick No split view on a window action to opt it out, or create your own split view with the list and form views you choose.</p>
         </div>
-        <div class="tab-pane fade" id="wsv_settings" role="tabpanel">
-            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #875A7B;">Turn it off or customise it</h4>
-            <p class="mb-2" style="font-size: 14px;"><strong>Settings &gt; Split View</strong> switches the automatic Split mode on or off for the whole database.</p>
-            <p class="mb-2" style="font-size: 14px;">In developer mode, tick <strong>No split view</strong> on a window action to opt that action out.</p>
-            <p class="mb-2" style="font-size: 14px;">You can also create your own split view for an action with the list and form views you choose, from the developer mode debug menu.</p>
+        <div class="tab-pane fade" id="wsv_faq" role="tabpanel">
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Does it change my data or my views?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. It only changes how a list and its form are displayed in the browser. It adds no field to your models and does not modify your views.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Which views does the split mode use?</h4>
+            <p class="mb-2" style="font-size: 14px;">The list, form and search views of the action you are in, so a customised list or form shows up exactly as you set it.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Can I still edit a list inline?</h4>
+            <p class="mb-2" style="font-size: 14px;">In the normal list view, yes. In split mode a click on a row opens the record in the right pane instead.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Can I switch it off?</h4>
+            <p class="mb-2" style="font-size: 14px;">Yes: Settings, Split View turns the automatic mode off for the whole database, and a single action can opt out from developer mode.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Can I choose the views of a split view myself?</h4>
+            <p class="mb-2" style="font-size: 14px;">Yes. A custom split view can name the list and form views to use, or define them directly inside it.</p>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Changelog</h2>
-    <p class="mb-3" style="font-size: 16px;">Module releases, newest first.</p>
-    <div class="card mb-3"><div class="card-body">
-        <div class="row">
-            <div class="col-md-3 mb-2">
-                <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 18px; color: #875A7B;">1.0</h4>
-                <p class="text-muted mb-0" style="font-size: 13px;">2026-11-05</p>
+    <div class="mt-5 mb-5" style="background-color: #F3F3F3; border-radius: 24px; padding: 40px 24px 24px 24px;">
+        <h2 class="font-weight-bold text-center mt-0 mb-3" style="font-size: 32px; color: #141414;">See it in action.</h2>
+        <p class="text-center mx-auto mb-4" style="font-size: 17px; color: #5E5E5E;">Five more views of Web Split View.</p>
+    <div id="wsv_shots" class="carousel slide" data-interval="false" data-bs-interval="false" data-ride="false" data-bs-ride="false">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="border rounded bg-white p-1"><img src="screenshot_3.webp" alt="The left pane searched and grouped by salesperson with an order open on the right" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">1 / 5</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">The list stays a list</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Search, filters, group by and pager stay in the left pane. Here the list is grouped by salesperson.</p>
+                </div>
             </div>
-            <div class="col-md-9"><p class="mb-0" style="font-size: 14px;">New automatic Split mode on every list that has a form, built from the views of the action. Resizable panes, New / Save / Discard / Delete in the right pane, an expand button to the full form, state kept when you come back, a Settings page to switch it off and a per-action opt-out. Rewritten on the current web client.</p></div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_6.webp" alt="The divider between the list and the form being dragged" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">2 / 5</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Give the room to what you need</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Drag the divider to give more room to the list or to the form. The width is remembered.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_7.webp" alt="A record opened in the full form view from the split view" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">3 / 5</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">The full form, one click away</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">The expand button opens the record in the normal full form view. The breadcrumb takes you back.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_8.webp" alt="The split view restored after returning from the full form" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">4 / 5</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Come back to the same place</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Same search, same page, same record open and highlighted.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshot_9.webp" alt="The Split View setting in Settings" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">5 / 5</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Switch it off when you do not want it</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Settings, Split View turns the automatic mode on or off for the whole database.</p>
+                </div>
+            </div>
         </div>
-    </div></div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #4A2F45;">Frequently Asked Questions</h2>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Does it change my data or my views?</h4>
-        <p class="mb-0" style="font-size: 14px;">No. It only changes how a list and its form are displayed in the browser. It adds no field to your models and does not modify your list or form views.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Which views does the split mode use?</h4>
-        <p class="mb-0" style="font-size: 14px;">The list, form and search views of the action you are in, so a customised list or form shows up exactly as you set it.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">What does the list remember when I leave and come back?</h4>
-        <p class="mb-0" style="font-size: 14px;">After a visit to the full form, the list keeps its search, filters, group by and page, and the same record is shown and highlighted. After a page reload the same record is reopened. The width of the panes is remembered in your browser for each action.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Can I still edit a list inline?</h4>
-        <p class="mb-0" style="font-size: 14px;">In the normal list view, yes. In split mode a click on a row opens the record in the right pane instead.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Can I switch it off?</h4>
-        <p class="mb-0" style="font-size: 14px;">Yes: Settings &gt; Split View turns the automatic mode off for the whole database, and a single action can opt out from developer mode.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #4A2F45;">Can I choose the views of a split view myself?</h4>
-        <p class="mb-0" style="font-size: 14px;">Yes. A custom split view can name the list and form views to use, or define them directly inside it.</p>
-    </div></div>
+        <a class="carousel-control-prev" href="#wsv_shots" role="button" data-slide="prev" data-bs-target="#wsv_shots" data-bs-slide="prev">
+            <img src="img/arrow_prev.png" alt="Previous" width="42" height="42"/>
+        </a>
+        <a class="carousel-control-next" href="#wsv_shots" role="button" data-slide="next" data-bs-target="#wsv_shots" data-bs-slide="next">
+            <img src="img/arrow_next.png" alt="Next" width="42" height="42"/>
+        </a>
+    </div>
+    </div>
 
     <div class="mt-5">
         <p class="text-muted mb-0" style="font-size: 13px;"><strong>Keywords:</strong> split view, split screen, dual pane, side by side, list and form, list form view, master detail, two panel view, quick edit</p>
     </div>
-    <div class="text-center rounded p-4 mt-5 mb-3" style="border: 2px solid #875A7B;">
-        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #875A7B;">Stop jumping between list and form.</p>
-        <p class="mb-2" style="font-size: 15px;">Install it, open a list and click Split. That is all it takes.</p>
+    <div class="text-center mt-5 mb-3" style="background-color: #F3F3F3; border-radius: 24px; padding: 32px 24px;">
+        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #141414;">Stop going back and forth.</p>
+        <p class="mb-2" style="font-size: 15px;">Install it and click Split on any list.</p>
         <p class="text-muted mb-0" style="font-size: 13px;">Developed by DuoTEK</p>
         <p class="text-muted mt-1 mb-0" style="font-size: 13px;">Questions or support: <a href="mailto:hello@duotek.io.vn">hello@duotek.io.vn</a></p>
     </div>
