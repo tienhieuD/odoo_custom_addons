@@ -1,12 +1,1 @@
-import { t as e } from "./substitutions-_KDT_mVq.js";
-import { n as t, t as n } from "./ooxml-error-DbICW35n.js";
-import { f as r, u as i } from "./pixel-budget-DI82Hn3R.js";
-import { i as a, t as o } from "./tiff-contract-DEd8CGuz.js";
-import { x as s } from "./canvas-viewer-mechanics-DrH37lzF.js";
-import { a as c, o as l } from "./chart-context-DqNY4BWJ.js";
-import { r as u } from "./hyperlink-BOJHX05H.js";
-import { i as d, o as f, r as p, s as m } from "./source-GXgH3t1X.js";
-import { f as h, t as g } from "./document-CexDucFg.js";
-import { n as _, r as v } from "./comments-B3a2O0op.js";
-import { a as y, i as b, n as x, o as S, r as C, s as w } from "./docx-B9s03siH.js";
-export { g as DocxDocument, C as DocxScrollViewer, b as DocxViewer, i as OoxmlDecodedImageLimitError, n as OoxmlError, t as OoxmlResourceLimitError, o as TiffDecodeError, s as autoResize, S as buildDocxHighlightLayer, w as buildDocxTextLayer, p as fontCss, d as fontCssApi, f as fontFiles, m as fontResolver, l as googleFonts, c as googleFontsSubstitutions, r as isOoxmlDecodedImageLimitError, a as isTiffDecodeError, x as noteText, e as officeFontSubstitutions, u as openExternalHyperlink, y as readDocxTextSelectionContext, _ as resolveCommentAnchorRuns, v as resolveDocxCommentThreads, h as resolveRevisionAnchorRuns };
+import{t as e}from"./substitutions-_KDT_mVq.js";import{n as t,t as n}from"./ooxml-error-BqkpZ9qM.js";import{d as r,f as i,w as a}from"./canvas-viewer-mechanics-DIFxSsoH.js";import{f as o,u as s}from"./pixel-budget-DTyGSNrD.js";import{i as c,t as l}from"./tiff-contract-DEd8CGuz.js";import{r as u}from"./hyperlink-BOJHX05H.js";import{i as d,o as f,r as p,s as m}from"./source-B14xUbyj.js";import{f as h,t as g}from"./document-QintGe_f.js";import{c as _,o as v}from"./comments-hfSxhyW3.js";import{a as y,i as b,n as x,o as S,r as C,s as w}from"./docx-jsWqWCsu.js";export{g as DocxDocument,C as DocxScrollViewer,b as DocxViewer,s as OoxmlDecodedImageLimitError,n as OoxmlError,t as OoxmlResourceLimitError,l as TiffDecodeError,a as autoResize,S as buildDocxHighlightLayer,w as buildDocxTextLayer,p as fontCss,d as fontCssApi,f as fontFiles,m as fontResolver,i as googleFonts,r as googleFontsSubstitutions,o as isOoxmlDecodedImageLimitError,c as isTiffDecodeError,x as noteText,e as officeFontSubstitutions,u as openExternalHyperlink,y as readDocxTextSelectionContext,v as resolveCommentAnchorRuns,_ as resolveDocxCommentThreads,h as resolveRevisionAnchorRuns};

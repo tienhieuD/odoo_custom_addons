@@ -1,5 +1,19 @@
 # CHANGELOG - dwo_attpreview_office
 
+## 2026-12-07 - 17.0.1.1.3 - silurus 0.91.2
+
+**Library:** `@silurus/ooxml`, `@silurus/ooxml-legacy-office`, `@silurus/ooxml-opendocument` 0.90.1 -> **0.91.2** (0.90.2, 0.91.0,
+0.91.1, 0.91.2: many layout fixes for Word, PowerPoint, Excel and charts, Word page backgrounds and footnotes, run-language shaping).
+Patches re-applied on the new hashed chunks and regenerated: `0002` (relative companion import, `legacy-source-CCQISkol.js`,
+`odf-source-DDW5lJYQ.js`) and `0003` (xlsx search highlight speed, `xlsx-Bl2d5TqM.js`, minified on one line now); neither is
+merged upstream, so both stay. Stock `internal-companion.mjs` says 0.91.2. `static/lib/silurus/` replaced whole (161 files + 6
+licence/notice files, copied unchanged from the packages).
+**regionalFormat:** 0.91 defaults it to `'auto'` (spreadsheet numbers, dates, month names and charts follow the browser language). The
+viewer now passes `regionalFormat: "en-US"` (`static/viewer/viewer.js`, `open()`), so the output is the same as before for every
+user and does not depend on the browser; a customer who wants local formats can be given an option later. `useGoogleFonts` (removed
+from the types) is not used by the module (test `test_03c`). `tests/test_engine.py`: new chunk names, check of the pin. No model,
+view or migration change. Details: `docs/SILURUS_PATCHES.md`.
+
 ## 2026-11-18 - 17.0.1.1.2 - Ecosystem cards in the listing (#97)
 
 Listing only: a "More modules of the preview family" section with cards of the other modules (relative store links, icons in `static/description/img/`). No code change.

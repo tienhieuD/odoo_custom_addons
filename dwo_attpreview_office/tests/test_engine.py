@@ -512,9 +512,9 @@ class TestOfficeRoutes(_AssetRouteWithoutTestCookie, HttpCase):
         self.assertIn("javascript", mjs.headers["Content-Type"])
         # the legacy add-on: modules, wasm, shared chunk and the companion runtime next to them
         # and the OpenDocument add-on (#84): same companion runtime
-        for name in ("doc.mjs", "xls.mjs", "ppt.mjs", "internal-companion.mjs", "legacy-source-DmlTJjiH.js",
+        for name in ("doc.mjs", "xls.mjs", "ppt.mjs", "internal-companion.mjs", "legacy-source-CCQISkol.js",
                      "legacy-doc-source-module.mjs", "legacy-xls-source-module.mjs", "legacy-ppt-source-module.mjs",
-                     "odt.mjs", "ods.mjs", "odp.mjs", "odf-source-Cee46vyi.js", "odt-source-module.mjs",
+                     "odt.mjs", "ods.mjs", "odp.mjs", "odf-source-DDW5lJYQ.js", "odt-source-module.mjs",
                      "ods-source-module.mjs", "odp-source-module.mjs"):
             res = self.url_open(base + "lib/c2lsdXJ1cw/" + name)
             self.assertEqual(res.status_code, 200, name)
@@ -557,6 +557,8 @@ class TestOfficeRoutes(_AssetRouteWithoutTestCookie, HttpCase):
         # silurus 0.90: any value of the deprecated useGoogleFonts logs a warning; no `fonts` source = no web font
         self.assertNotIn("useGoogleFonts", js)
         self.assertNotIn("googleFonts", js)
+        # silurus 0.91: regionalFormat defaults to 'auto' (browser language); pinned to keep the en-US output
+        self.assertIn('regionalFormat: "en-US"', js)
 
     def test_03d_find_bar_in_the_viewer(self):
         # search bar and magnifier button; the library search API, not the browser's find (the page is canvas)
