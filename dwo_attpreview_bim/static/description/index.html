@@ -1,215 +1,124 @@
 <section class="oe_container">
 <div class="container">
 
-    <div class="text-center pt-5 pb-3 border-bottom">
-        <h1 class="font-weight-bold mt-0 mb-2" style="font-size: 30px; color: #1B2A48;">Secure BIM Preview: IFC models</h1>
-        <p class="font-weight-bold mb-2" style="font-size: 18px; color: #1B2A48;">Open IFC building models right inside Odoo.</p>
-        <p class="mb-4" style="font-size: 15px;">Orbit around a building, hide storeys and read the properties of any element, from the chatter or a file field.</p>
+    <div class="text-center pt-5 pb-4">
+        <h1 class="font-weight-bold mt-0 mb-3" style="font-size: 44px; color: #141414;">Walk around the building.</h1>
+        <p class="mx-auto mb-0" style="font-size: 19px; color: #5E5E5E;">Orbit an IFC model, hide storeys and read the properties of any element.</p>
     </div>
 
-    <div class="my-5">
-        <p class="mb-4" style="font-size: 17px;">Click an IFC file in the chatter or in a file field and the model opens in a large dialog. Drag to orbit, scroll to zoom. The <strong>Structure</strong> panel lists the project, site, building and storeys with a switch to show or hide each one. Click an element to highlight it and read its type, its GlobalId and its property sets. Works with the free <strong>Secure Attachment Preview</strong> module, installed automatically.</p>
-        <div class="text-center mb-4">
-            <img src="flow.png" alt="How it works: click an IFC file, Odoo checks the access rights and the size, the file goes to a sandboxed viewer frame, and the model is read and drawn in your browser" class="img-fluid rounded shadow-sm"/>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">A building with its storeys.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Walls, slabs, columns and windows with the colours stored in the file.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshots/01-ifc-building.webp" alt="An IFC building model shown in 3D" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Click an element, read it.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Its type, name, GlobalId and property sets.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="screenshots/02-ifc-properties.webp" alt="An IFC element highlighted with its properties in a side panel" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Hide a storey.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Untick it to look inside the one below.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshots/03-ifc-hide-storey.webp" alt="An IFC building with the top storey hidden" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-4" style="font-size: 30px; color: #1B2A48;">Key Features</h2>
+    <h2 class="font-weight-bold text-center mb-5" style="font-size: 32px; color: #141414; margin-top: 72px;">All the features done right.</h2>
     <div class="row">
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">3D view with the colours of the model</h4>
-                    <p class="mb-0" style="font-size: 14px;">Walls, slabs, columns, windows and the rest are drawn with the colours and the transparency stored in the file.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Structure panel</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Project, site, building and storeys as a tree.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Building structure</h4>
-                    <p class="mb-0" style="font-size: 14px;">Project, site, building and storeys as a tree; untick a storey to look inside the one below.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Model colours</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Colours and transparency from the file.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Element properties</h4>
-                    <p class="mb-0" style="font-size: 14px;">Click an element to highlight it and see its type, name, GlobalId and its property sets.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">IFC2x3 and IFC4</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Export from Revit or ArchiCAD to IFC.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Files never leave your server</h4>
-                    <p class="mb-0" style="font-size: 14px;">The viewer is bundled in the module and runs in a sandboxed frame with no network access. Nothing is uploaded to a conversion service, a CDN or any other site.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Size limit you control</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">100 MB by default, in Settings.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Same rights as Odoo</h4>
-                    <p class="mb-0" style="font-size: 14px;">A user can preview a file only if Odoo lets them read that attachment or record. The check is made again when the file is handed to the viewer.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Never leaves your server</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">The viewer runs in a sandboxed frame with no network access.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Size limits you control</h4>
-                    <p class="mb-0" style="font-size: 14px;">Each group of file types has its own limit in Settings, so a large model does not slow the server.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Same rights as Odoo</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Only people who can read the file can preview it.</p>
             </div>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">A Building with Its Storeys</h2>
-    <div class="text-center mb-4">
-        <img src="screenshots/01-ifc-building.png" alt="A two-storey office building model with the structure tree on the left" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">More Screens</h2>
-    <ul class="nav nav-tabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link active" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_bim_shots_props" role="tab" aria-controls="dwo_ap_bim_shots_props" aria-selected="true">Properties</a>
+    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #141414;">Good to know</h2>
+    <ul class="nav mb-2" role="tablist">
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark active" data-toggle="tab" data-bs-toggle="tab" href="#apb_limits" role="tab" aria-controls="apb_limits" aria-selected="true" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Limitations</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_bim_shots_storey" role="tab" aria-controls="dwo_ap_bim_shots_storey" aria-selected="false">Hide a storey</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#apb_install" role="tab" aria-controls="apb_install" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Install</a>
+        </li>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#apb_faq" role="tab" aria-controls="apb_faq" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">FAQ</a>
+        </li>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#apb_family" role="tab" aria-controls="apb_family" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">More engines</a>
         </li>
     </ul>
-    <div class="tab-content border border-top-0 rounded-bottom p-4 mb-5">
-        <div class="tab-pane fade show active" id="dwo_ap_bim_shots_props" role="tabpanel">
-            <div class="text-center mb-3">
-                <img src="screenshots/02-ifc-properties.png" alt="A wall highlighted in orange with its type, GlobalId and property set on the right" class="img-fluid rounded shadow"/>
-            </div>
+    <div class="tab-content border p-4 mb-5" style="border-radius: 24px;">
+        <div class="tab-pane fade show active" id="apb_limits" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;"><strong>IFC only.</strong> IFC files (IFC2x3 and IFC4) that web-ifc can read. Compressed ifczip and ifcxml files are not opened. Revit (rvt) and SketchUp (skp) files are not opened: export the model to IFC, or to GLB for Secure 3D Preview.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Large models take time.</strong> The limit is 100 MB by default. A large model uses the memory of the computer of the person who opens it.</p>
         </div>
-        <div class="tab-pane fade" id="dwo_ap_bim_shots_storey" role="tabpanel">
-            <div class="text-center mb-3">
-                <img src="screenshots/03-ifc-hide-storey.png" alt="The first floor switched off in the tree to look into the ground floor" class="img-fluid rounded shadow"/>
-            </div>
+        <div class="tab-pane fade" id="apb_install" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;">The module depends on Secure Attachment Preview (<code>dwo_attpreview_core</code>, free), installed automatically. No Python library to add, no converter and no internet access needed.</p>
+            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>dwo_attpreview_bim</code> folder into an add-ons path of your Odoo server. 2. Restart Odoo, update the apps list and install <strong>Secure BIM Preview</strong>. 3. Click an IFC file in the chatter or in a file field.</p>
         </div>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">More Modules of the Preview Family</h2>
-    <p class="mb-4" style="font-size: 16px;">Secure Attachment Preview works with separate preview engines. Each one adds the file types of its own family; they all follow the same access rules and keep your files on your Odoo server.</p>
-    <div class="row">
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_core.png" alt="Secure Attachment Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Attachment Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">PDF, images, video and audio in a large dialog. Free; add engines for more file types.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/19.0/dwo_attpreview_core">View module</a>
-                </div>
-            </div>
+        <div class="tab-pane fade" id="apb_faq" role="tabpanel">
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Which files does it open?</h4>
+            <p class="mb-2" style="font-size: 14px;">IFC files (IFC2x3 and IFC4) that web-ifc can read. Models made in Revit, ArchiCAD and similar tools can be exported to IFC.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Can it open Revit (rvt) or SketchUp (skp) files?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. Export the model to IFC, or to GLB for the Secure 3D Preview module.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Is anything sent to another server?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. The model is read and drawn in your browser, in a sandboxed frame with no network access.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">How large can a file be?</h4>
+            <p class="mb-2" style="font-size: 14px;">100 MB by default; change it in Settings.</p>
         </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_office.png" alt="Secure Office Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Office Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open Word, Excel and PowerPoint files without leaving Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/19.0/dwo_attpreview_office">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_mail.png" alt="Secure Email Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Email Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Read saved emails without leaving Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/19.0/dwo_attpreview_mail">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_archive.png" alt="Secure Archive Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Archive Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Browse archives in Odoo without extracting them.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/19.0/dwo_attpreview_archive">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_text.png" alt="Secure Text &amp; Code Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Text & Code Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Raw text, rendered preview and tree view for text files in Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/19.0/dwo_attpreview_text">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_3d.png" alt="Secure 3D Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure 3D Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open 3D models and CAD solids right inside Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/19.0/dwo_attpreview_3d">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_cad.png" alt="Secure CAD Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure CAD Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open DXF drawings right inside Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/19.0/dwo_attpreview_cad">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_dwg.png" alt="Secure DWG Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure DWG Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open AutoCAD DWG drawings right inside Odoo, free.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/19.0/dwo_attpreview_dwg">View module</a>
-                </div>
-            </div>
+        <div class="tab-pane fade" id="apb_family" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;">Secure Attachment Preview works with separate preview engines. Each one adds the file types of its own family: <strong>Secure Office Preview</strong>, <strong>Secure Text &amp; Code Preview</strong>, <strong>Secure Email Preview</strong>, <strong>Secure Archive Preview</strong>, <strong>Secure 3D Preview</strong>, <strong>Secure CAD Preview</strong>, <strong>Secure DWG Preview</strong>. They all follow the same access rules and keep your files on your Odoo server.</p>
         </div>
     </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">Frequently Asked Questions</h2>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Which files does it open?</h4>
-        <p class="mb-0" style="font-size: 14px;">IFC files (IFC2x3 and IFC4) that web-ifc can read. Compressed ifczip and ifcxml files are not opened. Models made in Revit, ArchiCAD and similar tools can be exported to IFC.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Can it open Revit (rvt) or SketchUp (skp) files?</h4>
-        <p class="mb-0" style="font-size: 14px;">No. Export the model to IFC, or to GLB for the Secure 3D Preview module.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Is anything sent to another server?</h4>
-        <p class="mb-0" style="font-size: 14px;">No. The model is read and drawn in your browser, in a sandboxed frame with no network access.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">How large can a file be?</h4>
-        <p class="mb-0" style="font-size: 14px;">100 MB by default; change it in Settings. Large models take time to open and use the memory of the computer of the person who opens them.</p>
-    </div></div>
 
     <div class="mt-5">
         <p class="text-muted mb-0" style="font-size: 13px;"><strong>Keywords:</strong> ifc preview, preview ifc, ifc viewer, bim preview, preview bim, bim viewer, building model viewer, revit ifc, archicad ifc, attachment preview</p>
     </div>
-    <div class="text-center rounded p-4 mt-5 mb-3" style="border: 2px solid #2F4B7C;">
-        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #2F4B7C;">Look inside a building model without BIM software.</p>
-        <p class="mb-2" style="font-size: 15px;">IFC models with storeys and properties, drawn in your browser. Works with Odoo Community and Enterprise.</p>
+    <div class="text-center mt-5 mb-3" style="background-color: #F3F3F3; border-radius: 24px; padding: 32px 24px;">
+        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #141414;">The model, one click away.</p>
+        <p class="mb-2" style="font-size: 15px;">Install it and click an IFC file.</p>
         <p class="text-muted mb-0" style="font-size: 13px;">Developed by DuoTEK</p>
         <p class="text-muted mt-1 mb-0" style="font-size: 13px;">Questions or support: <a href="mailto:hello@duotek.io.vn">hello@duotek.io.vn</a></p>
     </div>
