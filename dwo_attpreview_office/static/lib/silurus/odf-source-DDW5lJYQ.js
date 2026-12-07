@@ -19,7 +19,7 @@ function r(e, t) {
 }
 //#endregion
 //#region ../../src/companion-version.ts
-var i = "0.91.1", a = {
+var i = "0.91.2", a = {
 	wasmUrl: /* @__PURE__ */ new Set([
 		"http:",
 		"https:",

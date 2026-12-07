@@ -5,14 +5,14 @@
 
 | Package (npm, MIT) | Version | Used for | Local patch |
 |---|---|---|---|
-| `@silurus/ooxml` | 0.91.1 | docx, xlsx, pptx (and their variants), csv, tsv | `0003` (xlsx search highlight speed; re-applied on the minified chunk) |
-| `@silurus/ooxml-legacy-office` | 0.91.1 | doc, xls, ppt (optional add-on) | `0002` (relative import) |
-| `@silurus/ooxml-opendocument` | 0.91.1 | odt, ods, odp and ott, ots, otp (optional add-on, since 19.0.1.1.0, #84) | `0002` (relative import) |
+| `@silurus/ooxml` | 0.91.2 | docx, xlsx, pptx (and their variants), csv, tsv | `0003` (xlsx search highlight speed; re-applied on the minified chunk) |
+| `@silurus/ooxml-legacy-office` | 0.91.2 | doc, xls, ppt (optional add-on) | `0002` (relative import) |
+| `@silurus/ooxml-opendocument` | 0.91.2 | odt, ods, odp and ott, ots, otp (optional add-on, since 19.0.1.1.0, #84) | `0002` (relative import) |
 
 | Item | Value |
 |---|---|
-| Upstream | https://github.com/yukiyokotani/office-open-xml-viewer, tag `v0.91.1` |
-| Licences | `LICENSE` (main library), `LICENSE.ooxml-legacy-office`, `LICENSE.ooxml-opendocument`; Rust crate notices in `THIRD_PARTY_NOTICES.md`, `THIRD_PARTY_NOTICES.ooxml-legacy-office.md`, `THIRD_PARTY_NOTICES.ooxml-opendocument.md` (all copied unchanged from the 0.91.1 packages; not served by the asset route) |
+| Upstream | https://github.com/yukiyokotani/office-open-xml-viewer, tag `v0.91.2` |
+| Licences | `LICENSE` (main library), `LICENSE.ooxml-legacy-office`, `LICENSE.ooxml-opendocument`; Rust crate notices in `THIRD_PARTY_NOTICES.md`, `THIRD_PARTY_NOTICES.ooxml-legacy-office.md`, `THIRD_PARTY_NOTICES.ooxml-opendocument.md` (all copied unchanged from the 0.91.2 packages; not served by the asset route) |
 | Patches | `patches/silurus/0002-addons-relative-companion-import.patch`, `patches/silurus/0003-xlsx-find-overlay-visible-matches-only.patch` |
 | Files | only the files reachable from the entries the viewer imports (see "Upgrade" step 3): 161 files (plus the 6 licence/notice files), about 25 MB (the wasm parsers are loaded only when a file of their type is opened) |
 
@@ -24,17 +24,18 @@
 - **0.90.1** (19.0.1.1.1, #94): compatible patch release (Word: a table without rows no longer fails with "Document page budget exceeded"; page/column breaks in header, footer, footnote, endnote no longer give "Unsupported story block"; a relative `wasmUrl` resolves against `document.baseURI`). Patches `0002` and `0003` re-applied by hand on the new hashed chunks (`legacy-source-DmlTJjiH.js`, `odf-source-Cee46vyi.js`, `xlsx-CW8XwM_M.js`); the code around both is unchanged, so the patch bodies are the same. The stock `internal-companion.mjs` already carries `"0.90.1"`. No new bare import, no CSP change; the selection walk gives the same 153 files as for 0.90.0 (only hashes changed).
 
 - **0.91.1** (19.0.1.1.4, 17/18/20.0.1.1.3): upgrade from 0.90.1 (0.90.2, 0.91.0, 0.91.1: layout fixes for Word, PowerPoint, Excel and charts, `regionalFormat`, Word page backgrounds and footnotes, classic chart renderer loaded on demand; `useGoogleFonts` removed from the types, never passed by the viewer). Patches `0002` and `0003` re-applied on the new chunks (`legacy-source-XBrZgYPQ.js`, `odf-source-DtIRUExK.js`, `xlsx--7W_PZ4F.js`); neither is merged upstream. The xlsx chunk is now minified on one line (the old ones were pretty-printed), the code of `updateOverlay()` is the same. Files: 161 + 6 notices (the library has more chunks: split xlsx, `classic-chart-module`, `chart-ex.mjs`). **`regionalFormat`** now defaults to `'auto'` (browser language): the viewer pins `regionalFormat: "en-US"` in `open()` (`opts`), so spreadsheet numbers/dates and charts look the same for every user and as before. A test (`test_03c`) checks the pin.
+- **0.91.2** (16.0.1.1.4): patch release of 0.91.1 (Excel Ctrl+C on non-Latin keyboards, copy without the async Clipboard API; Word: note and table-cell layout fixes, a long table with drawings in cells loads in near-linear time, page breaks in a text frame). No migration. Same two local patches, re-applied on the renamed chunks (`legacy-source-CCQISkol.js`, `odf-source-DDW5lJYQ.js`, `xlsx-Bl2d5TqM.js`).
 
 ## Patch `0002`: relative import of the companion runtime (legacy and OpenDocument add-ons)
 
 | Item | Value |
 |---|---|
-| Files | `legacy-source-XBrZgYPQ.js` (legacy add-on), `odf-source-DtIRUExK.js` (OpenDocument add-on): one string each |
-| Next to them | `internal-companion.mjs`, copied unchanged from the stock `@silurus/ooxml@0.91.1` `dist` (it imports `model-source-DBrDU5GL.js` of the same build) |
+| Files | `legacy-source-CCQISkol.js` (legacy add-on), `odf-source-DDW5lJYQ.js` (OpenDocument add-on): one string each |
+| Next to them | `internal-companion.mjs`, copied unchanged from the stock `@silurus/ooxml@0.91.2` `dist` (it imports `model-source-DBrDU5GL.js` of the same build) |
 
 **What is patched.** Both add-ons import the companion runtime by a bare specifier, `"@silurus/ooxml/internal/companion"`. A page without an import map cannot resolve it, and the viewer CSP has no `'unsafe-inline'` for scripts, so an inline import map is refused. The patch changes it to `"./internal-companion.mjs"`.
 
-**Version check.** `internal-companion.mjs` compares two hard-coded strings (`"0.91.1"` and `"ooxml-model-source-module/v2"`) with what the add-on declares; it does not measure the viewer actually loaded. A mismatched pair fails with `companion-runtime-mismatch`. **The add-ons must be upgraded together with `@silurus/ooxml`** (same version number; the chunk names carry hashes).
+**Version check.** `internal-companion.mjs` compares two hard-coded strings (`"0.91.2"` and `"ooxml-model-source-module/v2"`) with what the add-on declares; it does not measure the viewer actually loaded. A mismatched pair fails with `companion-runtime-mismatch`. **The add-ons must be upgraded together with `@silurus/ooxml`** (same version number; the chunk names carry hashes).
 
 **Other `@silurus/` strings.** `source-*.js` of the main library contains `Symbol.for("@silurus/ooxml/font-source")` and `Symbol.for("@silurus/ooxml/font-resolver-ids")`: these are symbol names, not imports; nothing to patch.
 
@@ -42,10 +43,10 @@
 
 | Item | Value |
 |---|---|
-| File | `xlsx--7W_PZ4F.js` (built output; minified on one line since 0.91), `updateOverlay()` of the XLSX find overlay |
+| File | `xlsx-Bl2d5TqM.js` (built output; minified on one line since 0.91), `updateOverlay()` of the XLSX find overlay |
 | Upstream | not reported yet |
 
-**What was wrong.** After `findText()`, each match of the current sheet got its own absolutely positioned `<div>`, appended one by one, while `cellRect()` reads the layout (`canvasArea.clientWidth`) for every match: the layout is recomputed after each append, so the time grows with the square of the match count. Measured on 0.89.11 with a 100,000-row sheet: 11,112 matches took 70 s for `findText` and 37 s more for `findNext`; 100,000 matches never finished. The code is unchanged up to 0.91.1.
+**What was wrong.** After `findText()`, each match of the current sheet got its own absolutely positioned `<div>`, appended one by one, while `cellRect()` reads the layout (`canvasArea.clientWidth`) for every match: the layout is recomputed after each append, so the time grows with the square of the match count. Measured on 0.89.11 with a 100,000-row sheet: 11,112 matches took 70 s for `findText` and 37 s more for `findNext`; 100,000 matches never finished. The code is unchanged up to 0.91.2.
 
 **What the patch does.** Skips the matches outside the visible area (no box; the cell is not drawn anyway) and appends the boxes through a single `DocumentFragment`. Search results, counts and navigation are unchanged. The new local names start with `dwo` (`dwoW`, `dwoH`, `dwoFrag`): a one-letter name could shadow a minified helper of the chunk (in 0.90.0 the frozen-pane helper is called `F`, the name the 0.89.11 patch used for the fragment, which would have thrown a ReferenceError). Tour `dwo_attpreview_office_tour_find_xlsx_big` (100,000 matches) must pass.
 
