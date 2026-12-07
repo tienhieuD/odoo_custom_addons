@@ -7,6 +7,7 @@
         <xpath expr="//script[last()]" position="after">
             <script type="text/javascript" src="/dwo_listview_header_filter/static/src/js/filter_logic.js"/>
             <script type="text/javascript" src="/dwo_listview_header_filter/static/src/js/filter_popover.js"/>
+            <script type="text/javascript" src="/dwo_listview_header_filter/static/src/js/favorite_state.js"/>
             <script type="text/javascript" src="/dwo_listview_header_filter/static/src/js/adapter.js"/>
             <script type="text/javascript" src="/dwo_listview_header_filter/static/src/js/header_filter.js"/>
         </xpath>
@@ -15,6 +16,7 @@
     <template id="assets_tests" name="List Header Filter tours" inherit_id="web.assets_tests">
         <xpath expr="." position="inside">
             <script type="text/javascript" src="/dwo_listview_header_filter/static/tests/tours/header_filter_tour.js"/>
+            <script type="text/javascript" src="/dwo_listview_header_filter/static/tests/tours/favorite_tour.js"/>
         </xpath>
     </template>
 </odoo>
