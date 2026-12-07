@@ -22,7 +22,7 @@
     'data': [
         'views/assets.xml',
     ],
-    "images": ['static/description/banner.png', 'static/description/theme_screenshot.png'],
+    "images": ['static/description/banner.png'],
     'price': 18.44,
     'currency': 'EUR',
     'external_dependencies': {}
