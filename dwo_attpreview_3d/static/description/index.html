@@ -1,236 +1,155 @@
 <section class="oe_container">
 <div class="container">
 
-    <div class="text-center pt-5 pb-3 border-bottom">
-        <h1 class="font-weight-bold mt-0 mb-2" style="font-size: 30px; color: #1B2A48;">Secure 3D Preview: STL, STEP, OBJ, GLB, 3DM</h1>
-        <p class="font-weight-bold mb-2" style="font-size: 18px; color: #1B2A48;">Open 3D models and CAD solids right inside Odoo.</p>
-        <p class="mb-4" style="font-size: 15px;">Rotate, zoom and inspect STL, OBJ, GLB, GLTF, 3MF, PLY, FBX, DAE, STEP, IGES and Rhino 3DM files from the chatter or a file field.</p>
+    <div class="text-center pt-5 pb-4">
+        <h1 class="font-weight-bold mt-0 mb-3" style="font-size: 44px; color: #141414;">Turn the model around.</h1>
+        <p class="mx-auto mb-0" style="font-size: 19px; color: #5E5E5E;">Rotate, zoom and inspect 3D models and CAD solids right inside Odoo.</p>
     </div>
 
-    <div class="my-5">
-        <p class="mb-4" style="font-size: 17px;">Click a 3D file in the chatter or in a file field and it opens in a large dialog. Drag to rotate, scroll to zoom, right-drag to pan. The toolbar fits the model in the view, switches the wireframe, a grid, the axes and a dark background, and shows the triangle count and the size of the model. Works with the free <strong>Secure Attachment Preview</strong> module, installed automatically.</p>
-        <div class="text-center mb-4">
-            <img src="flow.png" alt="How it works: click a 3D file, Odoo checks the access rights and the size, the file goes to a sandboxed viewer frame, and the model is drawn in your browser" class="img-fluid rounded shadow-sm"/>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">A mesh from a 3D printer.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">Drag to rotate, scroll to zoom, right-drag to pan.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshots/01-stl-gear.webp" alt="An STL gear shown in the 3D preview dialog" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 order-md-2">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">STEP and IGES solids.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">The solids become meshes in your browser, with the colours of the file.</p>
+        </div>
+        <div class="col-md-7 mb-3 order-md-1">
+            <img src="screenshots/03-step-part.webp" alt="A STEP part shown with its colours in the preview" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
+        </div>
+    </div>
+    <div class="row align-items-center" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="col-md-5 mb-3 ">
+            <h3 class="font-weight-bold mt-0 mb-3" style="font-size: 28px; color: #141414;">Wireframe, grid and axes.</h3>
+            <p class="mb-0" style="font-size: 17px; color: #5E5E5E;">See the structure of a model, with its size and triangle count.</p>
+        </div>
+        <div class="col-md-7 mb-3 ">
+            <img src="screenshots/02-glb-wireframe.webp" alt="A GLB model shown as a wireframe" class="img-fluid" style="border: 1px solid #E0E0E0; border-radius: 16px;"/>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-4" style="font-size: 30px; color: #1B2A48;">Key Features</h2>
+    <h2 class="font-weight-bold text-center mb-5" style="font-size: 32px; color: #141414; margin-top: 72px;">All the features done right.</h2>
     <div class="row">
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Eleven formats</h4>
-                    <p class="mb-0" style="font-size: 14px;">STL (binary and ASCII), OBJ, GLB, GLTF with the data inside, 3MF, PLY (also point clouds), FBX, DAE, STEP and STP, IGES and IGS, and Rhino 3DM.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Eleven formats</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">STL, OBJ, GLB, GLTF, 3MF, PLY, FBX, DAE, STEP, IGES, 3DM.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">CAD solids from STEP and IGES</h4>
-                    <p class="mb-0" style="font-size: 14px;">Open CASCADE turns the solids and surfaces into meshes in your browser, with the colours of the file. Loaded only when such a file is opened.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Fit and reset</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Reset view fits the model. Z-up models are turned upright.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Orbit, zoom, wireframe</h4>
-                    <p class="mb-0" style="font-size: 14px;">Reset view, wireframe, grid, axes and a dark background. Models stored with Z up are turned upright.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Dark background</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Switch it on for light models.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Files never leave your server</h4>
-                    <p class="mb-0" style="font-size: 14px;">The viewer is bundled in the module and runs in a sandboxed frame with no network access. Nothing is uploaded to a conversion service, a CDN or any other site.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Size limits you control</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">One limit per group of file types, in Settings.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Same rights as Odoo</h4>
-                    <p class="mb-0" style="font-size: 14px;">A user can preview a file only if Odoo lets them read that attachment or record. The check is made again when the file is handed to the viewer.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Never leaves your server</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">The viewer runs in a sandboxed frame with no network access.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body">
-                    <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #1B2A48;">Size limits you control</h4>
-                    <p class="mb-0" style="font-size: 14px;">Each group of file types has its own limit in Settings, so a large model does not slow the server.</p>
-                </div>
+            <div class="h-100" style="border: 1px solid #E0E0E0; border-radius: 24px; padding: 24px;">
+                <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 18px; color: #141414;">Same rights as Odoo</h4>
+                <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Only people who can read the file can preview it.</p>
             </div>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">A Mesh from a 3D Printer</h2>
-    <div class="text-center mb-4">
-        <img src="screenshots/01-stl-gear.png" alt="A spur gear loaded from an STL file in the preview dialog, with a toolbar and the triangle count" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">STEP and IGES Solids</h2>
-    <div class="text-center mb-4">
-        <img src="screenshots/03-step-part.png" alt="A rounded cube loaded from a STEP file, turned with the mouse" class="img-fluid rounded shadow"/>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">More Screens</h2>
-    <ul class="nav nav-tabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link active" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_3d_shots_wire" role="tab" aria-controls="dwo_ap_3d_shots_wire" aria-selected="true">Wireframe</a>
+    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #141414;">Good to know</h2>
+    <ul class="nav mb-2" role="tablist">
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark active" data-toggle="tab" data-bs-toggle="tab" href="#ap3_limits" role="tab" aria-controls="ap3_limits" aria-selected="true" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Limitations</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_3d_shots_rhino" role="tab" aria-controls="dwo_ap_3d_shots_rhino" aria-selected="false">Rhino 3DM</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#ap3_install" role="tab" aria-controls="ap3_install" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Install</a>
         </li>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link" data-toggle="tab" data-bs-toggle="tab" href="#dwo_ap_3d_shots_ply" role="tab" aria-controls="dwo_ap_3d_shots_ply" aria-selected="false">PLY with colours</a>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#ap3_faq" role="tab" aria-controls="ap3_faq" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">FAQ</a>
+        </li>
+        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
+            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#ap3_family" role="tab" aria-controls="ap3_family" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">More engines</a>
         </li>
     </ul>
-    <div class="tab-content border border-top-0 rounded-bottom p-4 mb-5">
-        <div class="tab-pane fade show active" id="dwo_ap_3d_shots_wire" role="tabpanel">
-            <div class="text-center mb-3">
-                <img src="screenshots/02-glb-wireframe.png" alt="A glb gear shown as a wireframe to inspect the mesh" class="img-fluid rounded shadow"/>
-            </div>
+    <div class="tab-content border p-4 mb-5" style="border-radius: 24px;">
+        <div class="tab-pane fade show active" id="ap3_limits" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;"><strong>GLTF with separate files.</strong> A .gltf that refers to separate .bin or image files cannot work, because the viewer receives one file. Use a .glb, or a .gltf with the data inside. The preview says so.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Textures.</strong> Colours and materials stored in the file are shown. Textures kept in separate files next to a model are not loaded.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Rhino files.</strong> Meshes and the render meshes that Rhino saves with solids are shown. A solid saved without a render mesh shows nothing, and the preview says the file has nothing to show.</p>
+            <p class="mb-2" style="font-size: 14px;"><strong>Size.</strong> Defaults: 50 MB for meshes and scenes, 25 MB for STEP and IGES, 50 MB for 3DM. A larger file is not previewed and can be downloaded.</p>
         </div>
-        <div class="tab-pane fade" id="dwo_ap_3d_shots_rhino" role="tabpanel">
-            <div class="text-center mb-3">
-                <img src="screenshots/04-3dm-dark.png" alt="Three coloured objects from a Rhino file on a dark background" class="img-fluid rounded shadow"/>
-            </div>
+        <div class="tab-pane fade" id="ap3_install" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;">The module depends on Secure Attachment Preview (<code>dwo_attpreview_core</code>, free), installed automatically. No Python library to add, no converter and no internet access needed.</p>
+            <p class="mb-2" style="font-size: 14px;">1. Copy the <code>dwo_attpreview_3d</code> folder into an add-ons path of your Odoo server. 2. Restart Odoo, update the apps list and install <strong>Secure 3D Preview</strong>. 3. Click a 3D file in the chatter or in a file field.</p>
         </div>
-        <div class="tab-pane fade" id="dwo_ap_3d_shots_ply" role="tabpanel">
-            <div class="text-center mb-3">
-                <img src="screenshots/05-ply-colours.png" alt="A ply gear with vertex colours and a grid under it" class="img-fluid rounded shadow"/>
-            </div>
+        <div class="tab-pane fade" id="ap3_faq" role="tabpanel">
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Which files does it open?</h4>
+            <p class="mb-2" style="font-size: 14px;">STL, OBJ, GLB, GLTF, 3MF, PLY, FBX, DAE, STEP (stp), IGES (igs) and 3DM.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Is anything sent to another server?</h4>
+            <p class="mb-2" style="font-size: 14px;">No. Even the STEP and Rhino readers run in your browser, from files of the module.</p>
+            <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">How are STEP and IGES shown?</h4>
+            <p class="mb-2" style="font-size: 14px;">Open Cascade turns the solids and surfaces into meshes in your browser, with the colours of the file. It is loaded only when such a file is opened.</p>
         </div>
-    </div>
-
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">More Modules of the Preview Family</h2>
-    <p class="mb-4" style="font-size: 16px;">Secure Attachment Preview works with separate preview engines. Each one adds the file types of its own family; they all follow the same access rules and keep your files on your Odoo server.</p>
-    <div class="row">
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_core.png" alt="Secure Attachment Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Attachment Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">PDF, images, video and audio in a large dialog. Free; add engines for more file types.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_core">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_office.png" alt="Secure Office Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Office Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open Word, Excel and PowerPoint files without leaving Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_office">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_mail.png" alt="Secure Email Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Email Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Read saved emails without leaving Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_mail">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_archive.png" alt="Secure Archive Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Archive Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Browse archives in Odoo without extracting them.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_archive">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_text.png" alt="Secure Text &amp; Code Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure Text & Code Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Raw text, rendered preview and tree view for text files in Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_text">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_cad.png" alt="Secure CAD Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure CAD Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open DXF drawings right inside Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_cad">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_dwg.png" alt="Secure DWG Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure DWG Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open AutoCAD DWG drawings right inside Odoo, free.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_dwg">View module</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100" style="border-top: 4px solid #2E86AB;">
-                <div class="card-body text-center">
-                    <img src="img/eco_bim.png" alt="Secure BIM Preview" class="img-fluid mb-2" width="64"/>
-                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Secure BIM Preview</h4>
-                    <p class="mb-2" style="font-size: 14px;">Open IFC building models right inside Odoo.</p>
-                    
-                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_bim">View module</a>
-                </div>
-            </div>
+        <div class="tab-pane fade" id="ap3_family" role="tabpanel">
+            <p class="mb-2" style="font-size: 14px;">Secure Attachment Preview works with separate preview engines. Each one adds the file types of its own family: <strong>Secure Office Preview</strong>, <strong>Secure Text &amp; Code Preview</strong>, <strong>Secure Email Preview</strong>, <strong>Secure Archive Preview</strong>, <strong>Secure CAD Preview</strong>, <strong>Secure DWG Preview</strong>, <strong>Secure BIM Preview</strong>. They all follow the same access rules and keep your files on your Odoo server.</p>
         </div>
     </div>
 
-    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #1B2A48;">Frequently Asked Questions</h2>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Which files does it open?</h4>
-        <p class="mb-0" style="font-size: 14px;">STL, OBJ, GLB, GLTF, 3MF, PLY, FBX, DAE, STEP (stp), IGES (igs) and 3DM.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Why does my GLTF file not open?</h4>
-        <p class="mb-0" style="font-size: 14px;">A .gltf file that refers to separate .bin or image files cannot work, because the viewer receives one file. Use a .glb, or a .gltf with the data inside. The preview says so.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Are textures shown?</h4>
-        <p class="mb-0" style="font-size: 14px;">Colours and materials stored in the file are. Textures kept in separate files next to a model are not loaded.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Does a Rhino file always show?</h4>
-        <p class="mb-0" style="font-size: 14px;">Meshes and the render meshes that Rhino saves with solids are shown. A solid saved without a render mesh shows nothing, and the preview says the file has nothing to show.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">Is anything sent to another server?</h4>
-        <p class="mb-0" style="font-size: 14px;">No. Even the STEP and Rhino readers run in your browser, from files of the module.</p>
-    </div></div>
-    <div class="card mb-3"><div class="card-body">
-        <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #1B2A48;">How large can a file be?</h4>
-        <p class="mb-0" style="font-size: 14px;">Each group of formats has a limit in Settings: 50 MB for meshes and scenes, 25 MB for STEP and IGES and 50 MB for 3DM by default. A larger file is not previewed and can be downloaded.</p>
-    </div></div>
+    <div class="mt-5 mb-5" style="background-color: #F3F3F3; border-radius: 24px; padding: 40px 24px 24px 24px;">
+        <h2 class="font-weight-bold text-center mt-0 mb-3" style="font-size: 32px; color: #141414;">See it in action.</h2>
+        <p class="text-center mx-auto mb-4" style="font-size: 17px; color: #5E5E5E;">Two more views of Secure 3D Preview.</p>
+    <div id="ap3_shots" class="carousel slide" data-interval="false" data-bs-interval="false" data-ride="false" data-bs-ride="false">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="border rounded bg-white p-1"><img src="screenshots/04-3dm-dark.webp" alt="A Rhino 3DM model on a dark background" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">1 / 2</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">Rhino 3DM</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">A Rhino model on the dark background.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="border rounded bg-white p-1"><img src="screenshots/05-ply-colours.webp" alt="A PLY model with vertex colours" class="d-block w-100 rounded"/></div>
+                <div class="px-1 pt-3" style="min-height: 120px;">
+                    <p class="mb-1" style="font-size: 13px; font-weight: 600; color: #5E5E5E;">2 / 2</p>
+                    <h4 class="font-weight-bold mt-0 mb-1" style="font-size: 19px; color: #141414;">PLY with colours</h4>
+                    <p class="mb-0" style="font-size: 15px; color: #5E5E5E;">Meshes and point clouds keep the colours stored in the file.</p>
+                </div>
+            </div>
+        </div>
+        <a class="carousel-control-prev" href="#ap3_shots" role="button" data-slide="prev" data-bs-target="#ap3_shots" data-bs-slide="prev">
+            <img src="img/arrow_prev.png" alt="Previous" width="42" height="42"/>
+        </a>
+        <a class="carousel-control-next" href="#ap3_shots" role="button" data-slide="next" data-bs-target="#ap3_shots" data-bs-slide="next">
+            <img src="img/arrow_next.png" alt="Next" width="42" height="42"/>
+        </a>
+    </div>
+    </div>
 
     <div class="mt-5">
         <p class="text-muted mb-0" style="font-size: 13px;"><strong>Keywords:</strong> 3d preview, preview 3d, 3d viewer, 3d model viewer, stl preview, preview stl, stl viewer, step preview, preview step, step viewer, stp viewer, iges viewer, obj viewer, glb viewer, gltf viewer, 3mf preview, 3d print preview, 3dm viewer, rhino viewer, fbx viewer, cad solid viewer, attachment preview</p>
     </div>
-    <div class="text-center rounded p-4 mt-5 mb-3" style="border: 2px solid #2F4B7C;">
-        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #2F4B7C;">Look at 3D models without leaving Odoo.</p>
-        <p class="mb-2" style="font-size: 15px;">Meshes, scenes and CAD solids, drawn in your browser. Works with Odoo Community and Enterprise.</p>
+    <div class="text-center mt-5 mb-3" style="background-color: #F3F3F3; border-radius: 24px; padding: 32px 24px;">
+        <p class="font-weight-bold mt-0 mb-2" style="font-size: 24px; color: #141414;">Look around the part.</p>
+        <p class="mb-2" style="font-size: 15px;">Install it and click a 3D file.</p>
         <p class="text-muted mb-0" style="font-size: 13px;">Developed by DuoTEK</p>
         <p class="text-muted mt-1 mb-0" style="font-size: 13px;">Questions or support: <a href="mailto:hello@duotek.io.vn">hello@duotek.io.vn</a></p>
     </div>
