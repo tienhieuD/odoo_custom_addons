@@ -94,9 +94,6 @@
         <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
             <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#apc_faq" role="tab" aria-controls="apc_faq" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">FAQ</a>
         </li>
-        <li class="nav-item" role="presentation" style="background-color: #6B7280; border-radius: 9999px; margin: 0 8px 8px 0;">
-            <a class="btn btn-outline-dark" data-toggle="tab" data-bs-toggle="tab" href="#apc_family" role="tab" aria-controls="apc_family" aria-selected="false" style="border-radius: 9999px; padding: 8px 20px; margin: 0; font-size: 15px; font-weight: 600;">Engines</a>
-        </li>
     </ul>
     <div class="tab-content border p-4 mb-5" style="border-radius: 24px;">
         <div class="tab-pane fade show active" id="apc_limits" role="tabpanel">
@@ -120,9 +117,6 @@
             <p class="mb-2" style="font-size: 14px;">Add the Secure Office Preview engine to your addons, then tick it in Settings, Attachment Preview and save.</p>
             <h4 class="font-weight-bold mt-0 mb-3" style="font-size: 18px; color: #141414;">Does it change Odoo's download or upload buttons?</h4>
             <p class="mb-2" style="font-size: 14px;">No. It only adds a Preview button; the existing buttons keep working as before.</p>
-        </div>
-        <div class="tab-pane fade" id="apc_family" role="tabpanel">
-            <p class="mb-2" style="font-size: 14px;">Secure Attachment Preview works with separate preview engines. Each one adds the file types of its own family: <strong>Secure Office Preview</strong>, <strong>Secure Text &amp; Code Preview</strong>, <strong>Secure Email Preview</strong>, <strong>Secure Archive Preview</strong>, <strong>Secure 3D Preview</strong>, <strong>Secure CAD Preview</strong>, <strong>Secure DWG Preview</strong>, <strong>Secure BIM Preview</strong>. They all follow the same access rules and keep your files on your Odoo server.</p>
         </div>
     </div>
 
@@ -203,6 +197,99 @@
             <img src="img/arrow_next.png" alt="Next" width="42" height="42"/>
         </a>
     </div>
+    </div>
+
+    <h2 class="font-weight-bold mt-5 mb-3" style="font-size: 30px; color: #141414;">The Secure Preview family.</h2>
+    <p class="mb-4" style="font-size: 16px;">Each engine adds the file types of its own family. All of them keep your files on your Odoo server.</p>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
+                <div class="card-body text-center">
+                    <img src="img/eco_dwo_attpreview_office.png" alt="Secure Office Preview" class="img-fluid mb-2" width="64"/>
+                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #141414;">Secure Office Preview</h4>
+                    <p class="mb-2" style="font-size: 14px;">Word, Excel, PowerPoint and OpenDocument files.</p>
+                    
+                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_office">View module</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
+                <div class="card-body text-center">
+                    <img src="img/eco_dwo_attpreview_text.png" alt="Secure Text &amp;amp; Code Preview" class="img-fluid mb-2" width="64"/>
+                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #141414;">Secure Text &amp; Code Preview</h4>
+                    <p class="mb-2" style="font-size: 14px;">Text, code, Markdown, JSON and CSV with highlighting.</p>
+                    
+                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_text">View module</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
+                <div class="card-body text-center">
+                    <img src="img/eco_dwo_attpreview_mail.png" alt="Secure Email Preview" class="img-fluid mb-2" width="64"/>
+                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #141414;">Secure Email Preview</h4>
+                    <p class="mb-2" style="font-size: 14px;">Email files (eml, msg) with their attachments.</p>
+                    
+                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_mail">View module</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
+                <div class="card-body text-center">
+                    <img src="img/eco_dwo_attpreview_archive.png" alt="Secure Archive Preview" class="img-fluid mb-2" width="64"/>
+                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #141414;">Secure Archive Preview</h4>
+                    <p class="mb-2" style="font-size: 14px;">zip, rar, 7z and tar as a folder tree.</p>
+                    
+                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_archive">View module</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
+                <div class="card-body text-center">
+                    <img src="img/eco_dwo_attpreview_3d.png" alt="Secure 3D Preview" class="img-fluid mb-2" width="64"/>
+                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #141414;">Secure 3D Preview</h4>
+                    <p class="mb-2" style="font-size: 14px;">STL, OBJ, GLB, STEP, IGES, 3DM and more.</p>
+                    
+                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_3d">View module</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
+                <div class="card-body text-center">
+                    <img src="img/eco_dwo_attpreview_cad.png" alt="Secure CAD Preview" class="img-fluid mb-2" width="64"/>
+                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #141414;">Secure CAD Preview</h4>
+                    <p class="mb-2" style="font-size: 14px;">DXF drawings with layers.</p>
+                    
+                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_cad">View module</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
+                <div class="card-body text-center">
+                    <img src="img/eco_dwo_attpreview_dwg.png" alt="Secure DWG Preview" class="img-fluid mb-2" width="64"/>
+                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #141414;">Secure DWG Preview</h4>
+                    <p class="mb-2" style="font-size: 14px;">AutoCAD DWG drawings, converted in the browser.</p>
+                    
+                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_dwg">View module</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100" style="border-top: 4px solid #5B8DB8;">
+                <div class="card-body text-center">
+                    <img src="img/eco_dwo_attpreview_bim.png" alt="Secure BIM Preview" class="img-fluid mb-2" width="64"/>
+                    <h4 class="font-weight-bold mt-0 mb-2" style="font-size: 16px; color: #141414;">Secure BIM Preview</h4>
+                    <p class="mb-2" style="font-size: 14px;">IFC building models with properties.</p>
+                    
+                    <a class="btn btn-primary btn-sm" href="/apps/modules/17.0/dwo_attpreview_bim">View module</a>
+                </div>
+            </div>
+        </div>
     </div>
 
     <div class="mt-5">
