@@ -26,7 +26,7 @@
                         <button t-if="this.state.mode === 'record'" type="button"
                                 class="btn btn-light o_split_expand" title="Open in full form view"
                                 aria-label="Open in full form view" t-on-click="() => this.onExpand()">
-                            <i class="fa fa-expand"/>
+                            <i class="oi" data-icon="expand_content"/>
                         </button>
                         <t t-if="this.state.mode === 'empty'">
                             <p class="form-placeholder text-muted fst-italic text-center position-absolute top-50 start-50 translate-middle"

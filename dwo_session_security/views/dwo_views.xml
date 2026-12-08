@@ -96,8 +96,8 @@
                 <field name="state" widget="badge" decoration-warning="state == 'pending'" decoration-success="state == 'approved'" decoration-danger="state in ('rejected', 'expired')"/>
                 <field name="decided_by"/>
                 <field name="decided_at"/>
-                <button name="action_approve" type="object" string="Approve" icon="fa-check" invisible="state != 'pending'"/>
-                <button name="action_reject" type="object" string="Reject" icon="fa-times" invisible="state != 'pending'"/>
+                <button name="action_approve" type="object" string="Approve" icon="check" invisible="state != 'pending'"/>
+                <button name="action_reject" type="object" string="Reject" icon="close" invisible="state != 'pending'"/>
             </list>
         </field>
     </record>

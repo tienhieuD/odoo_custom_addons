@@ -2,7 +2,7 @@
 # Copyright 2026 DuoTEK. Licensed under the Odoo Proprietary License v1.0 (OPL-1).
 {
     "name": "Form Focus Mode",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "live_test_url": "https://demo-formfocus.duotek.io.vn",
     "summary": "Hide the chatter or open it as a drawer, from three buttons next to the pager. Keywords: hide chatter, hide chatter form, chatter hide, remove chatter, disable chatter, collapse chatter, chatter toggle, toggle chatter, show hide chatter, chatter drawer, chatter sidebar, chatter panel, auto chatter, resizable chatter, full screen form view, fullscreen form, full width form, wide form view, form view width, form view layout, maximize form, form focus, focus mode, form view chatter position, chatter right side, chatter width, widescreen form, more space form view.",
     "description": "Three buttons next to the pager of every form view choose the layout, for all your forms: normal "

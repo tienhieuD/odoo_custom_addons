@@ -108,11 +108,12 @@
             button.type = "button";
             button.className = "btn btn-sm border border-start-0 dwo_pwd_btn";
             button.setAttribute("aria-label", "Show or hide the password");
-            button.innerHTML = '<i class="fa fa-eye" aria-hidden="true"></i>';
+            // Odoo 20 draws icons with its own font (no Font Awesome): <i class="oi" data-icon="...">
+            button.innerHTML = '<i class="oi" data-icon="visibility" aria-hidden="true"></i>';
             button.addEventListener("click", function () {
                 var show = field.type === "password";
                 field.type = show ? "text" : "password";
-                button.firstChild.className = show ? "fa fa-eye-slash" : "fa fa-eye";
+                button.firstChild.setAttribute("data-icon", show ? "visibility_off" : "visibility");
             });
             group.appendChild(button);
         }

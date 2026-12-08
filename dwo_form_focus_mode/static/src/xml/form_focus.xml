@@ -5,7 +5,7 @@
             <!-- auto chatter: a bar on the right edge, always there; a click opens the drawer -->
             <button t-if="this.dwoFfmEnabled and this.dwoFfmMode === 'auto' and !this.dwoFfm.drawer" type="button" class="o_dwo_ffm_edge"
                     data-tooltip="Show the chatter" t-on-click.stop="() => this.dwoFfmToggleDrawer()">
-                <i class="fa fa-chevron-left" role="img"/><span class="o_dwo_ffm_edge_label">Auto chatter</span>
+                <i class="oi" data-icon="chevron_backward" role="img"/><span class="o_dwo_ffm_edge_label">Auto chatter</span>
             </button>
             <!-- the dimmed background behind the open drawer: a click on it closes the drawer -->
             <div t-if="this.dwoFfmEnabled and this.dwoFfmMode === 'auto' and this.dwoFfm.drawer" class="o_dwo_ffm_backdrop" t-on-click.stop="() => this.dwoFfmToggleDrawer()"/>
@@ -13,7 +13,7 @@
                  t-on-pointerdown.stop="this.dwoFfmStartResize"/>
             <button t-if="this.dwoFfmEnabled and this.dwoFfmMode === 'auto' and this.dwoFfm.drawer" type="button" class="btn btn-secondary o_dwo_ffm_drawer_close"
                     title="Close the chatter" t-on-click.stop="() => this.dwoFfmToggleDrawer()">
-                <i class="fa fa-times" role="img"/>
+                <i class="oi" data-icon="close" role="img"/>
             </button>
         </xpath>
     </t>
