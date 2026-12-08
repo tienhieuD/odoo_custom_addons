@@ -195,7 +195,7 @@ dwoAddTour("dwo_attpreview_core_tour_engine_popup", {
                 if (/<script/i.test(doc) || /https?:\/\//i.test(doc.replaceAll(location.origin, ""))) {
                     throw new Error("script or remote address in the description");
                 }
-                if (!doc.includes("Read saved emails without leaving Odoo")) {
+                if (!doc.includes("Emails inside emails.")) {
                     throw new Error("the description of the catalog is not shown");
                 }
             },
