@@ -182,6 +182,13 @@ patch(ListRenderer.prototype, {
         onPatched(fitColumns);
     },
 
+    // (a method, not a getter: OWL copies every enumerable key of the renderer into slot contexts, a getter breaks that)
+    // given to the template through ``t-component``: some renderers of Odoo (invoices, purchases...) copy
+    // ``ListRenderer.components`` before this file is loaded, so a component added to that object is missing in them
+    dwoHfComponent() {
+        return DwoHeaderFilter;
+    },
+
     /** The icon is shown on the lists that have a search bar (not on a list inside a form) and on fields that can be filtered. */
     dwoHfEnabled(column) {
         const searchModel = this.env.searchModel;

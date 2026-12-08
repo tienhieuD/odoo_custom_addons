@@ -95,7 +95,7 @@
 
     <t t-name="dwo_listview_header_filter.ListRenderer" t-inherit="web.ListRenderer" t-inherit-mode="extension">
         <xpath expr="//i[hasclass('o_list_sortable_icon')]" position="after">
-            <DwoHeaderFilter t-if="this.dwoHfEnabled(column)" column="column" list="this.props.list"/>
+            <t t-if="this.dwoHfEnabled(column)" t-component="this.dwoHfComponent()" column="column" list="this.props.list"/>
         </xpath>
     </t>
 </templates>
