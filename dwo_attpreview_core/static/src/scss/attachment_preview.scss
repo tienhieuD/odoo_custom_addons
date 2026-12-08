@@ -153,6 +153,22 @@
         max-height: 100%;
         object-fit: contain;
     }
+    // image: zoom with the wheel, move with a drag (see onImageWheel); the zoomed image is clipped, not scrolled
+    &:has(> img.o_dwo_ap_zoom) {
+        overflow: hidden;
+    }
+    > img.o_dwo_ap_zoom {
+        transform-origin: 0 0;
+        cursor: zoom-in;
+        touch-action: none;
+        user-select: none;
+        &.o_dwo_ap_zoomed {
+            cursor: grab;
+        }
+        &.o_dwo_ap_dragging {
+            cursor: grabbing;
+        }
+    }
     > video {
         margin: auto;
         max-width: 100%;
