@@ -26,13 +26,13 @@
                             <iframe t-if="nativeKind === 'pdf'" t-att-src="state.info.url"/>
                             <video t-elif="nativeKind === 'video'" t-att-src="state.info.url" controls="controls"/>
                             <audio t-elif="nativeKind === 'audio'" t-att-src="state.info.url" controls="controls"/>
-                            <img t-else="" t-att-src="state.info.url" t-att-alt="fileName"/>
+                            <img t-else="" t-att-src="state.info.url" t-att-alt="fileName" class="o_dwo_ap_zoom" draggable="false" t-on-wheel="onImageWheel" t-on-pointerdown="onImagePointerDown" t-on-pointermove="onImagePointerMove" t-on-pointerup="onImagePointerUp" t-on-pointercancel="onImagePointerUp" t-on-dblclick="onImageDblClick"/>
                         </t>
                         <t t-elif="state.info.mode === 'rendered'">
                             <t t-if="viewerComponent" t-component="viewerComponent" t-props="viewerProps"/>
                             <iframe t-elif="state.info.type === 'html'" t-att-srcdoc="state.info.content" sandbox=""/>
                             <pre t-elif="state.info.type === 'text'" t-esc="state.info.content"/>
-                            <img t-else="" t-att-src="state.info.data_url" t-att-alt="fileName"/>
+                            <img t-else="" t-att-src="state.info.data_url" t-att-alt="fileName" class="o_dwo_ap_zoom" draggable="false" t-on-wheel="onImageWheel" t-on-pointerdown="onImagePointerDown" t-on-pointermove="onImagePointerMove" t-on-pointerup="onImagePointerUp" t-on-pointercancel="onImagePointerUp" t-on-dblclick="onImageDblClick"/>
                         </t>
                         <div t-else="" class="alert alert-info o_dwo_ap_unavailable">
                             <t t-esc="reason"/>
