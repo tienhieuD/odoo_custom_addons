@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 DuoTEK. Licensed under the Odoo Proprietary License v1.0 (OPL-1). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.dwo.attpreview.design</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="dwo_attpreview_core.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='dwo_attpreview_core']" position="inside">
+                <block title="Design file size limits" name="dwo_attpreview_design_size_block">
+                    <setting id="dwo_attpreview_max_mb_design_psd" string="Photoshop files (PSD, PSB)" help="Larger files are not previewed. Applies to the file you open.">
+                        <div class="mt8"><field name="dwo_attpreview_max_mb_design_psd"/> MB</div>
+                    </setting>
+                    <setting id="dwo_attpreview_max_mb_design_vector" string="Vector files (AI, SVG)" help="Larger files are not previewed. Applies to the file you open.">
+                        <div class="mt8"><field name="dwo_attpreview_max_mb_design_vector"/> MB</div>
+                    </setting>
+                    <setting id="dwo_attpreview_max_mb_design_other" string="Other design files" help="Sketch, Adobe XD, Figma, Krita, OpenRaster, Procreate, CorelDRAW, InDesign, Affinity, Clip Studio. Larger files are not previewed.">
+                        <div class="mt8"><field name="dwo_attpreview_max_mb_design_other"/> MB</div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

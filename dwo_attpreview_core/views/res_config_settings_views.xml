@@ -26,6 +26,7 @@
                             <field name="module_dwo_attpreview_cad" widget="dwo_attpreview_engine_boolean"/>
                             <field name="module_dwo_attpreview_dwg" widget="dwo_attpreview_engine_boolean"/>
                             <field name="module_dwo_attpreview_bim" widget="dwo_attpreview_engine_boolean"/>
+                            <field name="module_dwo_attpreview_design" widget="dwo_attpreview_engine_boolean"/>
                         </div>
                     </block>
                 </app>
