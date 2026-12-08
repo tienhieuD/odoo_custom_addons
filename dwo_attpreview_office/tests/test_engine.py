@@ -555,13 +555,14 @@ class TestOfficeRoutes(_AssetRouteWithoutTestCookie, HttpCase):
                     "lib/c2lsdXJ1cw/../../../__manifest__.py", "lib/c2lsdXJ1cw/nothing.js", "viewer/x.py", "tests/files/sample.xlsx"):
             self.assertEqual(self.url_open(base + bad).status_code, 404, bad)
 
-    def test_03b_viewer_uses_scroll_viewer_for_docx_and_slides_for_pptx(self):
+    def test_03b_viewer_uses_scroll_viewers_for_docx_and_pptx(self):
         with open(file_path("%s/static/viewer/viewer.js" % MODULE)) as f:
             js = f.read()
         self.assertIn("DocxScrollViewer", js)
-        self.assertIn("PptxViewer", js)
+        # slides scroll like the docx pages (no Previous / Next)
+        self.assertIn("PptxScrollViewer", js)
         self.assertNotIn("DocxViewer", js.replace("DocxScrollViewer", ""))
-        self.assertNotIn("PptxScrollViewer", js)
+        self.assertNotIn("PptxViewer", js.replace("PptxScrollViewer", ""))
         with open(file_path("%s/static/lib/silurus/docx.mjs" % MODULE)) as f:
             self.assertIn("DocxScrollViewer", f.read())
 
