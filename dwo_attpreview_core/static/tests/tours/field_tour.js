@@ -248,6 +248,33 @@ dwoAddTour("dwo_attpreview_core_field_table_tour", {
             trigger: ".modal .o_dwo_ap_content img:dwoLoaded",
             run() {},
         },
+        {
+            content: "The wheel zooms the image, a drag moves it, a double click fits it again",
+            trigger: ".modal .o_dwo_ap_content img.o_dwo_ap_zoom",
+            run() {
+                const img = document.querySelector(".modal .o_dwo_ap_content img.o_dwo_ap_zoom");
+                const r = img.getBoundingClientRect();
+                const at = { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, bubbles: true, cancelable: true };
+                const wheel = new WheelEvent("wheel", { ...at, deltaY: -400 });
+                img.dispatchEvent(wheel);
+                if (!wheel.defaultPrevented || !img.classList.contains("o_dwo_ap_zoomed") || !/scale\(/.test(img.style.transform)) {
+                    throw new Error(`the wheel did not zoom: ${img.style.transform}`);
+                }
+                const before = img.getBoundingClientRect().left;
+                const ptr = { ...at, pointerId: 1, button: 0, isPrimary: true };
+                img.dispatchEvent(new PointerEvent("pointerdown", ptr));
+                img.dispatchEvent(new PointerEvent("pointermove", { ...ptr, clientX: at.clientX + 40 }));
+                img.dispatchEvent(new PointerEvent("pointerup", { ...ptr, clientX: at.clientX + 40 }));
+                const moved = img.getBoundingClientRect().left - before;
+                if (Math.abs(moved - 40) > 1) {
+                    throw new Error(`the drag did not move the image by 40px: ${moved}`);
+                }
+                img.dispatchEvent(new MouseEvent("dblclick", at));
+                if (img.style.transform || img.classList.contains("o_dwo_ap_zoomed")) {
+                    throw new Error(`a double click did not fit the image again: ${img.style.transform}`);
+                }
+            },
+        },
         ...closeDialog(),
     ],
 });
