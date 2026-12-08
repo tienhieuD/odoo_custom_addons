@@ -136,3 +136,11 @@ registry.category("web_tour.tours").add("dwo_listview_header_filter_partner_tour
     { content: "And its rows", trigger: ".o_list_renderer .o_data_row" },
     ],
 });
+
+// The invoices list has its own renderer (account_tree), with a template copied from the one of the lists
+registry.category("web_tour.tours").add("dwo_listview_header_filter_invoice_tour", {
+    steps: () => [
+    { ...press("invoice_partner_display_name", "A filter icon on the invoices too"), trigger: `${th("invoice_partner_display_name")}:has(.o_dwo_hf_btn)` },
+    { content: "It opens", trigger: ".o_dwo_hf .o_dwo_hf_row, .o_dwo_hf input" },
+    ],
+});
