@@ -23,6 +23,7 @@ class ResConfigSettings(models.TransientModel):
     module_dwo_attpreview_cad = fields.Boolean(string="Secure CAD Preview: DXF drawings")
     module_dwo_attpreview_dwg = fields.Boolean(string="Secure DWG Preview: AutoCAD drawings (free)")
     module_dwo_attpreview_bim = fields.Boolean(string="Secure BIM Preview: IFC models")
+    module_dwo_attpreview_design = fields.Boolean(string="Secure Design Preview: PSD, AI, SVG, Sketch, XD, Figma")
     # what the widget `dwo_attpreview_engine_boolean` shows (name, file types, state), by engine module
     # Odoo 15: there is no fields.Json: the value is a JSON text, the widget parses it
     dwo_attpreview_engines = fields.Text(compute="_compute_dwo_attpreview_engines")

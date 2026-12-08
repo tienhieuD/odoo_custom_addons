@@ -125,5 +125,30 @@
       "ifc"
     ],
     "store_url": "https://apps.odoo.com/apps/modules/dwo_attpreview_bim"
+  },
+  {
+    "module": "dwo_attpreview_design",
+    "name": "Secure Design Preview: PSD, AI, SVG, Sketch, XD, Figma",
+    "extensions": [
+      "psd",
+      "psb",
+      "ai",
+      "svg",
+      "svgz",
+      "sketch",
+      "xd",
+      "fig",
+      "kra",
+      "ora",
+      "procreate",
+      "cdr",
+      "indd",
+      "indt",
+      "afdesign",
+      "afphoto",
+      "afpub",
+      "clip"
+    ],
+    "store_url": "https://apps.odoo.com/apps/modules/dwo_attpreview_design"
   }
 ]
