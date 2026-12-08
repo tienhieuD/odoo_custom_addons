@@ -137,28 +137,70 @@ function wireToolbar(handlers) {
     }
 }
 
-// pptx: one slide at a time, with Previous / Next (PptxViewer draws on a canvas)
+// pptx (also ppt, odp): every slide one under the other, in a continuous vertical scroll like the docx pages and a PDF
+// reader (PptxScrollViewer owns the scroll host and only keeps the visible slides mounted). The bar shows
+// "Slide n / total" for the slide at the top; there are no Previous / Next buttons.
 async function openSlides(buffer, opts) {
-    const { PptxViewer } = await import("../lib/c2lsdXJ1cw/pptx.mjs");
-    const canvas = document.createElement("canvas");
+    const { PptxScrollViewer } = await import("../lib/c2lsdXJ1cw/pptx.mjs");
+    stage.classList.add("docx");
+    stage.style.overflow = "hidden";
     stage.innerHTML = "";
-    stage.append(canvas);
+    const host = document.createElement("div");
+    host.id = "slides-scroll";
+    host.style.cssText = "position:absolute;inset:0";
+    stage.append(host);
     bar.hidden = false;
+    document.getElementById("prev").hidden = true;
+    document.getElementById("next").hidden = true;
     const update = () => {
-        pos.textContent = `Slide ${viewer.slideIndex + 1} / ${viewer.slideCount}`;
-        send({ type: "page", page: viewer.slideIndex + 1, total: viewer.slideCount, complete: true });
+        const total = viewer.slideCount;
+        const current = currentSlide();
+        const complete = viewer.layoutComplete;
+        pos.textContent = `Slide ${current + 1} / ${total}${complete ? "" : "…"}`;
+        send({ type: "page", page: current + 1, total, complete });
     };
-    viewer = new PptxViewer(canvas, Object.assign({ onError: fail }, opts, { onSlideChange: () => update() }));
+    // slides about 1000 px wide, centred (fitting the whole width of a wide dialog makes huge slides)
+    const side = Math.max(16, Math.floor((host.clientWidth - 1000) / 2));
+    viewer = new PptxScrollViewer(host, Object.assign({
+        onError: fail,
+        background: "#f3f4f6",
+        gap: 16,
+        paddingTop: 16,
+        paddingLeft: side,
+        paddingRight: side,
+        onVisibleSlideChange: () => update(),
+    }, opts));
     await viewer.load(buffer);
+    await viewer.fitWidth();
+    // the label also follows a scroll that keeps the same slide at the top (the library only reports that one)
+    host.addEventListener("scroll", update, { capture: true, passive: true });
     update();
     wireToolbar({
-        prev: async () => { await viewer.prevSlide(); update(); },
-        next: async () => { await viewer.nextSlide(); update(); },
         zin: () => viewer.zoomIn(),
         zout: () => viewer.zoomOut(),
-        fit: () => viewer.fitPage(),
+        fit: () => viewer.fitWidth(),
     });
-    await viewer.fitPage();
+}
+
+/**
+ * The slide shown in a scroll of slides: the one under the middle of the view (the library's top slide is still the
+ * first one when the last, shorter-than-the-view slides are scrolled to the bottom). The slides all have the same
+ * height, so their pitch is the scroll height spread over the count.
+ */
+function currentSlide() {
+    const total = viewer ? viewer.slideCount : 0;
+    if (!total) {
+        return 0;
+    }
+    const scroller = [...stage.querySelectorAll("*")].find((el) => /(auto|scroll)/.test(getComputedStyle(el).overflowY));
+    if (!scroller || scroller.scrollHeight <= scroller.clientHeight) {
+        return Math.min(viewer.topVisibleSlide || 0, total - 1);
+    }
+    if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) {
+        return total - 1;  // at the bottom: the last slide
+    }
+    const pitch = scroller.scrollHeight / total;
+    return Math.max(0, Math.min(total - 1, Math.floor((scroller.scrollTop + scroller.clientHeight / 2) / pitch)));
 }
 
 // docx: continuous vertical scroll like a PDF reader (DocxScrollViewer owns the scroll host and only keeps the
@@ -237,6 +279,9 @@ function describeMatch(match) {
     }
     if (viewer && typeof viewer.slideIndex === "number") {
         where.shownSlide = viewer.slideIndex;
+    } else if (viewer && typeof viewer.topVisibleSlide === "number") {
+        // slides in a scroll: the slide in the middle of the view after the move
+        where.shownSlide = currentSlide();
     }
     return where;
 }
