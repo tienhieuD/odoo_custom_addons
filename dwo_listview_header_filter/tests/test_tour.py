@@ -24,6 +24,15 @@ class TestHeaderFilterTour(HttpCase):
         self.start_tour("/web#action=base.action_partner_form&view_type=list", "dwo_listview_header_filter_partner_tour",
                         login="admin")
 
+    def test_03_invoices_list(self):
+        # the invoices list has its own renderer (account_tree), with a template copied from the one of the lists
+        if not self.env["ir.module.module"].search([("name", "=", "account"), ("state", "=", "installed")]):
+            self.skipTest("account is not installed")
+        partner = self.env["res.partner"].create({"name": "dwo-hf-customer"})
+        # one draft invoice, so that the list is not the sample one
+        self.env["account.move"].create({"move_type": "out_invoice", "partner_id": partner.id})
+        self.start_tour("/web#action=account.action_move_out_invoice_type&view_type=list", "dwo_listview_header_filter_invoice_tour", login="admin")
+
 
 @tagged("post_install", "-at_install")
 class TestStickyCompatibility(HttpCase):
