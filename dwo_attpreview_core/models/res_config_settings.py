@@ -21,6 +21,7 @@ class ResConfigSettings(models.TransientModel):
     module_dwo_attpreview_cad = fields.Boolean(string="Secure CAD Preview: DXF drawings")
     module_dwo_attpreview_dwg = fields.Boolean(string="Secure DWG Preview: AutoCAD drawings (free)")
     module_dwo_attpreview_bim = fields.Boolean(string="Secure BIM Preview: IFC models")
+    module_dwo_attpreview_design = fields.Boolean(string="Secure Design Preview: PSD, AI, SVG, Sketch, XD, Figma")
     # what the widget `dwo_attpreview_engine_boolean` shows (name, file types, state), by engine module
     dwo_attpreview_engines = fields.Json(compute="_compute_dwo_attpreview_engines")
 
