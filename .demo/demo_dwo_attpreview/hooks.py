@@ -28,6 +28,10 @@ LAB = [
          "spur-gear.stl", "spur-gear.glb", "spur-gear.obj", "spur-gear.3mf", "spur-gear.ply", "spur-gear.fbx",
          "spur-gear.dae", "rounded-cube.step", "cube-10x10.igs"]),
     ("CAD drawings", "dwo_attpreview_cad", "A DXF floor plan: pan, zoom, switch layers.", ["floor-plan.dxf"]),
+    ("Design files", "dwo_attpreview_design",
+     "A film poster as Photoshop (with layers), Illustrator, SVG, Sketch, Adobe XD, Figma, Krita, OpenRaster and more.",
+     ["voyage.psd", "voyage.ai", "voyage.svg", "voyage.sketch", "voyage.xd", "voyage.fig", "voyage.kra", "voyage.ora",
+      "voyage.procreate", "voyage.cdr"]),
     ("BIM models", "dwo_attpreview_bim", "An IFC building model: rotate, zoom, pick an element.",
      ["office-building.ifc"]),
 ]
