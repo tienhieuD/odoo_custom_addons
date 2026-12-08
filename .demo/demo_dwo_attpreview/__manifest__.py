@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Demo: Attachment Preview Lab",
-    "version": "19.0.2.2.0",
+    "version": "19.0.2.3.0",
     "summary": "Attachment Preview Lab: one record per preview module, with every kind of file field and sample files.",
     "description": "Install only on demo servers. The model awesome.preview has one record per dwo_attpreview_* module, "
                    "with a binary field, a many2one, a many2many and a one2many of files and a chatter. Visitors may "

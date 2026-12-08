@@ -1,0 +1,320 @@
+2026-11-21 08:00:44 INFO  request GET /products 200 2020ms
+2026-11-21 08:01:38 INFO  order SO-1790 created
+2026-11-21 08:01:08 WARN  slow query (3976 ms)
+2026-11-21 08:01:41 INFO  order SO-3645 created
+2026-11-21 08:03:39 INFO  user login ok (id 680)
+2026-11-21 08:04:44 DEBUG cache miss for key 1089
+2026-11-21 08:04:50 INFO  user login ok (id 1550)
+2026-11-21 08:06:26 INFO  cache refreshed (165 keys)
+2026-11-21 08:07:49 INFO  cache refreshed (1356 keys)
+2026-11-21 08:07:21 INFO  user login ok (id 1579)
+2026-11-21 08:07:53 INFO  cache refreshed (968 keys)
+2026-11-21 08:09:03 DEBUG query returned 3904 rows
+2026-11-21 08:09:30 DEBUG query returned 3350 rows
+2026-11-21 08:11:43 INFO  order SO-1327 created
+2026-11-21 08:11:13 INFO  order SO-3326 created
+2026-11-21 08:11:57 INFO  user login ok (id 2483)
+2026-11-21 08:13:00 INFO  request GET /products 200 3873ms
+2026-11-21 08:14:59 INFO  order SO-1412 created
+2026-11-21 08:14:36 WARN  slow query (2169 ms)
+2026-11-21 08:15:37 INFO  request GET /products 200 871ms
+2026-11-21 08:16:32 INFO  order SO-2009 created
+2026-11-21 08:16:21 DEBUG cache miss for key 3399
+2026-11-21 08:16:51 INFO  request GET /products 200 3505ms
+2026-11-21 08:16:04 DEBUG cache miss for key 3698
+2026-11-21 08:16:26 INFO  order SO-1801 created
+2026-11-21 08:16:11 INFO  user login ok (id 3001)
+2026-11-21 08:17:15 INFO  order SO-2170 created
+2026-11-21 08:17:52 INFO  user login ok (id 1761)
+2026-11-21 08:18:22 WARN  slow query (32 ms)
+2026-11-21 08:18:36 INFO  cache refreshed (1397 keys)
+2026-11-21 08:18:28 INFO  order SO-834 created
+2026-11-21 08:19:02 INFO  cache refreshed (2236 keys)
+2026-11-21 08:19:58 ERROR connection reset by peer (code 3318)
+2026-11-21 08:19:42 DEBUG cache miss for key 3372
+2026-11-21 08:20:56 INFO  cache refreshed (366 keys)
+2026-11-21 08:21:58 INFO  user login ok (id 3678)
+2026-11-21 08:21:21 DEBUG query returned 1122 rows
+2026-11-21 08:21:24 DEBUG query returned 336 rows
+2026-11-21 08:21:57 INFO  user login ok (id 528)
+2026-11-21 08:21:48 DEBUG query returned 2784 rows
+2026-11-21 08:21:32 INFO  cache refreshed (1269 keys)
+2026-11-21 08:21:05 WARN  slow query (2563 ms)
+2026-11-21 08:21:15 INFO  user login ok (id 2219)
+2026-11-21 08:21:08 INFO  request GET /products 200 3159ms
+2026-11-21 08:23:39 INFO  request GET /products 200 3364ms
+2026-11-21 08:23:08 INFO  order SO-3367 created
+2026-11-21 08:25:06 WARN  slow query (2227 ms)
+2026-11-21 08:27:05 DEBUG query returned 172 rows
+2026-11-21 08:27:01 DEBUG query returned 3449 rows
+2026-11-21 08:28:45 DEBUG query returned 965 rows
+2026-11-21 08:28:06 INFO  request GET /products 200 1716ms
+2026-11-21 08:28:19 INFO  user login ok (id 1683)
+2026-11-21 08:29:58 DEBUG cache miss for key 1379
+2026-11-21 08:31:06 INFO  user login ok (id 1758)
+2026-11-21 08:31:08 INFO  order SO-553 created
+2026-11-21 08:32:04 INFO  request GET /products 200 3458ms
+2026-11-21 08:32:15 INFO  cache refreshed (3724 keys)
+2026-11-21 08:32:30 WARN  slow query (1325 ms)
+2026-11-21 08:32:01 DEBUG query returned 1132 rows
+2026-11-21 08:34:00 INFO  request GET /products 200 2123ms
+2026-11-21 08:34:47 INFO  order SO-2671 created
+2026-11-21 08:34:49 DEBUG cache miss for key 2116
+2026-11-21 08:36:15 INFO  request GET /products 200 1493ms
+2026-11-21 08:36:01 INFO  order SO-3451 created
+2026-11-21 08:38:54 WARN  slow query (846 ms)
+2026-11-21 08:40:24 WARN  slow query (2314 ms)
+2026-11-21 08:40:00 WARN  retrying connection (attempt 309)
+2026-11-21 08:41:40 INFO  user login ok (id 2476)
+2026-11-21 08:42:25 INFO  cache refreshed (803 keys)
+2026-11-21 08:42:14 DEBUG query returned 3988 rows
+2026-11-21 08:43:25 INFO  cache refreshed (1852 keys)
+2026-11-21 08:45:21 INFO  cache refreshed (2057 keys)
+2026-11-21 08:45:11 INFO  cache refreshed (3855 keys)
+2026-11-21 08:45:59 DEBUG cache miss for key 2046
+2026-11-21 08:45:03 INFO  cache refreshed (1981 keys)
+2026-11-21 08:45:59 INFO  cache refreshed (2266 keys)
+2026-11-21 08:45:33 ERROR payment gateway timeout (order 862)
+2026-11-21 08:47:27 INFO  order SO-539 created
+2026-11-21 08:47:57 ERROR connection reset by peer (code 2320)
+2026-11-21 08:49:34 INFO  user login ok (id 2734)
+2026-11-21 08:50:04 INFO  user login ok (id 2501)
+2026-11-21 08:50:59 INFO  cache refreshed (330 keys)
+2026-11-21 08:51:53 WARN  slow query (2480 ms)
+2026-11-21 08:53:04 INFO  order SO-3718 created
+2026-11-21 08:53:36 INFO  cache refreshed (3740 keys)
+2026-11-21 08:54:35 WARN  retrying connection (attempt 3043)
+2026-11-21 08:56:39 INFO  user login ok (id 2084)
+2026-11-21 08:56:51 INFO  request GET /products 200 954ms
+2026-11-21 08:57:28 INFO  request GET /products 200 552ms
+2026-11-21 08:57:06 INFO  order SO-2108 created
+2026-11-21 08:57:44 DEBUG cache miss for key 1259
+2026-11-21 08:57:11 WARN  retrying connection (attempt 3192)
+2026-11-21 08:59:01 INFO  user login ok (id 3300)
+2026-11-21 08:59:51 INFO  user login ok (id 1751)
+2026-11-21 09:01:33 INFO  cache refreshed (1993 keys)
+2026-11-21 09:03:28 DEBUG query returned 1725 rows
+2026-11-21 09:03:41 INFO  request GET /products 200 174ms
+2026-11-21 09:05:45 INFO  request GET /products 200 653ms
+2026-11-21 09:07:46 DEBUG query returned 1682 rows
+2026-11-21 09:07:42 WARN  slow query (66 ms)
+2026-11-21 09:09:42 INFO  user login ok (id 847)
+2026-11-21 09:11:27 INFO  user login ok (id 2442)
+2026-11-21 09:11:54 WARN  retrying connection (attempt 2952)
+2026-11-21 09:12:22 INFO  cache refreshed (74 keys)
+2026-11-21 09:13:14 DEBUG cache miss for key 3297
+2026-11-21 09:13:38 ERROR connection reset by peer (code 3043)
+2026-11-21 09:14:19 DEBUG query returned 1203 rows
+2026-11-21 09:16:10 INFO  cache refreshed (397 keys)
+2026-11-21 09:16:54 INFO  cache refreshed (1509 keys)
+2026-11-21 09:17:08 WARN  slow query (3290 ms)
+2026-11-21 09:19:48 DEBUG query returned 2906 rows
+2026-11-21 09:19:16 INFO  request GET /products 200 1281ms
+2026-11-21 09:20:11 INFO  cache refreshed (2831 keys)
+2026-11-21 09:20:21 INFO  user login ok (id 1784)
+2026-11-21 09:20:19 INFO  cache refreshed (3757 keys)
+2026-11-21 09:21:42 INFO  user login ok (id 1585)
+2026-11-21 09:23:52 INFO  order SO-2421 created
+2026-11-21 09:23:09 INFO  user login ok (id 2723)
+2026-11-21 09:23:17 INFO  request GET /products 200 2187ms
+2026-11-21 09:24:20 INFO  order SO-1651 created
+2026-11-21 09:24:52 ERROR payment gateway timeout (order 1150)
+2026-11-21 09:26:41 INFO  request GET /products 200 1017ms
+2026-11-21 09:27:14 INFO  cache refreshed (656 keys)
+2026-11-21 09:27:07 DEBUG query returned 1917 rows
+2026-11-21 09:27:46 DEBUG query returned 197 rows
+2026-11-21 09:27:05 WARN  retrying connection (attempt 3460)
+2026-11-21 09:27:10 INFO  request GET /products 200 794ms
+2026-11-21 09:27:03 WARN  slow query (3857 ms)
+2026-11-21 09:28:58 INFO  cache refreshed (2702 keys)
+2026-11-21 09:28:48 INFO  user login ok (id 3439)
+2026-11-21 09:28:28 INFO  user login ok (id 2640)
+2026-11-21 09:29:39 INFO  request GET /products 200 2787ms
+2026-11-21 09:29:20 INFO  cache refreshed (2683 keys)
+2026-11-21 09:29:29 INFO  request GET /products 200 3026ms
+2026-11-21 09:30:30 INFO  request GET /products 200 2601ms
+2026-11-21 09:30:15 INFO  user login ok (id 2337)
+2026-11-21 09:31:11 DEBUG cache miss for key 2619
+2026-11-21 09:31:41 INFO  order SO-2118 created
+2026-11-21 09:31:02 INFO  request GET /products 200 3956ms
+2026-11-21 09:33:49 DEBUG cache miss for key 2613
+2026-11-21 09:33:24 INFO  request GET /products 200 66ms
+2026-11-21 09:33:20 INFO  cache refreshed (1142 keys)
+2026-11-21 09:33:12 INFO  request GET /products 200 2230ms
+2026-11-21 09:34:51 INFO  cache refreshed (194 keys)
+2026-11-21 09:34:17 DEBUG cache miss for key 2131
+2026-11-21 09:34:22 INFO  user login ok (id 3940)
+2026-11-21 09:35:08 INFO  request GET /products 200 1522ms
+2026-11-21 09:35:35 INFO  cache refreshed (2831 keys)
+2026-11-21 09:36:40 DEBUG cache miss for key 3004
+2026-11-21 09:36:26 DEBUG cache miss for key 781
+2026-11-21 09:36:15 WARN  retrying connection (attempt 1574)
+2026-11-21 09:38:52 DEBUG cache miss for key 1679
+2026-11-21 09:38:50 DEBUG cache miss for key 2184
+2026-11-21 09:38:38 INFO  cache refreshed (2655 keys)
+2026-11-21 09:38:06 INFO  order SO-2268 created
+2026-11-21 09:39:33 ERROR payment gateway timeout (order 1392)
+2026-11-21 09:39:59 INFO  cache refreshed (1550 keys)
+2026-11-21 09:41:07 DEBUG query returned 1088 rows
+2026-11-21 09:43:00 DEBUG cache miss for key 392
+2026-11-21 09:43:38 INFO  request GET /products 200 1665ms
+2026-11-21 09:44:09 INFO  order SO-1425 created
+2026-11-21 09:45:00 DEBUG query returned 322 rows
+2026-11-21 09:45:16 INFO  order SO-669 created
+2026-11-21 09:45:02 INFO  request GET /products 200 2086ms
+2026-11-21 09:45:41 INFO  user login ok (id 2986)
+2026-11-21 09:45:03 INFO  user login ok (id 1274)
+2026-11-21 09:47:55 WARN  retrying connection (attempt 1909)
+2026-11-21 09:47:22 INFO  cache refreshed (281 keys)
+2026-11-21 09:47:45 DEBUG query returned 2092 rows
+2026-11-21 09:49:46 INFO  cache refreshed (3907 keys)
+2026-11-21 09:50:04 INFO  request GET /products 200 2512ms
+2026-11-21 09:50:51 WARN  slow query (1960 ms)
+2026-11-21 09:52:25 INFO  request GET /products 200 494ms
+2026-11-21 09:53:29 INFO  cache refreshed (3679 keys)
+2026-11-21 09:53:47 INFO  request GET /products 200 3797ms
+2026-11-21 09:55:22 DEBUG query returned 1841 rows
+2026-11-21 09:56:27 INFO  request GET /products 200 1131ms
+2026-11-21 09:56:52 INFO  order SO-1306 created
+2026-11-21 09:58:12 WARN  retrying connection (attempt 3734)
+2026-11-21 10:00:56 INFO  order SO-1675 created
+2026-11-21 10:00:33 DEBUG cache miss for key 3
+2026-11-21 10:02:21 WARN  retrying connection (attempt 2318)
+2026-11-21 10:03:56 INFO  request GET /products 200 2505ms
+2026-11-21 10:03:20 INFO  order SO-2350 created
+2026-11-21 10:04:33 INFO  user login ok (id 3865)
+2026-11-21 10:06:22 INFO  request GET /products 200 1059ms
+2026-11-21 10:06:07 INFO  request GET /products 200 277ms
+2026-11-21 10:08:25 DEBUG cache miss for key 2497
+2026-11-21 10:10:57 INFO  order SO-1152 created
+2026-11-21 10:10:06 INFO  user login ok (id 1959)
+2026-11-21 10:10:39 INFO  user login ok (id 2985)
+2026-11-21 10:11:37 INFO  request GET /products 200 3560ms
+2026-11-21 10:11:23 INFO  request GET /products 200 1164ms
+2026-11-21 10:11:45 INFO  order SO-2941 created
+2026-11-21 10:11:18 DEBUG cache miss for key 984
+2026-11-21 10:11:52 WARN  slow query (3958 ms)
+2026-11-21 10:11:26 INFO  cache refreshed (2768 keys)
+2026-11-21 10:12:22 INFO  request GET /products 200 1472ms
+2026-11-21 10:12:02 DEBUG cache miss for key 2610
+2026-11-21 10:12:58 INFO  order SO-1080 created
+2026-11-21 10:12:57 INFO  order SO-2272 created
+2026-11-21 10:12:10 INFO  user login ok (id 1354)
+2026-11-21 10:13:44 INFO  cache refreshed (1036 keys)
+2026-11-21 10:14:56 DEBUG query returned 2694 rows
+2026-11-21 10:14:02 INFO  request GET /products 200 1918ms
+2026-11-21 10:15:39 INFO  cache refreshed (3444 keys)
+2026-11-21 10:17:43 INFO  user login ok (id 3251)
+2026-11-21 10:17:15 INFO  order SO-2767 created
+2026-11-21 10:19:35 DEBUG query returned 1995 rows
+2026-11-21 10:19:40 INFO  order SO-2912 created
+2026-11-21 10:19:21 INFO  request GET /products 200 2237ms
+2026-11-21 10:20:39 INFO  cache refreshed (633 keys)
+2026-11-21 10:20:37 INFO  user login ok (id 3669)
+2026-11-21 10:20:39 WARN  slow query (1118 ms)
+2026-11-21 10:22:54 INFO  user login ok (id 3938)
+2026-11-21 10:24:52 INFO  user login ok (id 3965)
+2026-11-21 10:24:15 INFO  cache refreshed (3272 keys)
+2026-11-21 10:25:54 INFO  order SO-2387 created
+2026-11-21 10:25:07 WARN  slow query (3962 ms)
+2026-11-21 10:25:47 INFO  order SO-352 created
+2026-11-21 10:25:48 INFO  request GET /products 200 2068ms
+2026-11-21 10:26:55 DEBUG query returned 3634 rows
+2026-11-21 10:26:31 DEBUG cache miss for key 3661
+2026-11-21 10:27:22 INFO  cache refreshed (2803 keys)
+2026-11-21 10:28:19 INFO  order SO-229 created
+2026-11-21 10:28:03 DEBUG query returned 1998 rows
+2026-11-21 10:29:22 INFO  request GET /products 200 2891ms
+2026-11-21 10:31:12 INFO  user login ok (id 368)
+2026-11-21 10:31:23 INFO  cache refreshed (1503 keys)
+2026-11-21 10:31:28 INFO  request GET /products 200 253ms
+2026-11-21 10:32:14 INFO  user login ok (id 3588)
+2026-11-21 10:32:15 INFO  order SO-809 created
+2026-11-21 10:32:49 INFO  order SO-1581 created
+2026-11-21 10:33:52 DEBUG cache miss for key 3759
+2026-11-21 10:33:53 ERROR connection reset by peer (code 2927)
+2026-11-21 10:34:59 DEBUG cache miss for key 810
+2026-11-21 10:35:12 INFO  request GET /products 200 754ms
+2026-11-21 10:35:15 ERROR payment gateway timeout (order 409)
+2026-11-21 10:37:22 INFO  user login ok (id 2346)
+2026-11-21 10:39:20 INFO  user login ok (id 2098)
+2026-11-21 10:39:23 INFO  user login ok (id 4)
+2026-11-21 10:39:22 INFO  cache refreshed (3952 keys)
+2026-11-21 10:40:02 INFO  cache refreshed (919 keys)
+2026-11-21 10:40:12 DEBUG query returned 3869 rows
+2026-11-21 10:41:00 INFO  order SO-61 created
+2026-11-21 10:41:06 INFO  request GET /products 200 1717ms
+2026-11-21 10:41:57 WARN  slow query (3934 ms)
+2026-11-21 10:43:27 INFO  cache refreshed (1736 keys)
+2026-11-21 10:43:45 INFO  order SO-406 created
+2026-11-21 10:43:24 INFO  request GET /products 200 638ms
+2026-11-21 10:43:18 DEBUG cache miss for key 1620
+2026-11-21 10:44:56 DEBUG query returned 3580 rows
+2026-11-21 10:44:21 INFO  cache refreshed (3659 keys)
+2026-11-21 10:45:56 INFO  cache refreshed (2983 keys)
+2026-11-21 10:47:25 INFO  cache refreshed (3006 keys)
+2026-11-21 10:47:22 INFO  order SO-222 created
+2026-11-21 10:49:43 INFO  request GET /products 200 1340ms
+2026-11-21 10:50:44 DEBUG query returned 1358 rows
+2026-11-21 10:50:30 INFO  cache refreshed (269 keys)
+2026-11-21 10:50:15 INFO  request GET /products 200 3765ms
+2026-11-21 10:50:43 INFO  user login ok (id 2912)
+2026-11-21 10:50:30 INFO  order SO-2021 created
+2026-11-21 10:50:53 INFO  order SO-3597 created
+2026-11-21 10:51:39 INFO  order SO-4000 created
+2026-11-21 10:51:08 WARN  retrying connection (attempt 489)
+2026-11-21 10:51:12 INFO  cache refreshed (366 keys)
+2026-11-21 10:52:18 DEBUG query returned 3627 rows
+2026-11-21 10:52:35 INFO  request GET /products 200 3959ms
+2026-11-21 10:54:25 INFO  cache refreshed (3831 keys)
+2026-11-21 10:55:49 INFO  user login ok (id 98)
+2026-11-21 10:55:02 INFO  cache refreshed (380 keys)
+2026-11-21 10:56:48 DEBUG cache miss for key 2045
+2026-11-21 10:57:35 INFO  cache refreshed (379 keys)
+2026-11-21 10:57:15 INFO  user login ok (id 1378)
+2026-11-21 10:58:28 WARN  slow query (2348 ms)
+2026-11-21 11:00:00 DEBUG cache miss for key 163
+2026-11-21 11:00:15 INFO  cache refreshed (2004 keys)
+2026-11-21 11:00:46 INFO  order SO-3058 created
+2026-11-21 11:01:31 DEBUG cache miss for key 222
+2026-11-21 11:01:21 ERROR connection reset by peer (code 1772)
+2026-11-21 11:02:23 DEBUG query returned 2523 rows
+2026-11-21 11:04:40 INFO  user login ok (id 2975)
+2026-11-21 11:04:38 INFO  user login ok (id 1140)
+2026-11-21 11:06:26 INFO  request GET /products 200 2646ms
+2026-11-21 11:06:08 INFO  request GET /products 200 856ms
+2026-11-21 11:06:26 INFO  user login ok (id 1310)
+2026-11-21 11:07:50 INFO  order SO-1538 created
+2026-11-21 11:08:50 INFO  user login ok (id 2636)
+2026-11-21 11:08:49 INFO  order SO-1029 created
+2026-11-21 11:08:24 INFO  request GET /products 200 1414ms
+2026-11-21 11:08:05 INFO  order SO-2140 created
+2026-11-21 11:08:05 DEBUG query returned 1991 rows
+2026-11-21 11:09:05 DEBUG query returned 3349 rows
+2026-11-21 11:10:39 INFO  cache refreshed (615 keys)
+2026-11-21 11:10:57 INFO  user login ok (id 518)
+2026-11-21 11:12:45 DEBUG query returned 3528 rows
+2026-11-21 11:14:45 WARN  retrying connection (attempt 419)
+2026-11-21 11:14:02 INFO  cache refreshed (690 keys)
+2026-11-21 11:16:39 WARN  slow query (3036 ms)
+2026-11-21 11:18:34 DEBUG query returned 1578 rows
+2026-11-21 11:18:13 INFO  request GET /products 200 3702ms
+2026-11-21 11:18:28 INFO  user login ok (id 3058)
+2026-11-21 11:20:31 DEBUG cache miss for key 2712
+2026-11-21 11:20:20 INFO  cache refreshed (1564 keys)
+2026-11-21 11:21:01 WARN  retrying connection (attempt 2406)
+2026-11-21 11:22:19 INFO  order SO-3054 created
+2026-11-21 11:22:54 DEBUG cache miss for key 3497
+2026-11-21 11:24:27 INFO  user login ok (id 3873)
+2026-11-21 11:25:22 INFO  request GET /products 200 819ms
+2026-11-21 11:25:06 ERROR payment gateway timeout (order 1912)
+2026-11-21 11:25:35 INFO  request GET /products 200 523ms
+2026-11-21 11:27:19 DEBUG cache miss for key 2692
+2026-11-21 11:27:27 INFO  cache refreshed (2844 keys)
+2026-11-21 11:27:54 INFO  cache refreshed (2039 keys)
+2026-11-21 11:27:15 WARN  retrying connection (attempt 2997)
+2026-11-21 11:27:48 INFO  cache refreshed (1089 keys)
+2026-11-21 11:29:32 DEBUG query returned 1606 rows
+2026-11-21 11:29:54 INFO  user login ok (id 3114)
+2026-11-21 11:29:54 INFO  order SO-3346 created
+2026-11-21 11:30:56 INFO  order SO-746 created

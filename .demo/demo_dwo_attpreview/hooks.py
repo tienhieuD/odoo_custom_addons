@@ -7,6 +7,11 @@ import base64
 
 from odoo.tools import file_open
 
+# Raise it when the sample files or LAB change: the next update of the module makes every record again (a demo
+# template installed with older samples gets the new ones; demos are copies of the template, visitors' files are not
+# in it).
+SAMPLES_VERSION = 2
+
 # (record name, module, what to try, [file in static/samples], None = the text files made below)
 LAB = [
     ("Core: PDF, images, video, audio", "dwo_attpreview_core",
@@ -57,11 +62,18 @@ def fill_lab(env):
     """Create the record of every preview module that has none yet (all on install; on an update, the ones added
     to LAB since: called by data/lab_fill.xml). Records and files already there are left as they are."""
     Lab, Attachment = env["awesome.preview"], env["ir.attachment"]
+    param = env["ir.config_parameter"].sudo()
+    if param.get_param("demo_dwo_attpreview.samples_version") != str(SAMPLES_VERSION):
+        # older samples: every record is made again with the current files
+        any_field = ["|", ("res_field", "=", False), ("res_field", "!=", False)]
+        old = Attachment.search([("res_model", "in", ["awesome.preview", "awesome.preview.file"])] + any_field)
+        Lab.search([]).unlink()
+        old.exists().unlink()
+        param.set_param("demo_dwo_attpreview.samples_version", str(SAMPLES_VERSION))
     done = set(Lab.search([]).mapped("module_name"))
     todo = [(seq, row) for seq, row in enumerate(LAB, 1) if row[1] not in done]
     if not todo:
         return
-    param = env["ir.config_parameter"].sudo()
     # while the samples are made, every attachment and line counts as a sample: the sweep must not delete any
     param.set_param("demo_dwo_attpreview.sample_attachment_id", 2 ** 31 - 1)
     param.set_param("demo_dwo_attpreview.sample_line_id", 2 ** 31 - 1)
