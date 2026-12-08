@@ -13,6 +13,7 @@ const { useService } = require("@web/core/utils/hooks");
 const { dwoAttPreviewIconUrl } = require("dwo_attpreview_core.file_kind");
 
 const PREVIEWABLE_MODES = ["native", "rendered"];
+const ZOOM_MAX = 10; // image zoom: from fit (1) to 10x
 
 function downloadUrlOf(attachmentId) {
     return `/web/content/${attachmentId}?download=true`;
@@ -154,6 +155,78 @@ class AttPreviewDialog extends Dialog {
 
     toggleFullscreen() {
         this.state.fullscreen = !this.state.fullscreen;
+    }
+    // --- image: the mouse wheel zooms around the pointer, a drag moves the zoomed image, a double click
+    // zooms in (2x) or back to fit. Plain DOM on the <img> itself: a new image gets a new element (t-key).
+    _zoomOf(img) {
+        if (!img._dwoZoom) {
+            img._dwoZoom = { scale: 1, x: 0, y: 0, drag: null };
+        }
+        return img._dwoZoom;
+    }
+
+    _zoomTo(img, scale, clientX, clientY) {
+        const z = this._zoomOf(img);
+        scale = Math.min(ZOOM_MAX, Math.max(1, scale));
+        if (scale === 1) {
+            z.x = z.y = 0;
+        } else {
+            // keep the point under the pointer where it is (transform-origin: 0 0)
+            const rect = img.getBoundingClientRect();
+            const left = rect.left - z.x;
+            const top = rect.top - z.y;
+            const px = (clientX - left - z.x) / z.scale;
+            const py = (clientY - top - z.y) / z.scale;
+            z.x = clientX - left - scale * px;
+            z.y = clientY - top - scale * py;
+        }
+        z.scale = scale;
+        img.style.transform = scale === 1 ? "" : `translate(${z.x}px, ${z.y}px) scale(${scale})`;
+        img.classList.toggle("o_dwo_ap_zoomed", scale > 1);
+    }
+
+    onImageWheel(ev) {
+        ev.preventDefault();
+        const img = ev.currentTarget;
+        this._zoomTo(img, this._zoomOf(img).scale * Math.exp(-ev.deltaY * 0.002), ev.clientX, ev.clientY);
+    }
+
+    onImageDblClick(ev) {
+        const img = ev.currentTarget;
+        this._zoomTo(img, this._zoomOf(img).scale > 1 ? 1 : 2, ev.clientX, ev.clientY);
+    }
+
+    onImagePointerDown(ev) {
+        const img = ev.currentTarget;
+        const z = this._zoomOf(img);
+        if (z.scale <= 1 || ev.button !== 0) {
+            return;
+        }
+        ev.preventDefault();
+        z.drag = { x: ev.clientX - z.x, y: ev.clientY - z.y };
+        try {
+            img.setPointerCapture(ev.pointerId); // keep the drag when the pointer leaves the image
+        } catch {
+            // no active pointer with this id (a synthetic event): the drag still works over the image
+        }
+        img.classList.add("o_dwo_ap_dragging");
+    }
+
+    onImagePointerMove(ev) {
+        const img = ev.currentTarget;
+        const z = this._zoomOf(img);
+        if (!z.drag) {
+            return;
+        }
+        z.x = ev.clientX - z.drag.x;
+        z.y = ev.clientY - z.drag.y;
+        img.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.scale})`;
+    }
+
+    onImagePointerUp(ev) {
+        const img = ev.currentTarget;
+        this._zoomOf(img).drag = null;
+        img.classList.remove("o_dwo_ap_dragging");
     }
 }
 
