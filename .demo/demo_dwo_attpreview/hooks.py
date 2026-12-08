@@ -50,8 +50,22 @@ def _text_files():
 
 
 def post_init_hook(env):
+    fill_lab(env)
+
+
+def fill_lab(env):
+    """Create the record of every preview module that has none yet (all on install; on an update, the ones added
+    to LAB since: called by data/lab_fill.xml). Records and files already there are left as they are."""
     Lab, Attachment = env["awesome.preview"], env["ir.attachment"]
-    for sequence, (name, module, note, names) in enumerate(LAB, 1):
+    done = set(Lab.search([]).mapped("module_name"))
+    todo = [(seq, row) for seq, row in enumerate(LAB, 1) if row[1] not in done]
+    if not todo:
+        return
+    param = env["ir.config_parameter"].sudo()
+    # while the samples are made, every attachment and line counts as a sample: the sweep must not delete any
+    param.set_param("demo_dwo_attpreview.sample_attachment_id", 2 ** 31 - 1)
+    param.set_param("demo_dwo_attpreview.sample_line_id", 2 ** 31 - 1)
+    for sequence, (name, module, note, names) in todo:
         files = _text_files() if names is None else [
             (f, _read(f)) for f in names]
         rec = Lab.create({"name": name, "sequence": sequence * 10, "module_name": module, "description": note})
@@ -69,7 +83,6 @@ def post_init_hook(env):
         rec.message_post(body=note, attachment_ids=atts.ids, message_type="comment", subtype_xmlid="mail.mt_note")
 
     # everything made up to here is a sample: the limits (10 files per record, 100 MB) count only what visitors add
-    param = env["ir.config_parameter"].sudo()
     param.set_param("demo_dwo_attpreview.sample_attachment_id", Attachment.search([], order="id desc", limit=1).id)
     param.set_param("demo_dwo_attpreview.sample_line_id",
                     env["awesome.preview.file"].search([], order="id desc", limit=1).id)

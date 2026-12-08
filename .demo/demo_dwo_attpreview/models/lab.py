@@ -77,6 +77,12 @@ class AwesomePreview(models.Model):
             (too_big | (files - too_big - keep)).unlink()
 
     @api.model
+    def _lab_fill(self):
+        """On every install and update (data/lab_fill.xml): the record of a preview module added since."""
+        from ..hooks import fill_lab
+        fill_lab(self.env)
+
+    @api.model
     def _cron_lab_sweep(self):
         """Every minute: the same sweep for every record, and the files that belong to no record (uploaded in a form
         that was never saved) after 30 minutes."""

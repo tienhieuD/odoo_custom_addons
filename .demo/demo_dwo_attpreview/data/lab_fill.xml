@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- every install and update: a record for each preview module that has none yet (a new engine in LAB) -->
+    <function model="awesome.preview" name="_lab_fill"/>
+</odoo>
