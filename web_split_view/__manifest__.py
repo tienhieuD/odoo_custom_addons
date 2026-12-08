@@ -22,7 +22,7 @@ Features:
     'support': 'hello@duotek.io.vn',
     'license': 'LGPL-3',
     'category': 'Extra Tools',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'depends': ['web'],
     'data': [
         'security/ir.access.csv',
