@@ -13,9 +13,6 @@ import { ActionDialog, AiDialog, JsonDialog, StepDialog, WhoDialog } from "./dia
 import { COLORS } from "./palette";
 import { NH, NW, collides, computeLayout, freeSpot } from "./layout";
 
-// The AI button works end to end (dialog, prompt, checks) but the model call is still a mock: switch to true when the real one is in.
-const AI_READY = false;
-
 let counter = 0;
 const cid = () => `c${++counter}`;
 
@@ -578,17 +575,10 @@ export class FlowDesigner extends Component {
     }
 
     get aiTitle() {
-        if (!AI_READY) {
-            return _t("Build a flow with AI: coming soon");
-        }
         return this.hasDiagram ? _t("Edit this flow with AI") : _t("Build a flow with AI");
     }
 
     aiFlow() {
-        if (!AI_READY) {
-            this.notification.add(_t("The AI flow builder is coming soon."), { type: "info" });
-            return;
-        }
         const record = this.props.record;
         this.dialog.add(AiDialog, {
             editing: this.hasDiagram,
