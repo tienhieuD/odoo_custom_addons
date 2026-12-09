@@ -1,5 +1,9 @@
 # Changelog
 
+## 19.0.2.1.0 (2026-12-09)
+
+- **AI button is on** (issue #107): `_ai_complete` calls Odoo's own AI gateway (`/api/olg/1/chat`, the one the HTML editor uses; no key to set, the endpoint can be changed with the system parameter `html_editor.olg_api_endpoint`). The fixed prompt and the CONTEXT go in front of the first message (the gateway has no system role); a rejected answer is retried once with the errors (2 calls of 45 s at most). A failure of the service (unreachable, prompt too long, limit of the database reached) shows in the AI dialog. The random-flow mock moved to `tests/ai_mock.py`; tests never reach the network.
+
 ## 19.0.2.0.0 (2026-11-22)
 
 Issue #101: notifications. Everything is off until a flow switches it on, so upgrading never sends a mail by itself.
