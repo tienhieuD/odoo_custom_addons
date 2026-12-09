@@ -28,9 +28,6 @@ const DomainHost = Widget.extend({
     },
 });
 
-// The AI button works end to end (dialog, prompt, checks) but the model call is still a mock: switch to true when the real one is in.
-const AI_READY = false;
-
 let counter = 0;
 const cid = () => `c${++counter}`;
 
@@ -605,17 +602,10 @@ export class FlowDesigner extends AbstractField {
     }
 
     get aiTitle() {
-        if (!AI_READY) {
-            return _t("Build a flow with AI: coming soon");
-        }
         return this.hasDiagram ? _t("Edit this flow with AI") : _t("Build a flow with AI");
     }
 
     aiFlow() {
-        if (!AI_READY) {
-            notify(this.env, _t("The AI flow builder is coming soon."), "info");
-            return;
-        }
         const record = this.props.record;
         this.dialog.add(AiDialog, {
             editing: this.hasDiagram,
