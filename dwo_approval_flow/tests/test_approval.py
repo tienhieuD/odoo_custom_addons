@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
 import json
+from unittest.mock import patch
 
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+
+from .ai_mock import mock_complete
 
 SCHEMA = "dwo_approval_flow/1"
 
@@ -23,6 +26,10 @@ class TestApprovalFlow(TransactionCase):
         cls.carol.group_ids = [(4, cls.group.id)]
         cls.model = cls.env["ir.model"]._get("res.partner")
         cls.partner = cls.env["res.partner"].create({"name": "ACME", "user_id": cls.bob.id})
+
+    def setUp(self):
+        super().setUp()
+        self.patch(self.env.registry["dwo.approval.flow"], "_ai_complete", mock_complete)  # never the network
 
     # -- helpers ---------------------------------------------------------
     def _graph(self, states, transitions, **extra):
@@ -164,7 +171,7 @@ class TestApprovalFlow(TransactionCase):
         flow.unlink()
         by_field.unlink()
 
-    def test_ai_suggest_mock(self):
+    def test_ai_suggest(self):
         Flow = self.env["dwo.approval.flow"]
         empty = Flow.ai_suggest(self.model.id, "custom", False, "  ")
         self.assertIn("errors", empty)
@@ -474,3 +481,51 @@ class TestApprovalFlow(TransactionCase):
             flow.with_user(self.alice).write({"name": "hack"})
         with self.assertRaises(AccessError):
             self.env["dwo.approval.log"].with_user(self.alice).search([])
+
+@tagged("post_install", "-at_install")
+class TestAiGateway(TransactionCase):
+    """The real ``_ai_complete`` over a fake network: what is sent, and what the person reads when it fails."""
+
+    def call(self, response, messages=None):
+        sent = {}
+
+        def rpc(url, method="call", params=None, timeout=15):
+            if isinstance(response, Exception):
+                raise response
+            sent.update(url=url, params=params)
+            return response
+        with patch("odoo.addons.iap.tools.iap_tools.iap_jsonrpc", rpc):
+            text = self.env["dwo.approval.flow"]._ai_complete("SYSTEM", messages or [{"role": "user", "content": "REQ"}])
+        return text, sent
+
+    def test_success_sends_the_prompt_and_nothing_else(self):
+        text, sent = self.call({"status": "success", "content": "{}"})
+        self.assertEqual(text, "{}")
+        self.assertTrue(sent["url"].endswith("/api/olg/1/chat"))
+        self.assertEqual(set(sent["params"]), {"prompt", "conversation_history", "database_id"})
+        self.assertEqual(sent["params"]["prompt"], "SYSTEM\n\nREQUEST\nREQ")
+        self.assertEqual(sent["params"]["conversation_history"], [])
+
+    def test_a_retry_sends_the_first_turns_as_history(self):
+        messages = [{"role": "user", "content": "REQ"}, {"role": "assistant", "content": "bad"},
+                    {"role": "user", "content": "Errors: x"}]
+        _text, sent = self.call({"status": "success", "content": "{}"}, messages)
+        self.assertEqual(sent["params"]["prompt"], "Errors: x")
+        history = sent["params"]["conversation_history"]
+        self.assertEqual([m["role"] for m in history], ["user", "assistant"])
+        self.assertEqual(history[0]["content"], "SYSTEM\n\nREQUEST\nREQ")
+        self.assertEqual(messages[0]["content"], "REQ")  # the caller's list is left as it was
+
+    def test_failures_become_messages(self):
+        for response, word in (({"status": "error_prompt_too_long"}, "too long"), ({"status": "limit_call_reached"}, "limit"),
+                               ({"status": "anything"}, "could not answer"), (AccessError("down"), "cannot be reached")):
+            with self.assertRaises(UserError, msg=str(response)) as ctx:
+                self.call(response)
+            self.assertIn(word, str(ctx.exception))
+
+    def test_the_designer_shows_the_failure_in_its_dialog(self):
+        model = self.env["ir.model"]._get("res.partner")
+        with patch("odoo.addons.iap.tools.iap_tools.iap_jsonrpc", lambda *a, **k: {"status": "limit_call_reached"}):
+            result = self.env["dwo.approval.flow"].ai_suggest(model.id, "custom", False, "draft, review, approved")
+        self.assertEqual(len(result["errors"]), 1)
+        self.assertIn("limit", result["errors"][0])

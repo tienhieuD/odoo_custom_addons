@@ -1,24 +1,27 @@
 # -*- coding: utf-8 -*-
 """The "AI" button of the designer: describe a flow in words, get a JSON suggestion.
 
-The model call itself is ``_ai_complete``. For now it is a MOCK that returns a random flow;
-replace its body with the real API call (it gets the system prompt and the user message and
-must return the text the AI answered). Everything around it (the prompt, the checks, the retry
-when the JSON is rejected) stays the same.
+The model call is ``_ai_complete``: Odoo's own AI gateway (the one of the HTML editor). It gets the
+system prompt and the messages and returns the text the AI answered. Around it: the prompt, the
+checks (same code as Import) and one retry with the errors when the JSON is rejected.
 """
 import json
 import logging
-import random
 import re
 
+import requests
+
 from odoo import api, models
+from odoo.exceptions import AccessError, UserError
 from odoo.tools import file_open
 
 _logger = logging.getLogger(__name__)
 
 PROMPT_FILE = "dwo_approval_flow/docs/AI_PROMPT.md"
 PROMPT_START, PROMPT_END = "=== SYSTEM PROMPT START ===", "=== SYSTEM PROMPT END ==="
-MAX_TRIES = 3
+MAX_TRIES = 2  # with AI_TIMEOUT, well under the 120 s a worker is allowed
+AI_TIMEOUT = 45  # seconds per call
+DEFAULT_OLG_ENDPOINT = "https://olg.api.odoo.com"
 MAX_FIELDS, MAX_GROUPS, MAX_USERS, MAX_OTHERS = 80, 60, 100, 40
 RULE_TYPES = ("selection", "many2one", "boolean", "date", "datetime", "integer", "float", "monetary", "char")
 
@@ -93,76 +96,37 @@ class DwoApprovalFlow(models.Model):
         return "\n".join(lines)
 
     # ------------------------------------------------------------------
-    # the model call (MOCK)
+    # the model call
     # ------------------------------------------------------------------
     @api.model
     def _ai_complete(self, system, messages, flow=None):
         """Send ``system`` and ``messages`` (``[{"role": ..., "content": ...}]``) to the AI, return its text.
 
-        MOCK: ignores the prompt and answers with a random valid flow. Replace the body with the real call.
+        Odoo's own AI gateway, the one the HTML editor of Odoo uses (no key to set). It has no system role: the fixed
+        prompt and the CONTEXT go in front of the first message. What leaves the server: that prompt (field, group,
+        user, template and server action names, no record) and the person's request.
         """
-        _logger.info("AI mock: system prompt %d chars, %d message(s)", len(system), len(messages))
-        match = re.search(r"^existing_flow: (\{.*?\n\})\s*$", system, re.S | re.M)
+        from odoo.addons.iap.tools import iap_tools  # imported here: the module does not depend on IAP
+        params = self.env["ir.config_parameter"].sudo()
+        endpoint = (params.get_str("html_editor.olg_api_endpoint") or params.get_str("web_editor.olg_api_endpoint")
+                    or DEFAULT_OLG_ENDPOINT)
+        turns = [dict(m) for m in messages]
+        turns[0]["content"] = system + "\n\nREQUEST\n" + turns[0]["content"]
         try:
-            current = json.loads(match.group(1)) if match else None
-        except ValueError:
-            current = None
-        return json.dumps(self._ai_mock_flow(flow, current), indent=1)
-
-    def _ai_mock_edit(self, flow, data, rnd):
-        """MOCK of an edit: keep the flow, add one state (or recolor one in field mode)."""
-        states, transitions = data["states"], data["transitions"]
-        if flow.state_mode == "field" or not states:
-            rnd.choice(states)["color"] = rnd.randint(1, 11)
-        else:
-            last = states[-1]
-            key = "extra_review_%d" % rnd.randint(10, 99)
-            states.append({"key": key, "name": "Extra review", "x": last.get("x", 0) + 220, "y": 170,
-                           "color": 2, "visible": True})
-            transitions.append({"name": "Send to extra review", "from": last["key"], "to": key, "color": 0,
-                                "who": None, "rules": [], "actions": []})
-        data["notes"] = ["Mock answer: your flow with a small random change, not built from your description."]
-        return data
-
-    def _ai_mock_flow(self, flow, current=None):
-        rnd = random.Random()
-        if current:
-            return self._ai_mock_edit(flow, current, rnd)
-        data = {"schema": "dwo_approval_flow/1", "name": flow.name or "AI suggested flow",
-                "model": flow.model_name, "state_mode": flow.state_mode,
-                "state_field": flow.state_field_id.name or "", "statusbar": "replace"}
-        if flow.state_mode == "field" and flow.state_field_id:
-            values = flow._field_values()
-            states = [{"key": flow._state_key(v, label), "name": label} for v, label in values]
-        else:
-            pool = ["Draft", "Submitted", "In review", "Approved by leader", "Approved by manager",
-                    "Waiting for finance", "Approved", "Rejected", "Cancelled"]
-            names = ["Draft"] + sorted(rnd.sample(pool[1:7], rnd.randint(2, 4)), key=pool.index) + ["Rejected"]
-            states = [{"key": re.sub(r"\W+", "_", n.lower()), "name": n} for n in names]
-        colors = [0, 4, 2, 10, 10, 8, 1]
-        for index, st in enumerate(states):
-            st.update(x=10 + 220 * index, y=170, color=colors[min(index, len(colors) - 1)], visible=True)
-        if states and states[-1]["name"] == "Rejected":
-            states[-1].update(color=1, visible=False)
-        transitions = []
-        main = [s for s in states if s["name"] != "Rejected"]
-        rejected = next((s for s in states if s["name"] == "Rejected"), None)
-        for a, b in zip(main, main[1:]):
-            who = None
-            if a is not main[0]:
-                who = {"approvers": [{"type": "group", "value": rnd.choice(["base.group_user", "base.group_system"])}],
-                       "approvals": {"mode": "any", "n": 1}}
-            transitions.append({"name": "Submit" if a is main[0] else "Approve", "from": a["key"], "to": b["key"],
-                                "color": 0 if a is main[0] else 10, "who": who, "rules": [], "actions": []})
-            if rejected and a is not main[0]:
-                transitions.append({"name": "Reject", "from": a["key"], "to": rejected["key"], "color": 1,
-                                    "ask_reason": True, "who": who, "rules": [], "actions": []})
-        if rejected and main:
-            transitions.append({"name": "Reopen", "from": rejected["key"], "to": main[0]["key"], "color": 0,
-                                "who": None, "rules": [], "actions": []})
-        data.update(states=states, transitions=transitions,
-                    notes=["Mock answer: a random flow, not built from your description."])
-        return data
+            response = iap_tools.iap_jsonrpc(endpoint + "/api/olg/1/chat", params={
+                "prompt": turns[-1]["content"], "conversation_history": turns[:-1],
+                "database_id": params.get_str("database.uuid")}, timeout=AI_TIMEOUT)
+        except (AccessError, requests.RequestException):
+            raise UserError(self.env._("The AI service cannot be reached. Try again later."))
+        status = (response or {}).get("status")
+        if status == "success":
+            return response["content"]
+        if status == "error_prompt_too_long":
+            raise UserError(self.env._("The request is too long for the AI service. Say it in fewer words."))
+        if status == "limit_call_reached":
+            raise UserError(self.env._("The AI service refused the request: the limit of this database is reached. "
+                                       "Try again later."))
+        raise UserError(self.env._("The AI service could not answer. Try again later."))
 
     # ------------------------------------------------------------------
     # called by the designer
@@ -191,7 +155,10 @@ class DwoApprovalFlow(models.Model):
         messages = [{"role": "user", "content": request}]
         errors = []
         for _attempt in range(MAX_TRIES):
-            answer = self._ai_complete(system, messages, flow)
+            try:
+                answer = self._ai_complete(system, messages, flow)
+            except UserError as error:
+                return {"errors": [str(error)]}
             messages.append({"role": "assistant", "content": answer})
             text = re.sub(r"^```(?:json)?\s*|\s*```$", "", (answer or "").strip())
             result = self.share_to_graph(flow.model_id.id, flow.state_mode, flow.state_field_id.id or False,
