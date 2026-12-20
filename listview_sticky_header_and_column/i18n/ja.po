@@ -1,0 +1,59 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* listview_sticky_header_and_column
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260412\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 02:59+0000\n"
+"PO-Revision-Date: 2026-12-20 02:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: listview_sticky_header_and_column
+#. odoo-javascript
+#: code:addons/listview_sticky_header_and_column/static/src/js/main.js:0
+msgid "Freeze columns"
+msgstr "列を固定"
+
+#. module: listview_sticky_header_and_column
+#. odoo-javascript
+#: code:addons/listview_sticky_header_and_column/static/src/js/main.js:0
+msgid "Freeze left up to here"
+msgstr "ここまで左に固定"
+
+#. module: listview_sticky_header_and_column
+#. odoo-javascript
+#: code:addons/listview_sticky_header_and_column/static/src/js/main.js:0
+msgid "Freeze right from here"
+msgstr "ここから右を固定"
+
+#. module: listview_sticky_header_and_column
+#. odoo-javascript
+#: code:addons/listview_sticky_header_and_column/static/src/js/main.js:0
+msgid "Left freeze released: frozen zones cannot overlap."
+msgstr "左側の固定を解除しました。固定領域は重なりません。"
+
+#. module: listview_sticky_header_and_column
+#. odoo-javascript
+#: code:addons/listview_sticky_header_and_column/static/src/js/main.js:0
+msgid "Right freeze released: frozen zones cannot overlap."
+msgstr "右側の固定を解除しました。固定領域は重なりません。"
+
+#. module: listview_sticky_header_and_column
+#. odoo-javascript
+#: code:addons/listview_sticky_header_and_column/static/src/js/main.js:0
+msgid "Unfreeze all"
+msgstr "すべての固定を解除"
+
+#. module: listview_sticky_header_and_column
+#. odoo-javascript
+#: code:addons/listview_sticky_header_and_column/static/src/js/main.js:0
+msgid "Unfreeze this column"
+msgstr "この列の固定を解除"

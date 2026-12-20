@@ -1,5 +1,6 @@
 /** @odoo-module **/
 import { patch } from "@web/core/utils/patch";
+import { _t } from "@web/core/l10n/translation";
 import { ListRenderer } from "@web/views/list/list_renderer";
 import {
     onWillDestroy,
@@ -18,6 +19,9 @@ const PIN_EXCLUDED_CLASSES = [
 ];
 const PIN_BUTTON_CLASS = 'display-on-hover js_pin_this_column';
 const PIN_ICON_HTML = '<i class="fa fa-thumb-tack"></i>';
+const PIN_MENU_CLASS = 'lshc-pin-menu';
+// Under this width the right pin is switched off (the table needs the room)
+const RIGHT_PIN_MIN_WIDTH = 768;
 const SLEEP_DELAY = 300;
 const MOUNTED_SLEEP_DELAY = 100;
 let lshcUidCounter = 0;
@@ -42,15 +46,15 @@ patch(ListRenderer.prototype, "listview_sticky_header_and_column.ListRenderer", 
         this.lshcUid = ++lshcUidCounter;
 
         onWillDestroy(() => {
+            this.lshcClosePinMenu();
             this.lshcRemoveOldStyle();
         });
 
         onMounted(async () => {
             this.lshcMarkStickyHead();
             this.lshcRemoveOldStyle();
-            const columnIndex = this.lshcGetColumnIndex();
-            if (columnIndex !== null) {
-                await this.lshcFreezeColumnListView(columnIndex);
+            if (this.lshcHasPin()) {
+                await this.lshcFreezeColumnListView();
             }
             await this.lshcSleep(MOUNTED_SLEEP_DELAY);
             this.lshcAddPinButtons();
@@ -126,13 +130,32 @@ patch(ListRenderer.prototype, "listview_sticky_header_and_column.ListRenderer", 
         const thElements = el.querySelectorAll(PIN_TARGET_SELECTOR);
         thElements.forEach(th => {
             if (PIN_EXCLUDED_CLASSES.some(cls => th.classList.contains(cls))) return;
-            if (!th.querySelector(`.${PIN_BUTTON_CLASS.split(' ')[1]}`)) {
+            if (!th.querySelector('.js_pin_this_column')) {
                 const span = document.createElement('span');
                 span.className = PIN_BUTTON_CLASS;
                 span.innerHTML = PIN_ICON_HTML;
                 span.addEventListener('click', this._onPinThisColumnClick.bind(this));
                 th.appendChild(span);
             }
+        });
+        this.lshcMarkPinButtons();
+    },
+
+    /**
+     * Light up the pin buttons of the columns that start/end a pinned zone, and give them a tooltip
+     */
+    lshcMarkPinButtons() {
+        const el = this.lshcGetRootElement();
+        if (!el) return;
+        const left = this.lshcGetColumnIndex();
+        const right = this.lshcGetRightKey();
+        el.querySelectorAll(PIN_TARGET_SELECTOR).forEach(th => {
+            const index = Array.prototype.indexOf.call(th.parentNode.children, th);
+            const btn = th.querySelector('.js_pin_this_column');
+            if (!btn) return;
+            const active = (left !== null && left === index) || (right !== null && right === this.lshcWidthKey(th));
+            btn.classList.toggle('lshc-active', active);
+            btn.title = _t("Freeze columns");
         });
     },
 
@@ -148,27 +171,191 @@ patch(ListRenderer.prototype, "listview_sticky_header_and_column.ListRenderer", 
     },
 
     /**
-     * Handle pin button click
+     * Click on the pin button of a header: open (or close) the menu Freeze left / Freeze right / Unfreeze
      * @param {Event} e click event
      */
-    async _onPinThisColumnClick(e) {
+    _onPinThisColumnClick(e) {
         e.stopPropagation();
         e.preventDefault();
         const th = e.target.closest('th');
-        const columnIndex = Array.prototype.indexOf.call(th.parentNode.children, th);
-        const savedColumnIndex = this.lshcGetColumnIndex();
+        const wasOpen = this.lshcPinMenuTh === th;
+        this.lshcClosePinMenu();
+        if (!wasOpen) {
+            this.lshcOpenPinMenu(th, th.querySelector('.js_pin_this_column'));
+        }
+    },
 
-        if (savedColumnIndex !== null && savedColumnIndex === columnIndex) {
-            // Unpin: forget the column (null = nothing pinned), never store a sentinel like -1
+    lshcOpenPinMenu(th, anchor) {
+        const columnIndex = Array.prototype.indexOf.call(th.parentNode.children, th);
+        const isLeft = this.lshcGetColumnIndex() === columnIndex;
+        const isRight = this.lshcGetRightKey() !== null && this.lshcGetRightKey() === this.lshcWidthKey(th);
+        const items = [
+            ['left', _t("Freeze left up to here"), isLeft, false],
+        ];
+        // On a narrow screen the table needs the room: no right freeze
+        if (window.matchMedia(`(min-width: ${RIGHT_PIN_MIN_WIDTH}px)`).matches) {
+            items.push(['right', _t("Freeze right from here"), isRight, false]);
+        }
+        // "Unfreeze" frees this column only (and the ones beyond it, up to the end of its zone); enabled inside a zone
+        const leftIndex = this.lshcGetColumnIndex();
+        const rightIndex = this.lshcRightIndex(th.parentNode);
+        const inZone = (leftIndex !== null && columnIndex <= leftIndex) || (rightIndex !== null && columnIndex >= rightIndex);
+        items.push(['unfreeze', _t("Unfreeze this column"), false, !inZone]);
+        items.push(['unfreeze_all', _t("Unfreeze all"), false, !this.lshcHasPin()]);
+
+        const menu = document.createElement('div');
+        menu.className = PIN_MENU_CLASS;
+        menu.setAttribute('role', 'menu');
+        for (const [action, label, checked, disabled] of items) {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'lshc-pin-item' + (checked ? ' lshc-checked' : '');
+            item.dataset.lshcAction = action;
+            item.disabled = disabled;
+            item.textContent = (checked ? '\u2713 ' : '') + label;
+            item.addEventListener('click', async (ev) => {
+                ev.stopPropagation();
+                ev.preventDefault();
+                this.lshcClosePinMenu();
+                await this.lshcPinAction(action, th);
+            });
+            menu.appendChild(item);
+        }
+        document.body.appendChild(menu);
+        const r = anchor.getBoundingClientRect();
+        const w = menu.offsetWidth;
+        menu.style.top = `${Math.round(r.bottom + 2)}px`;
+        menu.style.left = `${Math.max(4, Math.min(window.innerWidth - w - 4, Math.round(r.right - w)))}px`;
+        this.lshcPinMenu = menu;
+        this.lshcPinMenuTh = th;
+        // Close on any click elsewhere, scroll, resize or Escape
+        const close = (ev) => {
+            if (ev.type === 'keydown' && ev.key !== 'Escape') return;
+            if (ev.type === 'mousedown' && menu.contains(ev.target)) return;
+            if (ev.type === 'scroll' && menu.contains(ev.target)) return;
+            this.lshcClosePinMenu();
+        };
+        const events = ['mousedown', 'scroll', 'resize', 'keydown'];
+        events.forEach(name => window.addEventListener(name, close, true));
+        this.lshcPinMenuCleanup = () => events.forEach(name => window.removeEventListener(name, close, true));
+    },
+
+    lshcClosePinMenu() {
+        this.lshcPinMenu?.remove();
+        this.lshcPinMenuCleanup?.();
+        this.lshcPinMenu = null;
+        this.lshcPinMenuTh = null;
+        this.lshcPinMenuCleanup = null;
+    },
+
+    async lshcPinAction(action, th) {
+        const columnIndex = Array.prototype.indexOf.call(th.parentNode.children, th);
+        if (action === 'unfreeze_all') {
             this.lshcClearColumnIndex();
+            this.lshcClearRightKey();
+        } else if (action === 'unfreeze') {
+            const leftIndex = this.lshcGetColumnIndex();
+            const rightIndex = this.lshcRightIndex(th.parentNode);
+            if (leftIndex !== null && columnIndex <= leftIndex) {
+                // the left zone ends on the column before this one (nothing left of it: no pin)
+                const prev = th.previousElementSibling;
+                if (prev && this.lshcWidthKey(prev) !== null) {
+                    this.lshcSaveColumnIndex(columnIndex - 1);
+                } else {
+                    this.lshcClearColumnIndex();
+                }
+            }
+            if (rightIndex !== null && columnIndex >= rightIndex) {
+                // the right zone starts on the next column (this was the last one: no pin)
+                let next = th.nextElementSibling;
+                while (next && this.lshcWidthKey(next) === null) next = next.nextElementSibling;
+                if (next) {
+                    this.lshcSaveRightKey(this.lshcWidthKey(next));
+                } else {
+                    this.lshcClearRightKey();
+                }
+            }
+        } else if (action === 'left') {
+            if (this.lshcGetColumnIndex() === columnIndex) {
+                // Same column again: unpin (null = nothing pinned, never a sentinel like -1)
+                this.lshcClearColumnIndex();
+            } else {
+                // The two zones must not overlap: the new pin wins
+                const rightIndex = this.lshcRightIndex(th.parentNode);
+                if (rightIndex !== null && rightIndex <= columnIndex) {
+                    this.lshcClearRightKey();
+                    this.lshcNotify(_t("Right freeze released: frozen zones cannot overlap."));
+                }
+                this.lshcSaveColumnIndex(columnIndex);
+            }
+        } else if (action === 'right') {
+            const key = this.lshcWidthKey(th);
+            if (key === null) return;
+            if (this.lshcGetRightKey() === key) {
+                this.lshcClearRightKey();
+            } else {
+                const leftIndex = this.lshcGetColumnIndex();
+                if (leftIndex !== null && leftIndex >= columnIndex) {
+                    this.lshcClearColumnIndex();
+                    this.lshcNotify(_t("Left freeze released: frozen zones cannot overlap."));
+                }
+                this.lshcSaveRightKey(key);
+            }
+        }
+        await this.lshcRefreshPins();
+    },
+
+    /**
+     * Apply the pins after a change: freeze the zones, or give the widths back to Odoo when nothing is pinned
+     */
+    async lshcRefreshPins() {
+        if (this.lshcHasPin()) {
+            await this.lshcFreezeColumnListView();
+        } else {
             this.lshcRemoveOldStyle();
             // Sticky is off: forget the remembered widths and go back to the Odoo widths
             this.lshcClearWidths();
             this.lshcResetOdooWidths();
-        } else {
-            this.lshcSaveColumnIndex(columnIndex);
-            await this.lshcFreezeColumnListView(columnIndex);
         }
+        this.lshcMarkPinButtons();
+    },
+
+    lshcNotify(message) {
+        this.env.services.notification?.add(message, { type: 'info' });
+    },
+
+    lshcHasPin() {
+        return this.lshcGetColumnIndex() !== null || this.lshcGetRightKey() !== null;
+    },
+
+    /**
+     * Remembered "pin right": the key (field name) of the first column of the right zone, or null.
+     * A key, not an index, so that showing/hiding optional columns does not move the zone.
+     * @returns {string|null}
+     */
+    lshcGetRightKey() {
+        const result = localStorage.getItem(`${this.lshcConfig('viewKey')}__right`);
+        return result ? result : null;
+    },
+
+    lshcSaveRightKey(key) {
+        localStorage.setItem(`${this.lshcConfig('viewKey')}__right`, key);
+    },
+
+    lshcClearRightKey() {
+        localStorage.removeItem(`${this.lshcConfig('viewKey')}__right`);
+    },
+
+    /**
+     * Position (among the cells of the header row) of the first column of the right zone
+     * @param {HTMLElement} headerRow the `thead tr`
+     * @returns {number|null} null when nothing is pinned right, or the column is not there any more
+     */
+    lshcRightIndex(headerRow) {
+        const key = this.lshcGetRightKey();
+        if (key === null) return null;
+        const index = Array.from(headerRow.children).findIndex(th => this.lshcWidthKey(th) === key);
+        return index < 0 ? null : index;
     },
 
     /**
@@ -243,7 +430,7 @@ patch(ListRenderer.prototype, "listview_sticky_header_and_column.ListRenderer", 
      */
     lshcSaveWidths() {
         const el = this.lshcGetRootElement();
-        if (!el || this.lshcGetColumnIndex() === null) return;
+        if (!el || !this.lshcHasPin()) return;
         const widths = {};
         el.querySelectorAll('thead tr th').forEach(th => {
             const key = this.lshcWidthKey(th);
@@ -303,7 +490,7 @@ patch(ListRenderer.prototype, "listview_sticky_header_and_column.ListRenderer", 
     lshcApplyWidths() {
         const el = this.lshcGetRootElement();
         const table = el?.querySelector('table');
-        if (!table || this.lshcGetColumnIndex() === null) return;
+        if (!table || !this.lshcHasPin()) return;
         const widths = this.lshcGetWidths();
         if (!Object.keys(widths).length || this.columnWidths?.resizing || this.resizing) return;
         const headers = Array.from(table.querySelectorAll('thead tr th'));
@@ -322,10 +509,9 @@ patch(ListRenderer.prototype, "listview_sticky_header_and_column.ListRenderer", 
     },
 
     /**
-     * Freeze columns in the list view
-     * @param {number} columnIndex index of the column to freeze
+     * Freeze columns in the list view: the left zone (columns 0..left) and the right zone (right..last)
      */
-    async lshcFreezeColumnListView(columnIndex) {
+    async lshcFreezeColumnListView() {
         const el = this.lshcGetRootElement();
         const styleName = this.lshcConfig('key');
 
@@ -367,48 +553,88 @@ patch(ListRenderer.prototype, "listview_sticky_header_and_column.ListRenderer", 
 
         // Calculate offsets and create freeze styles
         const headerTableRow = el.querySelector('table thead tr');
-        const pinnedColumns = Array.from(headerTableRow.querySelectorAll('th')).slice(0, columnIndex + 1);
+        if (!headerTableRow) return;
+        const allHeaders = Array.from(headerTableRow.children);
+        const leftIndex = this.lshcGetColumnIndex();
+        let rightIndex = this.lshcRightIndex(headerTableRow);
+        if (rightIndex !== null && leftIndex !== null && rightIndex <= leftIndex) {
+            rightIndex = null; // zones never overlap (the pin made last wins, see the click handlers)
+        }
+        const leftColumns = leftIndex === null ? [] : allHeaders.slice(0, leftIndex + 1);
+        const rightColumns = rightIndex === null ? [] : allHeaders.slice(rightIndex);
 
         // `left` = sum of the widths of the previous pinned columns. Do not use `offsetLeft`:
         // once a column is sticky it reflects the scroll-shifted position, not the natural one.
         const baseBg = lshcOpaqueBackground(el);
-        const buildStyles = () => {
+        const buildLeftOffsets = () => {
             let acc = 0;
-            return pinnedColumns.map(th => {
-                const offsetLeft = acc;
+            return leftColumns.map(th => {
+                const offset = acc;
                 acc += th.getBoundingClientRect().width;
-                return offsetLeft;
+                return offset;
             });
         };
-        const buildCss = () => buildStyles().map((offsetLeft, index) => {
-            const cssNthChildIndex = index + 1;
-            return `
-                ${scope} table thead tr th:nth-child(${cssNthChildIndex}),
-                ${scope} table tfoot tr td:nth-child(${cssNthChildIndex}),
-                ${scope} table tbody tr.o_data_row td:nth-child(${cssNthChildIndex}) {
+        // `right` = sum of the widths of the pinned columns after this one
+        const buildRightOffsets = () => {
+            let acc = 0;
+            const offsets = new Array(rightColumns.length);
+            for (let i = rightColumns.length - 1; i >= 0; i--) {
+                offsets[i] = acc;
+                acc += rightColumns[i].getBoundingClientRect().width;
+            }
+            return offsets;
+        };
+        // One block of rules per pinned column. `side` is 'left' or 'right'; `edge` marks the column next to the free
+        // area (last of the left zone, first of the right zone): it gets the thin border.
+        // The box-shadow value is built from plain strings: Odoo minifies the JS and would squeeze the spaces
+        // out of the text parts of a template literal (`1px 0` -> `1px0`), which makes the whole value invalid.
+        const rowColors = 'inset 0 0 0 9999px var(--table-bg-state, var(--table-bg-type, var(--table-accent-bg, transparent)))';
+        const shadowOf = (side, edge) => {
+            const sign = side === 'left' ? 1 : -1;
+            // thin border + soft shadow on the edge next to the scrolling part
+            return (edge ? [(-sign) + 'px 0 0 #dee2e6 inset', (6 * sign) + 'px 0 6px -4px rgba(0, 0, 0, 0.28)'] : [])
+                .concat([rowColors]).join(', ');
+        };
+        const columnCss = (position, side, offset, edge) => `
+                ${scope} table thead tr th:nth-child(${position}),
+                ${scope} table tfoot tr td:nth-child(${position}),
+                ${scope} table tbody tr.o_data_row td:nth-child(${position}) {
                     position: sticky;
-                    left: ${offsetLeft}px;
+                    ${side}: ${offset}px;
                     z-index: 1;
-                    /* theme row colors (stripe/hover/focus); border only on the last pinned column */
-                    box-shadow: ${index === pinnedColumns.length - 1 ? '-1px 0 0 #dee2e6 inset,' : ''}
-                        inset 0 0 0 9999px var(--table-bg-state, var(--table-bg-type, var(--table-accent-bg)));
+                    /* theme row colors (stripe/hover/focus); border and shadow only on the column next to the free area */
+                    box-shadow: ${shadowOf(side, edge)};
                 }
-                ${scope} table tfoot tr td:nth-child(${cssNthChildIndex}),
-                ${scope} table tbody tr.o_data_row td:nth-child(${cssNthChildIndex}) {
+                ${scope} table tfoot tr td:nth-child(${position}),
+                ${scope} table tbody tr.o_data_row td:nth-child(${position}) {
                     background-color: ${baseBg};
                 }
-                ${scope} table thead tr th:nth-child(${cssNthChildIndex}) {
+                ${scope} table thead tr th:nth-child(${position}) {
                     top: 0;
                     z-index: 10;
                 }
-                /* The row being edited keeps its pinned cells above the other rows' pinned cells and the
-                   pinned header: a Many2one dropdown opened in it is a child of that cell and would
-                   otherwise be painted under them (same selector, declared later so it wins). */
-                ${scope} table tbody tr.o_selected_row td:nth-child(${cssNthChildIndex}) {
+                /* A dropdown opened from a field in this row (e.g. a Many2one autocomplete) is
+                   rendered as an absolutely-positioned child of this very cell, with its own
+                   very high z-index (see web's autocomplete.scss) -- but sibling sticky <td>s
+                   of the rows below still paint over it: browsers give position:sticky table
+                   cells their own compositing layer, and layers with equal z-index can end up
+                   ordered by paint/DOM order rather than by the dropdown's own (much higher)
+                   z-index, since the dropdown's stacking context is nested one level deeper.
+                   Raising the EDITED row's pinned cell above every other row's (same selector,
+                   declared later so it wins the tie) lifts the dropdown along with it, without
+                   having to detect "is a dropdown currently open" at all. */
+                ${scope} table tbody tr.o_selected_row td:nth-child(${position}) {
                     z-index: 20;
                 }
             `;
-        }).join('');
+        const buildCss = () => {
+            const left = buildLeftOffsets().map((offset, i) =>
+                columnCss(i + 1, 'left', offset, i === leftColumns.length - 1)).join('');
+            const right = buildRightOffsets().map((offset, i) =>
+                columnCss(rightIndex + i + 1, 'right', offset, i === 0)).join('');
+            // narrow screens: no right pin
+            return left + (right ? `@media (min-width: ${RIGHT_PIN_MIN_WIDTH}px) { ${right} }` : '');
+        };
 
         const newStyleNode = document.createElement('style');
         newStyleNode.setAttribute('name', styleName);
@@ -416,10 +642,10 @@ patch(ListRenderer.prototype, "listview_sticky_header_and_column.ListRenderer", 
         newStyleNode.textContent = buildCss();
         document.head.appendChild(newStyleNode);
 
-        // Recompute `left` whenever a pinned column is resized (e.g. drag & drop)
+        // Recompute `left`/`right` whenever a pinned column is resized (e.g. drag & drop)
         this.lshcResizeObserver = new ResizeObserver(() => {
             newStyleNode.textContent = buildCss();
         });
-        pinnedColumns.forEach(th => this.lshcResizeObserver.observe(th));
+        [...leftColumns, ...rightColumns].forEach(th => this.lshcResizeObserver.observe(th));
     }
 });
