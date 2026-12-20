@@ -1,11 +1,16 @@
 /** @odoo-module **/
 import ListRenderer from 'web.ListRenderer';
 import localStorage from 'web.local_storage';
+import core from 'web.core';
 
 (function () {
     "use strict";
+    var _t = core._t;
     var MODULE_KEY = 'listview_sticky_header_and_column';
     var PIN_CLASS = 'js_pin_this_column';
+    var MENU_CLASS = 'lshc-pin-menu';
+    // Under this width the right freeze is switched off (the table needs the room)
+    var RIGHT_MIN_WIDTH = 768;
     var uidCounter = 0;
 
     /** First non-transparent background colour found going up from `el` (white if none). */
@@ -28,6 +33,7 @@ import localStorage from 'web.local_storage';
         },
 
         destroy: function () {
+            this._lshcCloseMenu();
             this._lshcRemoveOldStyle();
             this._super.apply(this, arguments);
         },
@@ -42,10 +48,10 @@ import localStorage from 'web.local_storage';
                     if (self.isDestroyed && self.isDestroyed()) {
                         return;
                     }
-                    var columnIndex = self._lshcGetColumnIndex();
-                    if (columnIndex !== null) {
-                        self._lshcFreezeColumnListView(columnIndex);
+                    if (self._lshcHasPin()) {
+                        self._lshcFreezeColumnListView();
                     }
+                    self._lshcMarkPinButtons();
                     self._lshcListenResize();
                     self._lshcApplyWidths();
                 }, 300);
@@ -65,7 +71,7 @@ import localStorage from 'web.local_storage';
                 .on('click', function (e) {
                     e.stopPropagation();
                     e.preventDefault();
-                    self._lshcOnPinClick($(e.currentTarget).closest('th'));
+                    self._lshcToggleMenu($(e.currentTarget).closest('th'), e.currentTarget);
                 })
                 .appendTo($cell);
             return $cell;
@@ -109,7 +115,7 @@ import localStorage from 'web.local_storage';
 
         /** Remember the widths of the columns, only while a column is pinned. */
         _lshcSaveWidths: function () {
-            if (this._lshcGetColumnIndex() === null || !this.el) {
+            if (!this._lshcHasPin() || !this.el) {
                 return;
             }
             var self = this;
@@ -151,7 +157,7 @@ import localStorage from 'web.local_storage';
         _lshcApplyWidths: function () {
             var self = this;
             var table = this.el && this.el.querySelector('table');
-            if (!table || this._lshcGetColumnIndex() === null || this.isResizing) {
+            if (!table || !this._lshcHasPin() || this.isResizing) {
                 return;
             }
             var widths = this._lshcGetWidths();
@@ -248,24 +254,220 @@ import localStorage from 'web.local_storage';
             $('style[name="' + MODULE_KEY + '"][data-owner="' + this.lshcUid + '"]').remove();
         },
 
-        _lshcOnPinClick: function ($th) {
+        // ------------------------------------------------------------------ right pin key
+        /** Key of the column where the right zone starts (the field name, see _lshcWidthKey); null when none. */
+        _lshcGetRightKey: function () {
+            var value = localStorage.getItem(this._lshcGetKey() + '__right');
+            return value === null || value === '' ? null : value;
+        },
+
+        _lshcSaveRightKey: function (key) {
+            localStorage.setItem(this._lshcGetKey() + '__right', key);
+        },
+
+        _lshcClearRightKey: function () {
+            localStorage.removeItem(this._lshcGetKey() + '__right');
+        },
+
+        _lshcHasPin: function () {
+            return this._lshcGetColumnIndex() !== null || this._lshcGetRightKey() !== null;
+        },
+
+        /** Index of the first column of the right zone in the header row, null when none */
+        _lshcRightIndex: function ($headRow) {
+            var self = this;
+            var key = this._lshcGetRightKey();
+            if (key === null) {
+                return null;
+            }
+            var found = null;
+            $headRow.children('th').each(function (i) {
+                if (found === null && self._lshcWidthKey(this) === key) {
+                    found = i;
+                }
+            });
+            return found;
+        },
+
+        _lshcNotify: function (message) {
+            if (typeof this.displayNotification === 'function') {
+                this.displayNotification({message: message, type: 'info'});
+            } else if (typeof this.do_notify === 'function') {
+                this.do_notify(_t("Freeze"), message);
+            }
+        },
+
+        /** Light up the pin button of the columns that start/end a frozen zone */
+        _lshcMarkPinButtons: function () {
+            var self = this;
+            if (!this.el) {
+                return;
+            }
+            var left = this._lshcGetColumnIndex();
+            var right = this._lshcGetRightKey();
+            this.$('table thead tr').first().children('th').each(function (i) {
+                var active = (left !== null && left === i) || (right !== null && right === self._lshcWidthKey(this));
+                $(this).find('.' + PIN_CLASS).toggleClass('lshc-active', active).attr('title', _t("Freeze columns"));
+            });
+        },
+
+        // ------------------------------------------------------------------ menu of the pin button
+        _lshcToggleMenu: function ($th, anchor) {
+            var wasOpen = this._lshcMenuTh && this._lshcMenuTh[0] === $th[0];
+            this._lshcCloseMenu();
+            if (!wasOpen) {
+                this._lshcOpenMenu($th, anchor);
+            }
+        },
+
+        _lshcOpenMenu: function ($th, anchor) {
+            var self = this;
             var columnIndex = $th.index();
-            var saved = this._lshcGetColumnIndex();
-            if (saved !== null && saved === columnIndex) {
-                // Unpin: null = nothing pinned, never store a sentinel like -1
+            var leftIndex = this._lshcGetColumnIndex();
+            var rightIndex = this._lshcRightIndex($th.parent());
+            var rightKey = this._lshcGetRightKey();
+            var items = [['left', _t("Freeze left up to here"), leftIndex === columnIndex, false]];
+            // On a narrow screen the table needs the room: no right freeze
+            if (window.matchMedia('(min-width: ' + RIGHT_MIN_WIDTH + 'px)').matches) {
+                items.push(['right', _t("Freeze right from here"), rightKey !== null && rightKey === this._lshcWidthKey($th[0]), false]);
+            }
+            // "Unfreeze this column" is enabled inside a frozen zone
+            var inZone = (leftIndex !== null && columnIndex <= leftIndex) || (rightIndex !== null && columnIndex >= rightIndex);
+            items.push(['unfreeze', _t("Unfreeze this column"), false, !inZone]);
+            items.push(['unfreeze_all', _t("Unfreeze all"), false, !this._lshcHasPin()]);
+
+            var menu = document.createElement('div');
+            menu.className = MENU_CLASS;
+            menu.setAttribute('role', 'menu');
+            items.forEach(function (it) {
+                var item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'lshc-pin-item' + (it[2] ? ' lshc-checked' : '');
+                item.setAttribute('data-lshc-action', it[0]);
+                item.disabled = it[3];
+                item.textContent = (it[2] ? '✓ ' : '') + it[1];
+                item.addEventListener('click', function (ev) {
+                    ev.stopPropagation();
+                    ev.preventDefault();
+                    self._lshcCloseMenu();
+                    self._lshcPinAction(it[0], $th);
+                });
+                menu.appendChild(item);
+            });
+            document.body.appendChild(menu);
+            var r = anchor.getBoundingClientRect();
+            var w = menu.offsetWidth;
+            menu.style.top = Math.round(r.bottom + 2) + 'px';
+            menu.style.left = Math.max(4, Math.min(window.innerWidth - w - 4, Math.round(r.right - w))) + 'px';
+            this._lshcMenu = menu;
+            this._lshcMenuTh = $th;
+            // Close on any click elsewhere, scroll, resize or Escape
+            var close = function (ev) {
+                if (ev.type === 'keydown' && ev.key !== 'Escape') {
+                    return;
+                }
+                if ((ev.type === 'mousedown' || ev.type === 'scroll') && menu.contains(ev.target)) {
+                    return;
+                }
+                self._lshcCloseMenu();
+            };
+            var events = ['mousedown', 'scroll', 'resize', 'keydown'];
+            events.forEach(function (name) {
+                window.addEventListener(name, close, true);
+            });
+            this._lshcMenuCleanup = function () {
+                events.forEach(function (name) {
+                    window.removeEventListener(name, close, true);
+                });
+            };
+        },
+
+        _lshcCloseMenu: function () {
+            if (this._lshcMenu && this._lshcMenu.parentNode) {
+                this._lshcMenu.parentNode.removeChild(this._lshcMenu);
+            }
+            if (this._lshcMenuCleanup) {
+                this._lshcMenuCleanup();
+            }
+            this._lshcMenu = null;
+            this._lshcMenuTh = null;
+            this._lshcMenuCleanup = null;
+        },
+
+        _lshcPinAction: function (action, $th) {
+            var columnIndex = $th.index();
+            var leftIndex = this._lshcGetColumnIndex();
+            var rightIndex = this._lshcRightIndex($th.parent());
+            if (action === 'unfreeze_all') {
                 this._lshcClearColumnIndex();
+                this._lshcClearRightKey();
+            } else if (action === 'unfreeze') {
+                if (leftIndex !== null && columnIndex <= leftIndex) {
+                    // the left zone ends on the column before this one (nothing left of it: no freeze)
+                    var $prev = $th.prev('th');
+                    if ($prev.length && this._lshcWidthKey($prev[0]) !== null) {
+                        this._lshcSaveColumnIndex(columnIndex - 1);
+                    } else {
+                        this._lshcClearColumnIndex();
+                    }
+                }
+                if (rightIndex !== null && columnIndex >= rightIndex) {
+                    // the right zone starts on the next column (this was the last one: no freeze)
+                    var $next = $th.next('th');
+                    while ($next.length && this._lshcWidthKey($next[0]) === null) {
+                        $next = $next.next('th');
+                    }
+                    if ($next.length) {
+                        this._lshcSaveRightKey(this._lshcWidthKey($next[0]));
+                    } else {
+                        this._lshcClearRightKey();
+                    }
+                }
+            } else if (action === 'left') {
+                if (leftIndex === columnIndex) {
+                    // same column again: unfreeze (null = nothing frozen, never a sentinel like -1)
+                    this._lshcClearColumnIndex();
+                } else {
+                    // the two zones must not overlap: the new freeze wins
+                    if (rightIndex !== null && rightIndex <= columnIndex) {
+                        this._lshcClearRightKey();
+                        this._lshcNotify(_t("Right freeze released: frozen zones cannot overlap."));
+                    }
+                    this._lshcSaveColumnIndex(columnIndex);
+                }
+            } else if (action === 'right') {
+                var key = this._lshcWidthKey($th[0]);
+                if (key === null) {
+                    return;
+                }
+                if (this._lshcGetRightKey() === key) {
+                    this._lshcClearRightKey();
+                } else {
+                    if (leftIndex !== null && leftIndex >= columnIndex) {
+                        this._lshcClearColumnIndex();
+                        this._lshcNotify(_t("Left freeze released: frozen zones cannot overlap."));
+                    }
+                    this._lshcSaveRightKey(key);
+                }
+            }
+            this._lshcRefreshPins();
+        },
+
+        /** Apply the freezes after a change: freeze the zones, or give the widths back to Odoo when nothing is frozen */
+        _lshcRefreshPins: function () {
+            if (this._lshcHasPin()) {
+                this._lshcFreezeColumnListView();
+            } else {
                 this._lshcRemoveOldStyle();
                 // sticky is off: forget the remembered widths, back to the Odoo widths
                 this._lshcClearWidths();
                 this._lshcResetOdooWidths();
-            } else {
-                this._lshcSaveColumnIndex(columnIndex);
-                this._lshcFreezeColumnListView(columnIndex);
             }
+            this._lshcMarkPinButtons();
         },
 
-        /** Freeze the columns 0..columnIndex of this list (sticky header + sticky left columns). */
-        _lshcFreezeColumnListView: function (columnIndex) {
+        /** Freeze the columns of this list: sticky header + the left zone (0..left) + the right zone (right..end). */
+        _lshcFreezeColumnListView: function () {
             var self = this;
             var $wrapper = this._lshcGetWrapper();
             if (!$wrapper.length) {
@@ -294,43 +496,61 @@ import localStorage from 'web.local_storage';
             this._lshcAppendStyle(preStyles);
 
             var $headRow = $wrapper.find('table thead tr').first();
-            var pinnedColumns = Array.prototype.slice.call($headRow.find('th'), 0, columnIndex + 1);
-            if (!pinnedColumns.length) {
+            var heads = Array.prototype.slice.call($headRow.find('th'));
+            var leftIndex = this._lshcGetColumnIndex();
+            var rightIndex = this._lshcRightIndex($headRow);
+            var leftColumns = leftIndex === null ? [] : heads.slice(0, leftIndex + 1);
+            var rightColumns = rightIndex === null ? [] : heads.slice(rightIndex);
+            if (!leftColumns.length && !rightColumns.length) {
                 return;
             }
 
-            // `left` = sum of the widths of the previous pinned columns (never `offsetLeft`: it is scroll-shifted
-            // once the column is sticky)
+            // One pinned column: `side` (left|right) is the sticky offset, `edge` the column on the border of the zone
+            var columnCss = function (n, side, offset, edge) {
+                var sign = side === 'left' ? 1 : -1;
+                var shadow = edge ? ' box-shadow: ' + (-sign) + 'px 0 0 #dee2e6 inset, ' + (6 * sign) + 'px 0 6px -4px rgba(0, 0, 0, 0.28);' : '';
+                var cells = scope + ' table thead tr th:nth-child(' + n + '), ' +
+                    scope + ' table tfoot tr td:nth-child(' + n + '), ' +
+                    scope + ' table tbody tr.o_data_row td:nth-child(' + n + ')';
+                return cells + ' { position: sticky !important; ' + side + ': ' + offset + 'px; z-index: 1;' + shadow + ' }\n' +
+                    scope + ' table thead tr th:nth-child(' + n + ') { top: 0; z-index: 10; }\n' +
+                    // the row being edited keeps its pinned cells above the other rows' pinned cells and the
+                    // pinned header: a Many2one dropdown opened in it is a child of that cell
+                    scope + ' table tbody tr.o_selected_row td:nth-child(' + n + ') { z-index: 20; }\n' +
+                    scope + ' table tbody tr.o_data_row:nth-of-type(odd) td:nth-child(' + n + ') { ' + tint(oddBg) + ' }\n' +
+                    scope + ' table tbody tr.o_data_row:nth-of-type(even) td:nth-child(' + n + ') { ' + tint(evenBg) + ' }\n' +
+                    scope + ' table tfoot tr td:nth-child(' + n + ') { background-color: ' + baseBg + '; }\n' +
+                    scope + ' table tbody tr.o_data_row:hover td:nth-child(' + n + ') { background-image: linear-gradient(rgba(0, 0, 0, .075), rgba(0, 0, 0, .075)); }';
+            };
+
+            // offsets = sum of the widths of the pinned columns between this one and the edge (never `offsetLeft`:
+            // it is scroll-shifted once the column is sticky)
             var buildCss = function () {
                 var acc = 0;
-                return pinnedColumns.map(function (th, index) {
-                    var left = acc;
+                var left = leftColumns.map(function (th, index) {
+                    var css = columnCss(index + 1, 'left', acc, index === leftColumns.length - 1);
                     acc += th.getBoundingClientRect().width;
-                    var n = index + 1;
-                    var last = index === pinnedColumns.length - 1;
-                    var cells = scope + ' table thead tr th:nth-child(' + n + '), ' +
-                        scope + ' table tfoot tr td:nth-child(' + n + '), ' +
-                        scope + ' table tbody tr.o_data_row td:nth-child(' + n + ')';
-                    return cells + ' { position: sticky !important; left: ' + left + 'px; z-index: 1;' +
-                            (last ? ' box-shadow: -1px 0 0 #dee2e6 inset;' : '') + ' }\n' +
-                        scope + ' table thead tr th:nth-child(' + n + ') { top: 0; z-index: 10; }\n' +
-                        // the row being edited keeps its pinned cells above the other rows' pinned cells and the
-                        // pinned header: a Many2one dropdown opened in it is a child of that cell
-                        scope + ' table tbody tr.o_selected_row td:nth-child(' + n + ') { z-index: 20; }\n' +
-                        scope + ' table tbody tr.o_data_row:nth-of-type(odd) td:nth-child(' + n + ') { ' + tint(oddBg) + ' }\n' +
-                        scope + ' table tbody tr.o_data_row:nth-of-type(even) td:nth-child(' + n + ') { ' + tint(evenBg) + ' }\n' +
-                        scope + ' table tfoot tr td:nth-child(' + n + ') { background-color: ' + baseBg + '; }\n' +
-                        scope + ' table tbody tr.o_data_row:hover td:nth-child(' + n + ') { background-image: linear-gradient(rgba(0, 0, 0, .075), rgba(0, 0, 0, .075)); }';
+                    return css;
                 }).join('\n');
+                acc = 0;
+                var right = rightColumns.map(function (th, index) {
+                    return {th: th, index: index};
+                }).reverse().map(function (item) {
+                    var css = columnCss(rightIndex + item.index + 1, 'right', acc, item.index === 0);
+                    acc += item.th.getBoundingClientRect().width;
+                    return css;
+                }).join('\n');
+                // narrow screens: no right freeze
+                return left + (right ? '\n@media (min-width: ' + RIGHT_MIN_WIDTH + 'px) {\n' + right + '\n}' : '');
             };
             var styleNode = this._lshcAppendStyle(buildCss());
 
-            // Recompute `left` whenever a pinned column is resized
+            // Recompute the offsets whenever a pinned column is resized
             if (window.ResizeObserver) {
                 this.lshcResizeObserver = new window.ResizeObserver(function () {
                     styleNode.textContent = buildCss();
                 });
-                pinnedColumns.forEach(function (th) {
+                leftColumns.concat(rightColumns).forEach(function (th) {
                     self.lshcResizeObserver.observe(th);
                 });
             }

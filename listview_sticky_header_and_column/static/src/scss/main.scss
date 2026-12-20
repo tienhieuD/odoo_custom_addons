@@ -7,7 +7,7 @@
   right: 4px !important;
   width: 20px !important;
   height: 20px !important;
-  overflow: hidden !important;
+  overflow: visible !important;
   z-index: 10 !important;
   margin-right: 1px !important;
   text-align: center !important;
@@ -18,9 +18,20 @@
 
   &:hover {
     display: block !important;
+    // a little bigger under the pointer: easier to hit, not the sort of the column
+    transform: scale(1.2) !important;
   }
   &:active {
-    transform: scale(0.8) !important;
+    transform: scale(0.9) !important;
+  }
+  // larger hit area around the button (a click near its edge must not sort the column)
+  &::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    bottom: -6px;
+    left: -6px;
   }
 }
 
@@ -57,4 +68,46 @@
   display: block;
   overflow-x: auto;
   max-width: 100%;
+}
+
+// The column that starts or ends a frozen zone has its pin button dark (shown on hover like the others)
+.display-on-hover.lshc-active {
+  background: #212529 !important;
+  border-color: #212529 !important;
+  color: #fff !important;
+}
+
+// Menu of the pin button (Freeze left / Freeze right / Unfreeze), added to the body
+.lshc-pin-menu {
+  position: fixed;
+  z-index: 1080;
+  min-width: 190px;
+  padding: 4px 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+
+  .lshc-pin-item {
+    display: block;
+    width: 100%;
+    padding: 6px 14px;
+    border: 0;
+    background: transparent;
+    color: #212529;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: #f1f3f5;
+    }
+    &.lshc-checked {
+      font-weight: 600;
+    }
+    &:disabled {
+      color: #adb5bd;
+      cursor: default;
+    }
+  }
 }

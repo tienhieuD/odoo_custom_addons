@@ -87,10 +87,16 @@ function th(root, name) {
 function pinBtn(root, name) {
     return th(root, name)?.querySelector(".js_pin_this_column");
 }
+/** open the menu of a pin button and choose an action: left | right | unfreeze */
+async function menuAction(btn, action) {
+    btn.click();
+    const item = await waitFor(() => document.querySelector(`.lshc-pin-menu [data-lshc-action="${action}"]`), `menu item ${action}`);
+    item.click();
+    await sleep(700);
+}
 async function pin(root, name) {
     const btn = await waitFor(() => pinBtn(root, name), `pin button of ${name}`);
-    btn.click();
-    await sleep(700);
+    await menuAction(btn, "left");
 }
 /** make the table clearly wider than the viewport so a horizontal scroll exists */
 async function widen(root) {
@@ -690,8 +696,7 @@ tour.register("lshc_order_lines", { test: true }, expandAsync([
                     const heads = () => [...root.querySelectorAll("thead tr th")];
                     const idx = heads().indexOf(olHead(root, label));
                     assert(idx >= 1, `${label} index ${idx}`);
-                    olHead(root, label).querySelector(".js_pin_this_column").click();
-                    await sleep(700);
+                    await menuAction(olHead(root, label).querySelector(".js_pin_this_column"), "left");
                     const keys = lshcKeys();
                     assert(keys.length === 1 && /__field_order_line$/.test(keys[0]), `localStorage keys: ${keys}`);
                     assert(Number(localStorage.getItem(keys[0])) === idx, `${label}: saved index ${localStorage.getItem(keys[0])} != ${idx}`);
@@ -723,8 +728,7 @@ tour.register("lshc_order_lines", { test: true }, expandAsync([
             trigger: `${OL} .o_data_row`,
             run: async () => {
                 const root = document.querySelector(`${OL} .table-responsive`);
-                olHead(root, "Unit Price").querySelector(".js_pin_this_column").click();
-                await sleep(700);
+                await menuAction(olHead(root, "Unit Price").querySelector(".js_pin_this_column"), "left");
                 assert(pinStyles().length === 0, "style nodes left after unpin");
                 assert(lshcKeys().length === 0, `localStorage keys left: ${lshcKeys()}`);
                 const idx = [...root.querySelectorAll("thead tr th")].indexOf(olHead(root, "Unit Price"));
@@ -828,6 +832,103 @@ tour.register("lshc_widths_not_stored_without_pin", { test: true }, expandAsync(
                 const root = await openAccessTab();
                 await dragResize(root, namedHeads(root)[1], 100);
                 assert(!widthsKey(), "widths stored although nothing is pinned");
+            },
+        },
+]));
+
+function rightKeys() {
+    return lshcKeys().filter((k) => k.endsWith("__right"));
+}
+async function pinRight(root, name) {
+    const btn = await waitFor(() => th(root, name)?.querySelector(".js_pin_this_column"), `pin button of ${name}`);
+    await menuAction(btn, "right");
+}
+
+tour.register("lshc_pin_right", { test: true }, expandAsync([
+        { trigger: `${LIST} .o_data_row`, run: () => {} },
+        {
+            content: "pin right: the column and the ones after it stay at the right edge; conflict and unpin",
+            trigger: `${LIST} .o_data_row`,
+            run: async () => {
+                clearKeys();
+                const root = document.querySelector(LIST);
+                await widen(root);
+                // two buttons per header, the right one is the rightmost
+                // the right zone is the last named column and what follows it (a zone wider than the viewport makes no sense)
+                const named = [...root.querySelectorAll("thead th[data-name]")];
+                const last = named[named.length - 1].dataset.name;
+                const firstName = named[0].dataset.name;
+                const h = th(root, last);
+                assert(h.querySelectorAll(".js_pin_this_column").length === 1, "pin button missing/duplicated");
+                assert(!h.querySelector(".js_pin_right_column"), "there must be one pin button only");
+                // the menu offers the three actions
+                h.querySelector(".js_pin_this_column").click();
+                await waitFor(() => document.querySelector(".lshc-pin-menu"), "pin menu");
+                const actions = [...document.querySelectorAll(".lshc-pin-menu [data-lshc-action]")].map((i) => i.dataset.lshcAction);
+                assert(actions.join() === "left,right,unfreeze,unfreeze_all", `menu items: ${actions}`);
+                assert(document.querySelector('.lshc-pin-menu [data-lshc-action="unfreeze"]').disabled
+                    && document.querySelector('.lshc-pin-menu [data-lshc-action="unfreeze_all"]').disabled, "unfreeze should be disabled with nothing pinned");
+                document.body.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+                await sleep(100);
+                assert(!document.querySelector(".lshc-pin-menu"), "menu must close on an outside click");
+
+                await pinRight(root, last);
+                assert(rightKeys().length === 1 && localStorage.getItem(rightKeys()[0]) === last,
+                    `saved right key: ${rightKeys().map((k) => localStorage.getItem(k))}`);
+                const heads = [...root.querySelectorAll("thead tr th")];
+                const idx = heads.indexOf(th(root, last));
+                const pinned = heads.slice(idx);
+                assert(pinned.length >= 1, "the right zone should hold the column and the ones after it");
+                // right offsets are the cumulative widths of the pinned columns after this one
+                let acc = 0;
+                for (let i = pinned.length - 1; i >= 0; i--) {
+                    const cs = getComputedStyle(pinned[i]);
+                    assert(cs.position === "sticky", `right th ${i} not sticky`);
+                    near(parseFloat(cs.right), acc, 1, `right of th ${i}`);
+                    acc += rect(pinned[i]).width;
+                }
+                const before = root.querySelector(`.o_data_row td:nth-child(${idx})`);
+                assert(getComputedStyle(before).position !== "sticky", "column before the right zone must not be sticky");
+                const cell = root.querySelector(`.o_data_row td:nth-child(${idx + 1})`);
+                assert(getComputedStyle(cell).position === "sticky", "pinned right td not sticky");
+                assert(th(root, last).querySelector(".js_pin_this_column").classList.contains("lshc-active"),
+                    "pin button should be lit");
+
+                // horizontal scroll: the right zone keeps its distance to the right edge
+                const sx = scroller(root.querySelector("table"), "x");
+                assert(sx, "no horizontal scroll area");
+                sx.scrollLeft = 0;
+                await sleep(300);
+                const gap0 = rect(sx).right - rect(cell).right;
+                sx.scrollLeft = sx.scrollWidth;
+                await sleep(300);
+                near(rect(sx).right - rect(cell).right, gap0, 1.5,
+                    `right zone moved on horizontal scroll (sx ${rect(sx).left}-${rect(sx).right}, scrollWidth ${sx.scrollWidth}, ` +
+                    `widths ${pinned.map((x) => Math.round(rect(x).width))}, right css ${pinned.map((x) => getComputedStyle(x).right)})`);
+
+                // conflict: a left pin at or after the right column releases the right pin
+                await pin(root, last);
+                assert(rightKeys().length === 0, "the right pin must be released when a left pin reaches it");
+                assert(getComputedStyle(th(root, last)).position === "sticky", "left pin not applied");
+                // and the other way round
+                await pinRight(root, firstName);
+                assert(rightKeys().length === 1, "right pin not saved");
+                const leftKeys = lshcKeys().filter((k) => !k.endsWith("__right") && !k.endsWith("__widths"));
+                assert(leftKeys.length === 0, `the left pin must be released: ${leftKeys}`);
+
+                // unfreeze this column: the right zone starts on the next column
+                const names = [...root.querySelectorAll("thead th[data-name]")].map((x) => x.dataset.name);
+                await menuAction(th(root, firstName).querySelector(".js_pin_this_column"), "unfreeze");
+                assert(rightKeys().length === 1 && localStorage.getItem(rightKeys()[0]) === names[names.indexOf(firstName) + 1],
+                    `right pin should move to the next column: ${rightKeys().map((k) => localStorage.getItem(k))}`);
+                // the column before the zone cannot be unfrozen
+                th(root, firstName).querySelector(".js_pin_this_column").click();
+                await waitFor(() => document.querySelector(".lshc-pin-menu"), "pin menu");
+                assert(document.querySelector('.lshc-pin-menu [data-lshc-action="unfreeze"]').disabled, "unfreeze must be disabled outside a zone");
+                document.querySelector('.lshc-pin-menu [data-lshc-action="unfreeze_all"]').click();
+                await sleep(700);
+                assert(rightKeys().length === 0, "right key not cleared");
+                assert(pinStyles().length === 0, `style nodes left: ${pinStyles().length}`);
             },
         },
 ]));
