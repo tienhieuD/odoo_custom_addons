@@ -70,3 +70,6 @@ class TestStickyTour(HttpCase):
             'order_line': [(0, 0, {'product_id': p.id, 'product_uom_qty': 2}) for p in products],
         })
         self._run_tour('/web#action=sale.action_quotations&view_type=form&id=%d' % order.id, 'lshc_order_lines')
+
+    def test_pin_right(self):
+        self._run_tour(PARTNER_LIST, 'lshc_pin_right')
