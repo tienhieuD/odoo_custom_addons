@@ -16,6 +16,9 @@ class TestStickyTour(HttpCase):
     def test_pin_column_sticky_on_horizontal_scroll(self):
         self.start_tour(PARTNER_LIST, 'lshc_pin_column', login='admin')
 
+    def test_pin_right(self):
+        self.start_tour(PARTNER_LIST, 'lshc_pin_right', login='admin')
+
     def test_unpin_column(self):
         self.start_tour(PARTNER_LIST, 'lshc_unpin_column', login='admin')
 
