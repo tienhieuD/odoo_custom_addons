@@ -4,6 +4,20 @@
 // both work, and the frozen column and the sticky header stay in place when a filter is applied.
 import { registry } from "@web/core/registry";
 
+// the pin button opens a menu (Freeze left / Freeze right / Unfreeze)
+async function menuAction(button, action) {
+    button.click();
+    let item;
+    for (let i = 0; i < 50 && !item; i++) {
+        item = document.querySelector(`.lshc-pin-menu [data-lshc-action="${action}"]`);
+        if (!item) await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    if (!item) {
+        throw new Error(`pin menu item ${action} not found`);
+    }
+    item.click();
+}
+
 const th = (name) => `.o_list_renderer th[data-name='${name}']`;
 
 registry.category("web_tour.tours").add("dwo_listview_header_filter_sticky_tour", {
@@ -36,8 +50,8 @@ registry.category("web_tour.tours").add("dwo_listview_header_filter_sticky_tour"
                 }
             },
         },
-        { content: "Freeze the first column", trigger: th("name"), run() {
-            this.anchor.querySelector(".js_pin_this_column").click();
+        { content: "Freeze the first column", trigger: th("name"), async run() {
+            await menuAction(this.anchor.querySelector(".js_pin_this_column"), "left");
         } },
         { content: "The pinned column is sticky", trigger: `${th("name")}`, run() {
             if (getComputedStyle(this.anchor).position !== "sticky") {
@@ -77,8 +91,8 @@ registry.category("web_tour.tours").add("dwo_listview_header_filter_sticky_tour"
                 throw new Error(`width kept: ${before} -> ${now}, remembered ${saved}`);
             }
         } },
-        { content: "Unpin, to leave the browser storage clean", trigger: th("name"), run() {
-            this.anchor.querySelector(".js_pin_this_column").click();
+        { content: "Unpin, to leave the browser storage clean", trigger: th("name"), async run() {
+            await menuAction(this.anchor.querySelector(".js_pin_this_column"), "left");
         } },
     ],
 });
